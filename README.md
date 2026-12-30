@@ -36,6 +36,7 @@ agy plugin install https://github.com/allgemeinbildung/lms-kurslab
 **OpenCode** (PowerShell; der geklonte Ordner muss danach liegen bleiben)
 ```
 git clone https://github.com/allgemeinbildung/lms-kurslab
+npm ci --ignore-scripts --omit=dev --prefix lms-kurslab
 opencode mcp add lms-kurslab --global -- node "$PWD\lms-kurslab\bin\start.mjs"
 New-Item -ItemType Directory -Force "$HOME\.config\opencode\skills" | Out-Null
 Copy-Item -Recurse -Force lms-kurslab\skills\lms-kurslab "$HOME\.config\opencode\skills"
@@ -82,7 +83,7 @@ Ein Rezept ist ein bewährter Ablauf: Kapitel und Bausteine, ohne Inhalt. Der Ch
 | Claude Code | `claude plugin marketplace update lms-kurslab`, dann `claude plugin update lms-kurslab@lms-kurslab` | `claude plugin uninstall lms-kurslab@lms-kurslab` |
 | Codex | `codex plugin marketplace upgrade lms-kurslab`, dann `codex plugin add lms-kurslab@lms-kurslab` | `codex plugin remove lms-kurslab@lms-kurslab` |
 | Antigravity | den Befehl zum Installieren nochmals ausführen | `agy plugin uninstall lms-kurslab` |
-| OpenCode | im Ordner `git pull`, Skill neu kopieren | Eintrag in `~/.config/opencode/opencode.json` und Ordner löschen |
+| OpenCode | im Ordner `git pull` und `npm ci --ignore-scripts --omit=dev`, Skill neu kopieren | Eintrag in `~/.config/opencode/opencode.json` und Ordner löschen |
 
 Antigravity vorher ganz schliessen, sonst meldet die Installation «plugin is in use».
 

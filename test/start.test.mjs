@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -22,6 +23,9 @@ test('Pakete: einmal installieren, auch bei zwei Starts zugleich; Abbruch lässt
   let n = 0; const npm = async w => { n++; await new Promise(o => setTimeout(o, 80)); mkdirSync(join(w, 'node_modules')); writeFileSync(join(w, 'node_modules', '.package-lock.json'), '{}'); };
   await assert.rejects(paketeInstallieren(t, { npm: async () => { throw new Error('kein Netz'); }, takt: 10 }), /kein Netz/); assert.ok(!existsSync(join(t, '.installation')));
   await Promise.all([paketeInstallieren(t, { npm, takt: 10 }), paketeInstallieren(t, { npm, takt: 10 })]); await paketeInstallieren(t, { npm }); assert.equal(n, 1); assert.ok(!existsSync(join(t, '.installation')));
+  // Sperre eines beendeten Prozesses hält nicht auf
+  const tot = spawnSync(process.execPath, ['-e', '']).pid; rmSync(join(t, 'node_modules'), { recursive: true }); mkdirSync(join(t, '.installation')); writeFileSync(join(t, '.installation', 'pid'), String(tot));
+  await paketeInstallieren(t, { npm, takt: 10, grenze: 2000 }); assert.equal(n, 2);
 }));
 
 test('Beschreibungen: überall dieselbe Fassung, dieselbe Skill, derselbe Start', () => {

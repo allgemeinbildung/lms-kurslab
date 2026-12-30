@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "lms-kurslab",
   "displayName": "LMS-Kurslab",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Interaktive Lerneinheiten im Chat bauen, im Browser ansehen und als SCORM für OLAT oder als H5P speichern",
   "suggestedPrompts": [
     "Bauen Sie mit mir eine Kurzeinheit zu einem Thema für OLAT."

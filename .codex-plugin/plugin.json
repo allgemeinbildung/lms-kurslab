@@ -1,6 +1,6 @@
 {
   "name": "lms-kurslab",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Interaktive Lerneinheiten im Chat bauen, im Browser ansehen und als SCORM für OLAT oder als H5P speichern",
   "skills": "./skills/",
   "mcpServers": "./codex.mcp.json",
