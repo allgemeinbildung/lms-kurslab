@@ -1,0 +1,197 @@
+# Musterkoffer: jeder Baustein mindestens einmal, zum Ansehen und als Probe vor einem Import.
+# test/einheit.test.mjs verlangt, dass ein neuer Baustein auch hier vorkommt.
+# Hörbeitrag: Rendez-vous vom 15.07.2026 (Hitzefrei). Beiträge von SRF sind verlinkt, nicht im Paket.
+titel: "Musterkoffer: alle Bausteine"
+profil: standard
+kapitel:
+  - titel: 1 Texte
+    bausteine:
+      - art: einfuehrung
+        titel: Baustein «einfuehrung»
+        text: Dieses Buch zeigt <strong>jeden Baustein einmal</strong>. Der Name steht jeweils im Titel. So können Sie prüfen, ob alles funktioniert, und auswählen, was Sie für eine Einheit brauchen.
+        lernziele:
+          - alle Bausteine ausprobieren
+          - passende Bausteine für die eigene Einheit wählen
+      - art: text
+        titel: Baustein «text»
+        html: <h2>Baustein «text»</h2><p>Freier Text mit <strong>Hervorhebungen</strong>, für Aufträge, Hinweise und Lesetexte.</p><h2>Baustein «einstieg»</h2>
+      - art: einstieg
+        auftrag: Besprechen Sie die Fragen zu zweit (3 Minuten).
+        fragen:
+          - Wo ist es bei Ihrer Arbeit im Sommer am heissesten?
+          - Was macht Ihr Betrieb, wenn es sehr heiss ist?
+          - Wie gut können Sie sich an heissen Tagen konzentrieren?
+      - art: text
+        html: <h2>Baustein «aufklappen»</h2>
+      - art: aufklappen
+        titel: Begriffe
+        eintraege:
+          - { titel: Suva, text: Die grösste Unfallversicherung der Schweiz. }
+          - { titel: hitzefrei, text: "Die Arbeit endet früher, weil es zu heiss ist." }
+  - titel: 2 Medien
+    bausteine:
+      - art: text
+        html: <h2>Baustein «audio»</h2><p>Hörbeitrag, direkt von SRF abgespielt.</p>
+      - art: audio
+        titel: Wenn der Chef hitzefrei gibt, Rendez-vous vom 15.07.2026
+        mp3: https://download-media.srf.ch/world/audio/Rendez-vous_radio/2026/07/Rendez-vous_radio_AUDI20260715_RS_0062_248c9d37396c493b8684848aa47330bd.mp3
+        urn: urn:srf:audio:c4eefed8-acb7-39f1-9017-62c1241f02f5
+      - art: text
+        html: <h2>Baustein «video» mit SRF</h2>
+      - art: video
+        titel: SRF-Jahresrückblick 2026, Teil I
+        urn: urn:srf:video:2446c88f-b509-45cd-b64a-dff887f3e9c6
+      - art: text
+        html: <h2>Baustein «video» mit YouTube</h2>
+      - art: video
+        titel: Big Buck Bunny
+        adresse: "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      - art: text
+        html: <h2>Baustein «einbetten»</h2><p>Eine Webseite im Rahmen, zum Beispiel eine Umfrage.</p>
+      - art: einbetten
+        titel: Beispielseite
+        adresse: "https://example.org/"
+        hoehe: 300
+      - art: text
+        html: <h2>Baustein «bildpunkte»</h2><p>Klicken Sie auf die Nummern im Bild.</p>
+      - art: bildpunkte
+        titel: Niscemi am Abgrund
+        bild: medien/niscemi.jpg
+        alt: Luftbild der Stadt Niscemi. Direkt unter den Häusern ist der Hang abgebrochen.
+        punkte:
+          - { titel: Häuser am Rand, text: Diese Häuser stehen direkt an der Abbruchkante. 1500 Menschen werden evakuiert., ort: [0.41, 0.33] }
+          - { titel: Abbruchkante, text: Hier sackt der Boden weg. Das geschieht auf über 4 Kilometern Länge., ort: [0.62, 0.4] }
+          - { titel: Risse im Hang, text: Auch weiter unten ist der Boden aufgerissen., ort: [0.38, 0.57] }
+      - art: text
+        html: <h2>Baustein «zeitstrahl»</h2>
+      - art: zeitstrahl
+        titel: Drei Daten der Schweizer Demokratie
+        text: Klicken Sie rechts auf den Pfeil.
+        ereignisse:
+          - { wann: 1848-09-12, titel: Bundesverfassung, text: Die Schweiz wird ein Bundesstaat. }
+          - { wann: 1971-02-07, titel: Frauenstimmrecht, text: Die Männer stimmen dem Stimmrecht für Frauen auf Bundesebene zu. }
+          - { wann: 2002-09-10, titel: UNO, text: Die Schweiz tritt der UNO bei. }
+      - art: text
+        html: <h2>Baustein «bild»</h2><p>Eine Grafik, als SVG gezeichnet.</p>
+      - art: bild
+        titel: Eine Rechnung aufgeteilt
+        bild: medien/rechnung.svg
+        alt: "Balken einer Rechnung von 2000 Franken: 300 Franken Franchise, 170 Franken Selbstbehalt, 1530 Franken Krankenkasse"
+        lizenz: CC BY-SA 4.0
+        urheber: lms-kurslab
+        quelle: eigene Darstellung
+  - titel: 3 Begriffe
+    bausteine:
+      - art: text
+        html: <h2>Baustein «karteikarten»</h2>
+      - art: karteikarten
+        titel: Begriffe zum Beitrag
+        auftrag: Erklären Sie den Begriff in eigenen Worten. Dann drehen Sie die Karte um.
+        karten:
+          - { vorne: Suva, hinten: die grösste Unfallversicherung der Schweiz, tipp: Wer zahlt nach einem Arbeitsunfall? }
+          - { vorne: priorisieren, hinten: das Wichtigste zuerst erledigen, tipp: Was kommt zuerst? }
+          - { vorne: produktiv arbeiten, hinten: in der Arbeitszeit viel zustande bringen, tipp: Wie viel schaffen Sie in einer Stunde? }
+      - art: text
+        html: <h2>Baustein «memory»</h2><p>Finden Sie zu jedem Bild den passenden Satz.</p>
+      - art: memory
+        zeigen: 4
+        karten:
+          - { bild: medien/bundeshaus.jpg, name: Bundeshaus, satz: Hier tagt das Parlament, mitte: [0.5, 0.5] }
+          - { bild: medien/matterhorn.jpg, name: Matterhorn, satz: Wahrzeichen von Zermatt, mitte: [0.15, 0.5] }
+          - { bild: medien/staubbachfall.jpg, name: Staubbachfall, satz: Wasserfall in Lauterbrunnen, mitte: [0.95, 0.4] }
+          - { bild: medien/niscemi.jpg, name: "Niscemi, Sizilien", satz: Ein Dorf am Abgrund, mitte: [0.5, 0.3] }
+  - titel: 4 Fragen
+    bausteine:
+      - art: text
+        html: <h2>Baustein «fragenset»</h2><p>Die Antworten finden Sie im Hörbeitrag in Kapitel 2.</p>
+      - art: fragenset
+        titel: Fragen zu hitzefrei
+        zu: hoeren
+        fragen:
+          - titel: Regelung
+            frage: Was gilt in der Firma, sobald es mindestens 30 Grad warm ist?
+            richtig: Sechs Stunden Arbeit zum gleichen Lohn
+            warum: Am Nachmittag haben die Angestellten hitzefrei.
+            falsch: [Sechs Stunden Arbeit zu tieferem Lohn, Acht Stunden Arbeit mit längeren Pausen]
+            korrektur: Die Angestellten arbeiten sechs Stunden und erhalten den gleichen Lohn.
+          - titel: Gesetz
+            aussage: Das Schweizer Gesetz legt fest, ab welcher Temperatur nicht mehr gearbeitet werden darf.
+            wahr: false
+            erklaerung: Eine Temperatur steht nicht im Gesetz, die Betriebe müssen ihre Angestellten aber schützen.
+      - art: text
+        html: <h2>Baustein «zusammenfassung»</h2><p>Wählen Sie jedes Mal den Satz, der stimmt.</p>
+      - art: zusammenfassung
+        zu: hoeren
+        gruppen:
+          - richtig: Ab 30 Grad arbeitet die Firma sechs Stunden zum gleichen Lohn.
+            falsch: [Ab 30 Grad arbeitet die Firma sechs Stunden zu tieferem Lohn., Ab 30 Grad schliesst die Firma für den ganzen Tag.]
+            tipp: Was geschieht mit dem Lohn?
+          - richtig: An heissen Tagen passieren mehr Unfälle.
+            falsch: [An heissen Tagen passieren weniger Unfälle., An heissen Tagen passieren gleich viele Unfälle.]
+            tipp: Was geschieht mit der Konzentration?
+      - art: text
+        html: <h2>Baustein «lueckentext»</h2>
+      - art: lueckentext
+        titel: Ursache und Folge
+        auftrag: Ziehen Sie die passenden Wörter in den Text.
+        text: Bei grosser Hitze kühlt sich der Körper durch *Schwitzen:Die Haut wird nass*. Darum sinkt die *Konzentration:Aufmerksamkeit bei der Arbeit*, und es passieren mehr *Unfälle:Dafür ist die Suva zuständig*.
+        falsch: [Motivation, Ferien]
+      - art: text
+        html: <h2>Baustein «markieren»</h2>
+      - art: markieren
+        titel: Behauptet oder belegt?
+        auftrag: Markieren Sie die zwei Signalwörter.
+        text: Die Regelung *soll* den Teamgeist stärken. Sie gilt ab 30 Grad. *Laut* dem Chef lohnt sie sich.
+      - art: text
+        html: <h2>Baustein «zuordnen»</h2>
+      - art: zuordnen
+        titel: Hitze im Betrieb
+        auftrag: Ziehen Sie jedes Wort in die passende Gruppe.
+        gruppen:
+          - { titel: Folge der Hitze, woerter: [schwitzen, müde werden] }
+          - { titel: Massnahme im Betrieb, woerter: [längere Pausen, früher Feierabend] }
+      - art: text
+        html: <h2>Baustein «kurzfragen» (in Erprobung)</h2>
+      - art: kurzfragen
+        titel: Kurz wiederholt
+        fragen:
+          - { frage: Ab welcher Temperatur gibt die Firma hitzefrei?, richtig: 30 Grad, falsch: [25 Grad, 35 Grad] }
+          - { frage: Wie lange arbeiten die Angestellten dann?, richtig: 6 Stunden, falsch: [4 Stunden, 8 Stunden] }
+  - titel: 5 Schreiben
+    bausteine:
+      - art: text
+        html: <h2>Baustein «freitext»</h2>
+      - art: freitext
+        titel: Ihre Meinung
+        auftrag: Soll es ab 30 Grad für alle hitzefrei geben? Nehmen Sie in zwei bis drei Sätzen Stellung.
+        stichworte:
+          - woerter: [weil, denn, deshalb]
+            da: Sie begründen Ihre Meinung.
+            fehlt: Begründen Sie Ihre Meinung, zum Beispiel mit «weil».
+        muster: Ich bin dafür, weil an heissen Tagen mehr Unfälle passieren.
+      - art: text
+        html: <h2>Baustein «dokument»</h2><p>Export als Word-Datei.</p>
+      - art: dokument
+        titel: Hitzefrei für alle?
+        seiten:
+          - titel: Ihre Meinung
+            felder:
+              - { frage: Was ist Ihre Meinung? Schreiben Sie einen Satz., zeilen: 1, pflicht: true }
+              - { frage: Welches Argument spricht dagegen?, zeilen: 3 }
+        schluss: <p>Klicken Sie auf «Dokument erstellen». Oben rechts laden Sie den Text mit dem Wolken-Symbol als Word-Datei herunter.</p>
+  - titel: 6 Rückblick
+    bausteine:
+      - art: text
+        html: <h2>Baustein «lernjournal»</h2><p>Export als Word-Datei.</p>
+      - art: lernjournal
+        titel: Mein Lernjournal
+        ziele: Setzen Sie sich ein bis drei Ziele für diese Einheit.
+        seiten:
+          - titel: Rückblick
+            felder:
+              - { frage: Was ist Ihnen gut gelungen?, zeilen: 3 }
+        einschaetzung: Wie gut haben Sie Ihre Ziele erreicht?
+      - art: text
+        html: <h2>Baustein «sprechen» (in Erprobung)</h2><p>Export als Audiodatei. Der Browser fragt nach dem Mikrofon.</p>
+      - art: sprechen
+        auftrag: Nehmen Sie Ihre Meinung in 30 Sekunden auf. Laden Sie die Aufnahme danach herunter.

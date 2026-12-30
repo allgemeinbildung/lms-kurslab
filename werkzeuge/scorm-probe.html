@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORM-Probe</title>
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #f4f4f4; color: #222; display: grid; grid-template-columns: 1fr 380px; height: 100vh; }
+  iframe { width: 100%; height: 100vh; border: 0; background: #fff; }
+  aside { overflow: auto; padding: 8px 12px; border-left: 1px solid #ccc; }
+  h1 { font-size: 15px; margin: 4px 0 8px; }
+  #stand div { font-family: ui-monospace, monospace; font-size: 12px; }
+  #log { font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all; }
+  .set { color: #064; } .get { color: #555; } .sys { color: #a40; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- Lokale Probe: spielt ein entpacktes SCORM-1.2-Paket (Ordner sco/) mit einer nachgebauten
+     LMS-API und zeigt, was das Paket meldet. Nur auf 127.0.0.1, ersetzt keinen Test in OLAT. -->
+<iframe id="sco" title="SCORM-Paket"></iframe>
+<aside>
+  <h1>SCORM-1.2-Probe</h1>
+  <p><button id="neu">Neu starten (wie LMS)</button> <button id="leer">Daten löschen</button></p>
+  <div id="stand"></div>
+  <h1>Aufrufe</h1>
+  <div id="log"></div>
+</aside>
+<script>
+  // Das «LMS» behält seine Daten über Neustarts (localStorage), wie OLAT zwischen zwei Versuchen
+  const SPEICHER = 'scorm-probe-daten';
+  let alt = null;
+  try { alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch (e) { alt = null; }
+  const daten = alt || {
+    'cmi.core.student_id': 'probe', 'cmi.core.student_name': 'Probe, Lernende',
+    'cmi.core.lesson_status': 'not attempted', 'cmi.core.entry': 'ab-initio',
+    'cmi.core.credit': 'credit', 'cmi.core.lesson_mode': 'normal',
+    'cmi.student_data.mastery_score': '60', 'cmi.suspend_data': '', 'cmi.launch_data': '',
+  };
+  const wichtig = ['cmi.core.lesson_status', 'cmi.core.score.raw', 'cmi.core.score.min', 'cmi.core.score.max', 'cmi.core.session_time', 'cmi.core.exit'];
+  const log = document.getElementById('log');
+  const zeile = (cls, t) => { const d = document.createElement('div'); d.className = cls; d.textContent = t; log.prepend(d); };
+  const stand = () => {
+    const n = Object.keys(daten).filter(k => /^cmi\.interactions\.\d+\.id$/.test(k)).length;
+    document.getElementById('stand').innerHTML = wichtig.map(k => `<div>${k.replace('cmi.core.', '')}: <b>${daten[k] ?? '–'}</b></div>`).join('') +
+      `<div>interactions: <b>${n}</b></div><div>suspend_data: <b>${(daten['cmi.suspend_data'] || '').length}</b> Zeichen</div>`;
+  };
+  let fehler = '0';
+  window.API = {
+    LMSInitialize: () => { zeile('sys', 'LMSInitialize'); return 'true'; },
+    LMSFinish: () => { zeile('sys', 'LMSFinish'); return 'true'; },
+    LMSCommit: () => { zeile('sys', 'LMSCommit'); return 'true'; },
+    LMSGetValue: k => { const v = daten[k] ?? ''; zeile('get', `get ${k} → ${String(v).slice(0, 60)}`); return v; },
+    // Streng wie ein LMS, das genau die 4096 Zeichen von SCORM 1.2 annimmt
+    LMSSetValue: (k, v) => { if (k === 'cmi.suspend_data' && String(v).length > 4096) { zeile('sys', `ABGELEHNT ${k}: ${String(v).length} Zeichen`); window.scormAbgelehnt = String(v).length; fehler = '405'; return 'false'; } daten[k] = String(v); zeile('set', `set ${k} = ${String(v).slice(0, 80)}`); stand(); fehler = '0'; return 'true'; },
+    LMSGetLastError: () => fehler,
+    LMSGetErrorString: () => '',
+    LMSGetDiagnostic: () => '',
+  };
+  if (alt) { daten['cmi.core.entry'] = daten['cmi.suspend_data'] ? 'resume' : ''; }
+  const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(daten)); } catch (e) { /* ohne Speicher */ } };
+  for (const f of ['LMSCommit', 'LMSFinish']) {
+    const vorher = window.API[f];
+    window.API[f] = a => { sichern(); return vorher(a); };
+  }
+  document.getElementById('neu').onclick = () => { zeile('sys', '— Neustart —'); document.getElementById('sco').src = 'about:blank'; setTimeout(() => { daten['cmi.core.entry'] = 'resume'; document.getElementById('sco').src = 'sco/index.html'; }, 300); };
+  document.getElementById('leer').onclick = () => { try { localStorage.removeItem(SPEICHER); } catch (e) {} location.reload(); };
+  window.scormProbe = daten;
+  stand();
+  document.getElementById('sco').src = 'sco/index.html';
+</script>
+</body>
+</html>

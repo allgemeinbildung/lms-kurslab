@@ -1,0 +1,1284 @@
+{
+  "type": "H5P.InteractiveBook",
+  "title": "Musterkoffer: alle Bausteine",
+  "language": "de",
+  "license": "CC BY-SA",
+  "licenseVersion": "4.0",
+  "authors": [
+    {
+      "name": "Ohne Angabe",
+      "role": "Author"
+    }
+  ],
+  "params": {
+    "showCoverPage": false,
+    "behaviour": {
+      "baseColor": "#002f6c",
+      "defaultTableOfContents": true,
+      "displaySummary": true
+    },
+    "chapters": [
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "1 Texte"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Einführung"
+                },
+                "params": {
+                  "text": "<h2>Baustein «einfuehrung»</h2><p>Dieses Buch zeigt <strong>jeden Baustein einmal</strong>. Der Name steht jeweils im Titel. So können Sie prüfen, ob alles funktioniert, und auswählen, was Sie für eine Einheit brauchen.</p><h3>Lernziele</h3><p>Sie können …<br>• alle Bausteine ausprobieren,<br>• passende Bausteine für die eigene Einheit wählen.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Baustein «text»"
+                },
+                "params": {
+                  "text": "<h2>Baustein «text»</h2><p>Freier Text mit <strong>Hervorhebungen</strong>, für Aufträge, Hinweise und Lesetexte.</p><h2>Baustein «einstieg»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Einstieg"
+                },
+                "params": {
+                  "text": "<h3>Vor dem Beitrag</h3><p>Besprechen Sie die Fragen zu zweit (3 Minuten).</p><p><strong>1.</strong> Wo ist es bei Ihrer Arbeit im Sommer am heissesten?<br><strong>2.</strong> Was macht Ihr Betrieb, wenn es sehr heiss ist?<br><strong>3.</strong> Wie gut können Sie sich an heissen Tagen konzentrieren?</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «aufklappen»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "metadata": {
+                  "title": "Begriffe"
+                },
+                "params": {
+                  "hTag": "h3",
+                  "panels": [
+                    {
+                      "title": "Suva",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "metadata": {
+                          "title": "Suva"
+                        },
+                        "params": {
+                          "text": "<p>Die grösste Unfallversicherung der Schweiz.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "hitzefrei",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "metadata": {
+                          "title": "hitzefrei"
+                        },
+                        "params": {
+                          "text": "<p>Die Arbeit endet früher, weil es zu heiss ist.</p>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "2 Medien"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «audio»</h2><p>Hörbeitrag, direkt von SRF abgespielt.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Audio",
+                "metadata": {
+                  "title": "Wenn der Chef hitzefrei gibt, Rendez-vous vom 15.07.2026"
+                },
+                "params": {
+                  "files": [
+                    {
+                      "path": "https://download-media.srf.ch/world/audio/Rendez-vous_radio/2026/07/Rendez-vous_radio_AUDI20260715_RS_0062_248c9d37396c493b8684848aa47330bd.mp3",
+                      "copyright": {
+                        "license": "C",
+                        "title": "Wenn der Chef hitzefrei gibt, Rendez-vous vom 15.07.2026",
+                        "author": "SRF",
+                        "source": "https://www.srf.ch/play/embed?urn=urn:srf:audio:c4eefed8-acb7-39f1-9017-62c1241f02f5"
+                      }
+                    }
+                  ],
+                  "playerMode": "full",
+                  "fitToWrapper": true
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Link zum Beitrag"
+                },
+                "params": {
+                  "text": "<p>Kein Ton? Öffnen Sie den Beitrag <a href=\"https://www.srf.ch/play/embed?urn=urn:srf:audio:c4eefed8-acb7-39f1-9017-62c1241f02f5\" target=\"_blank\">direkt bei SRF</a>.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «video» mit SRF</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.IFrameEmbed",
+                "metadata": {
+                  "title": "SRF-Jahresrückblick 2026, Teil I"
+                },
+                "params": {
+                  "source": "https://www.srf.ch/play/embed?urn=urn:srf:video:2446c88f-b509-45cd-b64a-dff887f3e9c6",
+                  "width": "800",
+                  "height": "450",
+                  "resizeSupported": true,
+                  "minWidth": "300"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Link zum Video"
+                },
+                "params": {
+                  "text": "<p>Erscheint «Ihr Webbrowser wird nicht unterstützt», laden Sie die Seite neu. Sie können das Video auch <a href=\"https://www.srf.ch/play/embed?urn=urn:srf:video:2446c88f-b509-45cd-b64a-dff887f3e9c6\" target=\"_blank\">direkt bei SRF</a> öffnen.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «video» mit YouTube</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Video",
+                "metadata": {
+                  "title": "Big Buck Bunny"
+                },
+                "params": {
+                  "sources": [
+                    {
+                      "path": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «einbetten»</h2><p>Eine Webseite im Rahmen, zum Beispiel eine Umfrage.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.IFrameEmbed",
+                "metadata": {
+                  "title": "Beispielseite"
+                },
+                "params": {
+                  "source": "https://example.org/",
+                  "width": "800",
+                  "height": "300",
+                  "resizeSupported": true,
+                  "minWidth": "300"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «bildpunkte»</h2><p>Klicken Sie auf die Nummern im Bild.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.ImageHotspots",
+                "metadata": {
+                  "title": "Niscemi am Abgrund"
+                },
+                "params": {
+                  "image": {
+                    "path": "bilder/niscemi-ganz.jpg",
+                    "copyright": {
+                      "license": "CC BY-SA",
+                      "title": "Frana di Niscemi 26 Gen 2026 ore 09 10.jpg",
+                      "author": "Gianfrancodp",
+                      "source": "https://commons.wikimedia.org/wiki/File:Frana_di_Niscemi_26_Gen_2026_ore_09_10.jpg",
+                      "year": "2026",
+                      "version": "4.0"
+                    }
+                  },
+                  "backgroundImageAltText": "Luftbild der Stadt Niscemi. Direkt unter den Häusern ist der Hang abgebrochen.",
+                  "globalIconType": "numbers",
+                  "globalColor": "#002f6c",
+                  "hotspots": [
+                    {
+                      "position": {
+                        "x": 41,
+                        "y": 33
+                      },
+                      "header": "Häuser am Rand",
+                      "content": [
+                        {
+                          "library": "H5P.Text",
+                          "metadata": {
+                            "title": "Häuser am Rand"
+                          },
+                          "params": {
+                            "text": "<p>Diese Häuser stehen direkt an der Abbruchkante. 1500 Menschen werden evakuiert.</p>"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "position": {
+                        "x": 62,
+                        "y": 40
+                      },
+                      "header": "Abbruchkante",
+                      "content": [
+                        {
+                          "library": "H5P.Text",
+                          "metadata": {
+                            "title": "Abbruchkante"
+                          },
+                          "params": {
+                            "text": "<p>Hier sackt der Boden weg. Das geschieht auf über 4 Kilometern Länge.</p>"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "position": {
+                        "x": 38,
+                        "y": 56.99999999999999
+                      },
+                      "header": "Risse im Hang",
+                      "content": [
+                        {
+                          "library": "H5P.Text",
+                          "metadata": {
+                            "title": "Risse im Hang"
+                          },
+                          "params": {
+                            "text": "<p>Auch weiter unten ist der Boden aufgerissen.</p>"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «zeitstrahl»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Timeline",
+                "metadata": {
+                  "title": "Drei Daten der Schweizer Demokratie"
+                },
+                "params": {
+                  "timeline": {
+                    "headline": "Drei Daten der Schweizer Demokratie",
+                    "text": "<p>Klicken Sie rechts auf den Pfeil.</p>",
+                    "language": "de",
+                    "height": 500,
+                    "date": [
+                      {
+                        "startDate": "1848,9,12",
+                        "headline": "Bundesverfassung",
+                        "text": "<p>Die Schweiz wird ein Bundesstaat.</p>",
+                        "asset": {}
+                      },
+                      {
+                        "startDate": "1971,2,7",
+                        "headline": "Frauenstimmrecht",
+                        "text": "<p>Die Männer stimmen dem Stimmrecht für Frauen auf Bundesebene zu.</p>",
+                        "asset": {}
+                      },
+                      {
+                        "startDate": "2002,9,10",
+                        "headline": "UNO",
+                        "text": "<p>Die Schweiz tritt der UNO bei.</p>",
+                        "asset": {}
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «bild»</h2><p>Eine Grafik, als SVG gezeichnet.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "metadata": {
+                  "title": "Eine Rechnung aufgeteilt"
+                },
+                "params": {
+                  "file": {
+                    "path": "bilder/rechnung-ganz.png",
+                    "copyright": {
+                      "license": "CC BY-SA",
+                      "title": "Eine Rechnung aufgeteilt",
+                      "author": "lms-kurslab",
+                      "version": "4.0"
+                    }
+                  },
+                  "alt": "Balken einer Rechnung von 2000 Franken: 300 Franken Franchise, 170 Franken Selbstbehalt, 1530 Franken Krankenkasse"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "3 Begriffe"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «karteikarten»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Dialogcards",
+                "metadata": {
+                  "title": "Begriffe zum Beitrag"
+                },
+                "params": {
+                  "title": "<p>Begriffe zum Beitrag</p>",
+                  "mode": "normal",
+                  "description": "<p>Erklären Sie den Begriff in eigenen Worten. Dann drehen Sie die Karte um.</p>",
+                  "dialogs": [
+                    {
+                      "text": "<p>Suva</p>",
+                      "answer": "<p>die grösste Unfallversicherung der Schweiz</p>",
+                      "tips": {
+                        "front": "Wer zahlt nach einem Arbeitsunfall?"
+                      }
+                    },
+                    {
+                      "text": "<p>priorisieren</p>",
+                      "answer": "<p>das Wichtigste zuerst erledigen</p>",
+                      "tips": {
+                        "front": "Was kommt zuerst?"
+                      }
+                    },
+                    {
+                      "text": "<p>produktiv arbeiten</p>",
+                      "answer": "<p>in der Arbeitszeit viel zustande bringen</p>",
+                      "tips": {
+                        "front": "Wie viel schaffen Sie in einer Stunde?"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «memory»</h2><p>Finden Sie zu jedem Bild den passenden Satz.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MemoryGame",
+                "metadata": {
+                  "title": "Memory-Spiel"
+                },
+                "params": {
+                  "cards": [
+                    {
+                      "image": {
+                        "path": "bilder/bundeshaus.jpg",
+                        "copyright": {
+                          "license": "CC BY-SA",
+                          "title": "Bundeshaus in Bern 2022.jpg",
+                          "author": "August Geyler",
+                          "source": "https://commons.wikimedia.org/wiki/File:Bundeshaus_in_Bern_2022.jpg",
+                          "year": "2022",
+                          "version": "4.0"
+                        }
+                      },
+                      "imageAlt": "Bundeshaus",
+                      "match": {
+                        "path": "bilder/bundeshaus-text.jpg"
+                      },
+                      "matchAlt": "Hier tagt das Parlament",
+                      "description": "Bundeshaus: Hier tagt das Parlament"
+                    },
+                    {
+                      "image": {
+                        "path": "bilder/matterhorn.jpg",
+                        "copyright": {
+                          "license": "CC BY-SA",
+                          "title": "CH.VS.Zermatt 2021-10-17 Matterhorn 8726.jpg",
+                          "author": "Roy Egloff",
+                          "source": "https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg",
+                          "year": "2021",
+                          "version": "4.0"
+                        }
+                      },
+                      "imageAlt": "Matterhorn",
+                      "match": {
+                        "path": "bilder/matterhorn-text.jpg"
+                      },
+                      "matchAlt": "Wahrzeichen von Zermatt",
+                      "description": "Matterhorn: Wahrzeichen von Zermatt"
+                    },
+                    {
+                      "image": {
+                        "path": "bilder/staubbachfall.jpg",
+                        "copyright": {
+                          "license": "CC BY",
+                          "title": "Staubbachfall, Lauterbrunnen, Switzerland (50098355287).jpg",
+                          "author": "kuhnmi",
+                          "source": "https://commons.wikimedia.org/wiki/File:Staubbachfall,_Lauterbrunnen,_Switzerland_(50098355287).jpg",
+                          "year": "2020",
+                          "version": "2.0"
+                        }
+                      },
+                      "imageAlt": "Staubbachfall",
+                      "match": {
+                        "path": "bilder/staubbachfall-text.jpg"
+                      },
+                      "matchAlt": "Wasserfall in Lauterbrunnen",
+                      "description": "Staubbachfall: Wasserfall in Lauterbrunnen"
+                    },
+                    {
+                      "image": {
+                        "path": "bilder/niscemi.jpg",
+                        "copyright": {
+                          "license": "CC BY-SA",
+                          "title": "Frana di Niscemi 26 Gen 2026 ore 09 10.jpg",
+                          "author": "Gianfrancodp",
+                          "source": "https://commons.wikimedia.org/wiki/File:Frana_di_Niscemi_26_Gen_2026_ore_09_10.jpg",
+                          "year": "2026",
+                          "version": "4.0"
+                        }
+                      },
+                      "imageAlt": "Niscemi, Sizilien",
+                      "match": {
+                        "path": "bilder/niscemi-text.jpg"
+                      },
+                      "matchAlt": "Ein Dorf am Abgrund",
+                      "description": "Niscemi, Sizilien: Ein Dorf am Abgrund"
+                    }
+                  ],
+                  "behaviour": {
+                    "useGrid": true,
+                    "allowRetry": true,
+                    "numCardsToUse": 4
+                  },
+                  "lookNFeel": {
+                    "themeColor": "#002f6c"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "4 Fragen"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «fragenset»</h2><p>Die Antworten finden Sie im Hörbeitrag in Kapitel 2.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.QuestionSet",
+                "metadata": {
+                  "title": "Fragen zu hitzefrei"
+                },
+                "params": {
+                  "introPage": {
+                    "showIntroPage": false
+                  },
+                  "progressType": "dots",
+                  "passPercentage": 60,
+                  "randomQuestions": true,
+                  "questions": [
+                    {
+                      "library": "H5P.MultiChoice",
+                      "metadata": {
+                        "title": "Regelung"
+                      },
+                      "params": {
+                        "question": "<p>Was gilt in der Firma, sobald es mindestens 30 Grad warm ist?</p>",
+                        "answers": [
+                          {
+                            "text": "Sechs Stunden Arbeit zum gleichen Lohn",
+                            "correct": true,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Richtig. Am Nachmittag haben die Angestellten hitzefrei."
+                            }
+                          },
+                          {
+                            "text": "Sechs Stunden Arbeit zu tieferem Lohn",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Die Angestellten arbeiten sechs Stunden und erhalten den gleichen Lohn."
+                            }
+                          },
+                          {
+                            "text": "Acht Stunden Arbeit mit längeren Pausen",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Die Angestellten arbeiten sechs Stunden und erhalten den gleichen Lohn."
+                            }
+                          }
+                        ],
+                        "behaviour": {
+                          "type": "single",
+                          "randomAnswers": true
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.TrueFalse",
+                      "metadata": {
+                        "title": "Gesetz"
+                      },
+                      "params": {
+                        "question": "<p>Das Schweizer Gesetz legt fest, ab welcher Temperatur nicht mehr gearbeitet werden darf.</p>",
+                        "correct": "false",
+                        "behaviour": {
+                          "feedbackOnCorrect": "Richtig. Eine Temperatur steht nicht im Gesetz, die Betriebe müssen ihre Angestellten aber schützen.",
+                          "feedbackOnWrong": "Falsch. Eine Temperatur steht nicht im Gesetz, die Betriebe müssen ihre Angestellten aber schützen."
+                        }
+                      }
+                    }
+                  ],
+                  "endGame": {
+                    "showResultPage": true,
+                    "overallFeedback": [
+                      {
+                        "from": 0,
+                        "to": 59,
+                        "feedback": "Hören Sie den Beitrag nochmals an und versuchen Sie es erneut."
+                      },
+                      {
+                        "from": 60,
+                        "to": 100,
+                        "feedback": "Gut gemacht, Sie haben den Beitrag verstanden."
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «zusammenfassung»</h2><p>Wählen Sie jedes Mal den Satz, der stimmt.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Summary",
+                "metadata": {
+                  "title": "Zusammenfassung"
+                },
+                "params": {
+                  "intro": "<p><strong>Bauen Sie die Zusammenfassung.</strong> Zu jedem Punkt erscheinen drei Sätze. Wählen Sie den Satz, der zum Beitrag passt.</p>",
+                  "summaries": [
+                    {
+                      "summary": [
+                        "<p>Ab 30 Grad arbeitet die Firma sechs Stunden zum gleichen Lohn.</p>",
+                        "<p>Ab 30 Grad arbeitet die Firma sechs Stunden zu tieferem Lohn.</p>",
+                        "<p>Ab 30 Grad schliesst die Firma für den ganzen Tag.</p>"
+                      ],
+                      "tip": "Was geschieht mit dem Lohn?"
+                    },
+                    {
+                      "summary": [
+                        "<p>An heissen Tagen passieren mehr Unfälle.</p>",
+                        "<p>An heissen Tagen passieren weniger Unfälle.</p>",
+                        "<p>An heissen Tagen passieren gleich viele Unfälle.</p>"
+                      ],
+                      "tip": "Was geschieht mit der Konzentration?"
+                    }
+                  ],
+                  "overallFeedback": [
+                    {
+                      "from": 0,
+                      "to": 59,
+                      "feedback": "Hören Sie den Beitrag nochmals an und versuchen Sie es erneut."
+                    },
+                    {
+                      "from": 60,
+                      "to": 100,
+                      "feedback": "Gut gemacht. Oben steht jetzt Ihre Zusammenfassung."
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «lueckentext»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Ursache und Folge"
+                },
+                "params": {
+                  "taskDescription": "<p>Ziehen Sie die passenden Wörter in den Text.</p>",
+                  "textField": "Bei grosser Hitze kühlt sich der Körper durch *Schwitzen:Die Haut wird nass*. Darum sinkt die *Konzentration:Aufmerksamkeit bei der Arbeit*, und es passieren mehr *Unfälle:Dafür ist die Suva zuständig*.",
+                  "distractors": "*Motivation* *Ferien*"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «markieren»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MarkTheWords",
+                "metadata": {
+                  "title": "Behauptet oder belegt?"
+                },
+                "params": {
+                  "taskDescription": "<p>Markieren Sie die zwei Signalwörter.</p>",
+                  "textField": "<p>Die Regelung *soll* den Teamgeist stärken. Sie gilt ab 30 Grad. *Laut* dem Chef lohnt sie sich.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «zuordnen»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Auftrag"
+                },
+                "params": {
+                  "text": "<p>Ziehen Sie jedes Wort in die passende Gruppe.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragQuestion",
+                "metadata": {
+                  "title": "Hitze im Betrieb"
+                },
+                "params": {
+                  "question": {
+                    "task": {
+                      "elements": [
+                        {
+                          "type": {
+                            "library": "H5P.AdvancedText",
+                            "metadata": {
+                              "title": "müde werden"
+                            },
+                            "params": {
+                              "text": "<p>müde werden</p>"
+                            }
+                          },
+                          "dropZones": [
+                            "0",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "library": "H5P.AdvancedText",
+                            "metadata": {
+                              "title": "früher Feierabend"
+                            },
+                            "params": {
+                              "text": "<p>früher Feierabend</p>"
+                            }
+                          },
+                          "dropZones": [
+                            "0",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "library": "H5P.AdvancedText",
+                            "metadata": {
+                              "title": "längere Pausen"
+                            },
+                            "params": {
+                              "text": "<p>längere Pausen</p>"
+                            }
+                          },
+                          "dropZones": [
+                            "0",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "library": "H5P.AdvancedText",
+                            "metadata": {
+                              "title": "schwitzen"
+                            },
+                            "params": {
+                              "text": "<p>schwitzen</p>"
+                            }
+                          },
+                          "dropZones": [
+                            "0",
+                            "1"
+                          ]
+                        }
+                      ],
+                      "dropZones": [
+                        {
+                          "label": "Folge der Hitze",
+                          "showLabel": true,
+                          "correctElements": [
+                            "3",
+                            "0"
+                          ],
+                          "autoAlign": true
+                        },
+                        {
+                          "label": "Massnahme im Betrieb",
+                          "showLabel": true,
+                          "correctElements": [
+                            "2",
+                            "1"
+                          ],
+                          "autoAlign": true
+                        }
+                      ]
+                    }
+                  },
+                  "behaviour": {
+                    "dropZoneHighlighting": "always"
+                  },
+                  "overallFeedback": [
+                    {
+                      "from": 0,
+                      "to": 59,
+                      "feedback": "Versuchen Sie es nochmals."
+                    },
+                    {
+                      "from": 60,
+                      "to": 100,
+                      "feedback": "Gut gemacht."
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «kurzfragen» (in Erprobung)</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.SingleChoiceSet",
+                "metadata": {
+                  "title": "Kurz wiederholt"
+                },
+                "params": {
+                  "choices": [
+                    {
+                      "question": "<p>Ab welcher Temperatur gibt die Firma hitzefrei?</p>",
+                      "answers": [
+                        "<p>30 Grad</p>",
+                        "<p>25 Grad</p>",
+                        "<p>35 Grad</p>"
+                      ]
+                    },
+                    {
+                      "question": "<p>Wie lange arbeiten die Angestellten dann?</p>",
+                      "answers": [
+                        "<p>6 Stunden</p>",
+                        "<p>4 Stunden</p>",
+                        "<p>8 Stunden</p>"
+                      ]
+                    }
+                  ],
+                  "overallFeedback": [
+                    {
+                      "from": 0,
+                      "to": 59,
+                      "feedback": "Versuchen Sie es nochmals."
+                    },
+                    {
+                      "from": 60,
+                      "to": 100,
+                      "feedback": "Gut gemacht."
+                    }
+                  ],
+                  "behaviour": {
+                    "autoContinue": false,
+                    "soundEffectsEnabled": false,
+                    "passPercentage": 60
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "5 Schreiben"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «freitext»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Essay",
+                "metadata": {
+                  "title": "Ihre Meinung"
+                },
+                "params": {
+                  "taskDescription": "<p>Soll es ab 30 Grad für alle hitzefrei geben? Nehmen Sie in zwei bis drei Sätzen Stellung.</p>",
+                  "placeholderText": "Schreiben Sie hier Ihre Antwort …",
+                  "keywords": [
+                    {
+                      "keyword": "weil",
+                      "alternatives": [
+                        "denn",
+                        "deshalb"
+                      ],
+                      "options": {
+                        "points": 1,
+                        "caseSensitive": false,
+                        "feedbackIncluded": "Sie begründen Ihre Meinung.",
+                        "feedbackIncludedWord": "none",
+                        "feedbackMissed": "Begründen Sie Ihre Meinung, zum Beispiel mit «weil».",
+                        "feedbackMissedWord": "none"
+                      }
+                    }
+                  ],
+                  "solution": {
+                    "introduction": "<p>So könnte eine Antwort lauten. Ihre darf anders aussehen.</p>",
+                    "sample": "Ich bin dafür, weil an heissen Tagen mehr Unfälle passieren."
+                  },
+                  "behaviour": {
+                    "ignoreScoring": true,
+                    "minimumLength": 80,
+                    "inputFieldSize": "3"
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «dokument»</h2><p>Export als Word-Datei.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DocumentationTool",
+                "metadata": {
+                  "title": "Hitzefrei für alle?"
+                },
+                "params": {
+                  "taskDescription": "Hitzefrei für alle?",
+                  "i10n": {
+                    "previousLabel": "Vorherige Seite",
+                    "previous": "Zurück",
+                    "nextLabel": "Nächste Seite",
+                    "next": "Weiter",
+                    "closeLabel": "Schliessen"
+                  },
+                  "pagesList": [
+                    {
+                      "library": "H5P.StandardPage",
+                      "metadata": {
+                        "title": "Ihre Meinung"
+                      },
+                      "params": {
+                        "elementList": [
+                          {
+                            "library": "H5P.TextInputField",
+                            "metadata": {
+                              "title": "Antwort"
+                            },
+                            "params": {
+                              "taskDescription": "<p>Was ist Ihre Meinung? Schreiben Sie einen Satz.</p>",
+                              "placeholderText": "Schreiben Sie hier …",
+                              "inputFieldSize": "1",
+                              "requiredField": true
+                            }
+                          },
+                          {
+                            "library": "H5P.TextInputField",
+                            "metadata": {
+                              "title": "Antwort"
+                            },
+                            "params": {
+                              "taskDescription": "<p>Welches Argument spricht dagegen?</p>",
+                              "placeholderText": "Schreiben Sie hier …",
+                              "inputFieldSize": "3",
+                              "requiredField": false
+                            }
+                          }
+                        ],
+                        "helpTextLabel": "Weitere Informationen"
+                      }
+                    },
+                    {
+                      "library": "H5P.DocumentExportPage",
+                      "metadata": {
+                        "title": "Dokument"
+                      },
+                      "params": {
+                        "description": "<p>Klicken Sie auf «Dokument erstellen». Oben rechts laden Sie den Text mit dem Wolken-Symbol als Word-Datei herunter.</p><p>Zum Schluss klicken Sie auf «Erledigt». Dann zählt das Kapitel als bearbeitet.</p>",
+                        "createDocumentLabel": "Dokument erstellen",
+                        "submitTextLabel": "Erledigt",
+                        "submitSuccessTextLabel": "Das Kapitel zählt als bearbeitet. Ihre Lehrperson sieht den Text nur in der Word-Datei.",
+                        "selectAllTextLabel": "Text markieren",
+                        "exportTextLabel": "Als Word-Datei herunterladen",
+                        "helpTextLabel": "Weitere Informationen",
+                        "requiresInputErrorMessage": "Auf diesen Seiten fehlen Pflichtangaben: @pages",
+                        "tooltipExitText": "Schliessen",
+                        "ariaLabelExitText": "Schliessen"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "6 Rückblick"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «lernjournal»</h2><p>Export als Word-Datei.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DocumentationTool",
+                "metadata": {
+                  "title": "Mein Lernjournal"
+                },
+                "params": {
+                  "taskDescription": "Mein Lernjournal",
+                  "i10n": {
+                    "previousLabel": "Vorherige Seite",
+                    "previous": "Zurück",
+                    "nextLabel": "Nächste Seite",
+                    "next": "Weiter",
+                    "closeLabel": "Schliessen"
+                  },
+                  "pagesList": [
+                    {
+                      "library": "H5P.GoalsPage",
+                      "metadata": {
+                        "title": "Meine Ziele"
+                      },
+                      "params": {
+                        "description": "<p>Setzen Sie sich ein bis drei Ziele für diese Einheit.</p>",
+                        "defineGoalText": "Neues Ziel",
+                        "definedGoalLabel": "Eigenes Ziel",
+                        "defineGoalPlaceholder": "Schreiben Sie hier …",
+                        "goalsAddedText": "Anzahl Ziele:",
+                        "specifyGoalText": "Genauer beschreiben",
+                        "removeGoalText": "Ziel entfernen",
+                        "helpTextLabel": "Weitere Informationen"
+                      }
+                    },
+                    {
+                      "library": "H5P.StandardPage",
+                      "metadata": {
+                        "title": "Rückblick"
+                      },
+                      "params": {
+                        "elementList": [
+                          {
+                            "library": "H5P.TextInputField",
+                            "metadata": {
+                              "title": "Antwort"
+                            },
+                            "params": {
+                              "taskDescription": "<p>Was ist Ihnen gut gelungen?</p>",
+                              "placeholderText": "Schreiben Sie hier …",
+                              "inputFieldSize": "3",
+                              "requiredField": false
+                            }
+                          }
+                        ],
+                        "helpTextLabel": "Weitere Informationen"
+                      }
+                    },
+                    {
+                      "library": "H5P.GoalsAssessmentPage",
+                      "metadata": {
+                        "title": "Ziele einschätzen"
+                      },
+                      "params": {
+                        "description": "<p>Wie gut haben Sie Ihre Ziele erreicht?</p>",
+                        "lowRating": "Noch nicht erreicht",
+                        "midRating": "Teilweise erreicht",
+                        "highRating": "Erreicht",
+                        "noGoalsText": "Sie haben noch keine Ziele gesetzt.",
+                        "legendHeader": "Stufen:",
+                        "goalHeader": "Ziele",
+                        "ratingHeader": "Einschätzung",
+                        "helpTextLabel": "Weitere Informationen"
+                      }
+                    },
+                    {
+                      "library": "H5P.DocumentExportPage",
+                      "metadata": {
+                        "title": "Dokument"
+                      },
+                      "params": {
+                        "description": "<p>Klicken Sie auf «Dokument erstellen». Danach laden Sie es oben rechts mit dem Wolken-Symbol als Word-Datei herunter.</p><p>Zum Schluss klicken Sie auf «Erledigt». Dann zählt das Kapitel als bearbeitet.</p>",
+                        "createDocumentLabel": "Dokument erstellen",
+                        "submitTextLabel": "Erledigt",
+                        "submitSuccessTextLabel": "Das Kapitel zählt als bearbeitet. Ihre Lehrperson sieht den Text nur in der Word-Datei.",
+                        "selectAllTextLabel": "Text markieren",
+                        "exportTextLabel": "Als Word-Datei herunterladen",
+                        "helpTextLabel": "Weitere Informationen",
+                        "requiresInputErrorMessage": "Auf diesen Seiten fehlen Pflichtangaben: @pages",
+                        "tooltipExitText": "Schliessen",
+                        "ariaLabelExitText": "Schliessen"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «sprechen» (in Erprobung)</h2><p>Export als Audiodatei. Der Browser fragt nach dem Mikrofon.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AudioRecorder",
+                "metadata": {
+                  "title": "Aufnahme"
+                },
+                "params": {
+                  "title": "Nehmen Sie Ihre Meinung in 30 Sekunden auf. Laden Sie die Aufnahme danach herunter.",
+                  "l10n": {
+                    "recordAnswer": "Aufnehmen",
+                    "pause": "Pause",
+                    "continue": "Weiter aufnehmen",
+                    "download": "Herunterladen",
+                    "done": "Fertig",
+                    "retry": "Neu aufnehmen",
+                    "microphoneNotSupported": "Ihr Browser unterstützt das Mikrofon nicht.",
+                    "microphoneInaccessible": "Kein Zugriff auf das Mikrofon. Erlauben Sie es im Browser.",
+                    "insecureNotAllowed": "Aufnahmen gehen nur auf einer https-Seite.",
+                    "statusReadyToRecord": "Klicken Sie auf «Aufnehmen».",
+                    "statusRecording": "Aufnahme läuft …",
+                    "statusPaused": "Pause. Klicken Sie auf «Weiter aufnehmen».",
+                    "statusFinishedRecording": "Ihre Aufnahme ist fertig.",
+                    "downloadRecording": "Laden Sie die Aufnahme herunter oder nehmen Sie neu auf.",
+                    "retryDialogHeaderText": "Neu aufnehmen?",
+                    "retryDialogBodyText": "Die jetzige Aufnahme geht verloren.",
+                    "retryDialogConfirmText": "Neu aufnehmen",
+                    "retryDialogCancelText": "Abbrechen",
+                    "statusCantCreateTheAudioFile": "Die Audiodatei liess sich nicht erstellen."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

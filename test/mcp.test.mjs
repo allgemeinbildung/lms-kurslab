@@ -1,0 +1,131 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync, readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
+let tmp, kind, puffer = '', nextId = 1;
+const wartend = new Map();
+
+function senden(msg) { kind.stdin.write(JSON.stringify(msg) + '\n'); }
+function anfrage(method, params) {
+  const id = nextId++;
+  return new Promise((ok, nein) => {
+    wartend.set(id, { ok, nein });
+    senden({ jsonrpc: '2.0', id, method, params });
+  });
+}
+const aufruf = async (name, args) => (await anfrage('tools/call', { name, arguments: args })).result;
+
+before(async () => {
+  tmp = mkdtempSync(join(tmpdir(), 'lms-kurslab-mcp-'));
+  kind = spawn(process.execPath, [join(WURZEL, 'bin', 'lms-kurslab-mcp.mjs'), '--ausgabe', tmp, '--quellen', join(WURZEL, 'test', 'fixtures'), '--arbeitsordner', tmp, '--ohne-browser'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  kind.stderr.on('data', () => {});
+  kind.stdout.on('data', d => {
+    puffer += d;
+    let i;
+    while ((i = puffer.indexOf('\n')) >= 0) {
+      const zeile = puffer.slice(0, i).trim();
+      puffer = puffer.slice(i + 1);
+      if (!zeile) continue;
+      const m = JSON.parse(zeile);
+      if (m.id !== undefined && wartend.has(m.id)) { wartend.get(m.id).ok(m); wartend.delete(m.id); }
+    }
+  });
+  const init = await anfrage('initialize', {
+    protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' },
+  });
+  assert.ok(init.result.serverInfo);
+  senden({ jsonrpc: '2.0', method: 'notifications/initialized' });
+});
+
+after(() => {
+  kind?.stdin.end();
+  kind?.kill();
+  if (tmp) rmSync(tmp, { recursive: true, force: true });
+});
+
+test('tools/list: Werkzeuge für Quellen und Einheiten', async () => {
+  const r = await anfrage('tools/list', {});
+  const namen = r.result.tools.map(t => t.name).sort();
+  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'kommentar_beantworten', 'kommentare_abholen', 'paket_speichern', 'paket_stand', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
+  for (const t of r.result.tools) console.error(`${t.name}: ${t.description}`);
+});
+
+test('vorgaben ohne Zweck: Liste', async () => {
+  const r = await aufruf('kurslab_vorgaben', {});
+  assert.ok(!r.isError);
+  assert.match(r.content[0].text, /verstaendnis-pruefen/);
+});
+
+test('vorgaben mit Zweck: allgemein und Zweckdatei', async () => {
+  const r = await aufruf('kurslab_vorgaben', { zweck: 'zusammenfassen' });
+  assert.ok(!r.isError);
+  assert.match(r.content[0].text, /Allgemein/);
+  assert.match(r.content[0].text, /Zusammenfassen/);
+  const falsch = await aufruf('kurslab_vorgaben', { zweck: 'gibtsnicht' });
+  assert.equal(falsch.isError, true);
+});
+
+test('pruefen: Quelle mit Fehler (poolSize, Eszett)', async () => {
+  const quelle = {
+    type: 'H5P.QuestionSet', title: 'Test', language: 'de', license: 'CC BY-SA', licenseVersion: '4.0',
+    authors: [{ name: 'X', role: 'Author' }], params: { poolSize: 3, intro: 'Grossßartig' },
+  };
+  const r = await aufruf('kurslab_pruefen', { quelle });
+  assert.ok(!r.isError);
+  assert.equal(r.structuredContent.ok, false);
+  assert.ok(r.structuredContent.fehler.some(f => f.regel === 'poolsize'));
+  assert.match(r.content[0].text, /\[poolsize\]/);
+});
+
+test('pruefen: Pfad ausserhalb wird abgelehnt', async () => {
+  const r = await aufruf('kurslab_pruefen', { pfad: join(WURZEL, 'package.json') });
+  assert.equal(r.isError, true);
+  assert.match(r.content[0].text, /ausserhalb/);
+  const hoch = await aufruf('kurslab_pruefen', { pfad: '../package.json' });
+  assert.equal(hoch.isError, true);
+});
+
+test('pruefen: weder quelle noch pfad ist ein Fehler', async () => {
+  const r = await aufruf('kurslab_pruefen', {});
+  assert.equal(r.isError, true);
+});
+
+test('bauen: test/fixtures/buch.json → ok, Dateien im Temp-Ordner', { timeout: 300000 }, async () => {
+  const r = await aufruf('kurslab_bauen', { pfad: 'buch.json' });
+  assert.ok(!r.isError, r.content[0].text);
+  assert.equal(r.structuredContent.status, 'ok');
+  const ziel = r.structuredContent.ziel;
+  assert.ok(ziel.startsWith(tmp), ziel);
+  assert.ok(existsSync(r.structuredContent.h5p));
+  assert.ok(existsSync(r.structuredContent.scorm));
+  assert.ok(readdirSync(tmp).length > 0);
+});
+
+test('Einheit: anlegen, schreiben, ändern, Werkstatt, Rezept; nur im Arbeitsordner', { timeout: 120000 }, async () => {
+  const t = async (n, a) => { const r = await aufruf(`kurslab_${n}`, a); return { fehler: !!r.isError, text: r.content[0].text }; }, datei = 'einheiten/probe/probe.yaml';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200"><rect width="800" height="200" fill="#cde"/><text x="20" y="100" font-size="40">Schema</text></svg>';
+  assert.match((await t('bausteine', { art: ['bild', 'fragenset'] })).text, /svg[\s\S]*korrektur/); assert.ok((await t('bausteine', { art: ['toString'] })).fehler);
+  let r = await t('einheit_anlegen', { datei, rezept: 'kurzeinheit-beitrag', ohne: ['audio'] }); assert.ok(!r.fehler, r.text); assert.match(r.text, /TODO/);
+  assert.ok((await t('einheit_anlegen', { datei, rezept: 'kurzeinheit-beitrag' })).fehler);
+  assert.match((await t('einheit_pruefen', { datei })).text, /Kapitel 1 «TODO|Kapitel 1 «Einstieg», Baustein 1 \(einfuehrung\)/); assert.ok((await t('paket_speichern', { datei })).fehler);
+  assert.ok(!(await t('svg_schreiben', { datei, name: 'schema', svg })).fehler); assert.ok((await t('svg_schreiben', { datei, name: 'schema', svg })).fehler); assert.ok((await t('svg_schreiben', { datei, name: '../x', svg })).fehler);
+  assert.match((await t('profil', {})).text, /fehlt noch/); assert.ok((await t('profil', { farbe: 'rot' })).fehler); assert.match((await t('profil', { autor: 'Vera Muster' })).text, /Vera Muster/);
+  const inhalt = 'titel: Probe\nkapitel:\n  - titel: Eins\n    bausteine:\n      - { art: text, html: Hallo }\n      - { art: bild, bild: medien/schema.svg, alt: Schema, lizenz: CC0, urheber: X, quelle: eigene Darstellung }\n';
+  r = await t('einheit_schreiben', { datei, inhalt }); assert.match(r.text, /Keine Fehler/);
+  r = await t('werkstatt_oeffnen', { datei }); assert.match(r.text, /http:\/\/127\.0\.0\.1:\d+\/[\s\S]*Vorschau aktuell/); const adresse = /http\S+/.exec(r.text)[0];
+  assert.equal(/http\S+/.exec((await t('werkstatt_oeffnen', { datei })).text)[0], adresse); assert.equal((await fetch(adresse)).status, 200);
+  assert.match((await t('einheit_aendern', { datei, alt: 'Hallo', neu: 'Guten Tag' })).text, /Keine Fehler/); assert.ok((await t('einheit_aendern', { datei, alt: 'Hallo', neu: 'x' })).fehler);
+  assert.match((await t('einheit_aendern', { datei, alt: 'titel: Probe', neu: 'titel: "Probe' })).text, /Nichts geschrieben/); assert.match(readFileSync(join(tmp, datei), 'utf8'), /Guten Tag/);
+  writeFileSync(join(tmp, datei), inhalt.replace('Hallo', 'von Hand')); assert.match((await t('einheit_schreiben', { datei, inhalt })).text, /seither geändert/);
+  await t('einheit_lesen', { datei }); assert.ok(!(await t('einheit_schreiben', { datei, inhalt })).fehler);
+  assert.ok(!(await t('rezept_speichern', { datei, name: 'Mein Ablauf', zweck: 'Probe' })).fehler); assert.match((await t('rezepte', {})).text, /mein-ablauf \(eigenes\): Probe/);
+  assert.ok((await t('rezept_speichern', { datei, name: 'kurzeinheit-beitrag', zweck: 'x' })).fehler);
+  writeFileSync(join(tmp, 'rezepte', 'kaputt.yaml'), 'name: x'); assert.match((await t('rezepte', {})).text, /kaputt \(eigenes\): fehlerhaft/);
+  assert.ok(!(await t('einheit_anlegen', { datei: 'einheiten/zwei/zwei.yaml', rezept: 'mein-ablauf' })).fehler);
+  for (const d of ['../aussen.yaml', 'x.json', 'rezepte/mein-ablauf.yaml']) assert.ok((await t('einheit_schreiben', { datei: d, inhalt })).fehler, d);
+});

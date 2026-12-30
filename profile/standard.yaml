@@ -1,0 +1,8 @@
+# Gilt immer; andere Profile überschreiben einzelne Felder.
+# Der Autor steht nicht hier, sondern in <Arbeitsordner>/profil.yaml (autor: Vorname Name).
+lizenz: CC BY-SA
+lizenz_version: "4.0"
+farbe: "#002f6c"
+inhaltsverzeichnis_offen: true   # Kapitelmenü beim Start sichtbar
+verlinken: true                  # Audio und Video bleiben beim Anbieter, nicht im Paket
+bestehen: 60

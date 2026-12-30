@@ -1,0 +1,9 @@
+node_modules/
+.installation/
+ausgabe/
+erzeugt/
+.env
+# Persönlich, gehört nicht ins Repo
+/profil.yaml
+/quellen/
+/.agents/tasks/

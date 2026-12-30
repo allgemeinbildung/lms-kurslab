@@ -1,0 +1,46 @@
+{
+  "type": "H5P.InteractiveBook",
+  "title": "Lücken",
+  "language": "de",
+  "license": "CC BY-SA",
+  "licenseVersion": "4.0",
+  "authors": [
+    {
+      "name": "Ohne Angabe",
+      "role": "Author"
+    }
+  ],
+  "params": {
+    "showCoverPage": false,
+    "behaviour": {
+      "baseColor": "#002f6c",
+      "defaultTableOfContents": true,
+      "displaySummary": true
+    },
+    "chapters": [
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "Rechnen und verstehen"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Zusammengefasst"
+                },
+                "params": {
+                  "taskDescription": "<p>Ziehen Sie die passenden Wörter in den Text.</p>",
+                  "textField": "Für die Versicherung zahlen Sie jeden Monat eine *Prämie:Auch ohne Arztbesuch fällig*. Gehen Sie zum Arzt, zahlen Sie die ersten Kosten im Jahr ganz selbst. Das ist die *Franchise:Sie wählen diesen Betrag*.\nDanach zahlen Sie 10 Prozent der weiteren Kosten, den *Selbstbehalt:Er kommt nach der Franchise*. Er beträgt für Erwachsene höchstens *700:Ein Betrag in Franken* Franken im Jahr. Im neuen *Kalenderjahr:Beginnt am 1. Januar* beginnt alles von vorne.\nWer selten krank ist, spart oft mit einer *hohen:hoch oder tief?* Franchise. Wer viele Behandlungen braucht, fährt meist mit einer *tiefen:hoch oder tief?* Franchise besser.",
+                  "distractors": "*Busse* *1500*"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+name: Kurzeinheit zu einem Beitrag
+zweck: Eine Lektion rund um einen Hör- oder Filmbeitrag oder einen Text, rund 30 bis 45 Minuten
+fuer: OLAT, Moodle, Lumi, eigener Server
+material: Beitrag mit Transkript oder Untertiteln
+# vorgabe: feste Werte im Gerüst · anzahl: wird geprüft · wahlfrei: darf fehlen
+kapitel:
+  - titel: Einstieg
+    bausteine:
+      - art: einfuehrung
+      - art: einstieg
+        anzahl: { fragen: 3 }
+      - art: karteikarten
+        wahlfrei: true
+  - titel: Beitrag und Fragen
+    bausteine:
+      - art: text
+      - art: audio            # oder video; bei einem Lesetext nur «text»
+        wahlfrei: true
+      - art: fragenset
+        vorgabe: { zu: hoeren }
+  - titel: Ursache und Folge
+    bausteine:
+      - art: lueckentext
+  - titel: Stellungnahme
+    bausteine:
+      - art: dokument         # Word-Datei; für eine kurze Antwort mit Musterlösung «freitext»

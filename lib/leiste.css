@@ -1,0 +1,30 @@
+/* Leiste der Werkstatt: kommentieren und bearbeiten. Farben kommen aus werkstatt.html. */
+.unten { flex: 1; min-height: 0; display: flex; }
+.unten main { min-width: 0; }
+#leiste { flex: 0 0 360px; max-height: none; padding: 14px 16px; background: #fff; border-left: 1px solid var(--linie); overflow: auto; }
+#leiste h2 { font-size: 1rem; margin: 0; }
+#leiste .knoepfe { margin: 8px 0; }
+#leiste button { padding: 6px 12px; }
+#leiste button[aria-pressed=true] { background: #8a4b00; border-color: #8a4b00; color: #fff; }
+#leiste button.klein { min-height: 32px; padding: 2px 9px; font-weight: 400; }
+#leiste button.auf { display: none; width: 100%; justify-content: space-between; }
+#leiste .leise { font-size: .9rem; color: var(--leise); overflow-wrap: anywhere; }
+#leiste .fehler { color: var(--schlecht); font-weight: 600; } #leiste .fehler:empty { display: none; }
+#wach[data-s=bereit], #wach[data-s=arbeitet], #wach[data-s=geweckt] { color: var(--gut); }
+#leiste form { border: 1px solid var(--linie); border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+#leiste label, #leiste .name { display: block; font-weight: 600; margin: 10px 0 3px; }
+#leiste label.haken { display: flex; align-items: center; gap: 8px; min-height: 32px; } #leiste .haken input { width: 20px; height: 20px; }
+#leiste textarea, #leiste select, #leiste .reich { width: 100%; font: inherit; padding: 7px 8px; border: 1px solid #7b8894; border-radius: 6px; background: #fff; color: inherit; }
+#leiste textarea { min-height: 42px; resize: vertical; field-sizing: content; max-height: 40vh; } #ktext { min-height: 90px; }
+#leiste .reich { min-height: 60px; max-height: 45vh; overflow: auto; overflow-wrap: anywhere; } #leiste .reich > * { margin: 0 0 .6em; } #leiste .reich h2, #leiste .reich h3 { font-size: 1.05rem; }
+#leiste .zeile { display: flex; gap: 6px; align-items: start; margin-bottom: 6px; } #leiste .zeile > :first-child { flex: 1; min-width: 0; }
+#leiste details.eintrag { border: 1px solid var(--linie); border-radius: 6px; padding: 2px 10px 8px; margin: 6px 0; } #leiste details.eintrag:not([open]) { padding-bottom: 2px; }
+#leiste .zitat { margin: 4px 0; padding: 4px 8px; background: var(--grund); font-size: .9rem; max-height: 5.4em; overflow: auto; overflow-wrap: anywhere; white-space: pre-line; }
+#kliste { list-style: none; padding: 0; } #kliste > li { border-top: 1px solid var(--linie); padding: 10px 0; margin: 0; } #kliste b { display: inline; }
+#kliste p { white-space: pre-line; } #kliste .chat { padding-left: 10px; color: var(--blau); }
+@media (max-width: 800px) {
+  .unten { flex-direction: column; }
+  #leiste { flex: 0 0 auto; border-left: 0; border-top: 2px solid var(--blau); padding: 6px 12px; }
+  #leiste button.auf { display: flex; } #leiste h2 { display: none; }
+  #leiste:not(.offen) > :not(.auf) { display: none; } #leiste.offen { flex-basis: 60%; }
+}

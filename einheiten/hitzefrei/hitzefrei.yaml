@@ -1,0 +1,99 @@
+# Beispiel zum Rezept «kurzeinheit-beitrag». Quelle: Rendez-vous vom 15.07.2026, geprüft am Transkript.
+titel: "Hitzefrei: Arbeiten bei 30 Grad"
+profil: standard
+rezept: kurzeinheit-beitrag
+kapitel:
+  - titel: Einstieg
+    bausteine:
+      - art: einfuehrung
+        titel: Arbeiten bei 30 Grad
+        text: In dieser Einheit geht es um <strong>Hitze am Arbeitsplatz</strong>. Eine Firma in Allschwil (Baselland) hat eine eigene Lösung gefunden. Sie hören, was der Chef, zwei Angestellte und ein Fachmann der <strong>Suva</strong> dazu sagen.
+        lernziele:
+          - erklären, warum Arbeiten bei Hitze gefährlicher ist
+          - die Regelung der Firma beschreiben
+          - Ihre Meinung mit einem Argument aus dem Beitrag begründen
+      - art: einstieg
+        auftrag: Besprechen Sie die Fragen zu zweit (3 Minuten).
+        fragen:
+          - Wo ist es bei Ihrer Arbeit im Sommer am heissesten?
+          - Was macht Ihr Betrieb, wenn es sehr heiss ist?
+          - Wie gut können Sie sich an heissen Tagen konzentrieren?
+      - art: karteikarten
+        titel: Begriffe zum Beitrag
+        auftrag: Erklären Sie den Begriff in eigenen Worten. Dann drehen Sie die Karte um.
+        karten:
+          - { vorne: Suva, hinten: die grösste Unfallversicherung der Schweiz, tipp: Wer zahlt nach einem Arbeitsunfall? }
+          - { vorne: priorisieren, hinten: das Wichtigste zuerst erledigen, tipp: Was kommt zuerst? }
+          - { vorne: produktiv arbeiten, hinten: in der Arbeitszeit viel zustande bringen, tipp: Wie viel schaffen Sie in einer Stunde? }
+          - { vorne: vertraglich vereinbart, hinten: im Vertrag mit dem Kunden so abgemacht, tipp: Was steht im Vertrag? }
+  - titel: Beitrag und Fragen
+    bausteine:
+      - art: text
+        titel: Auftrag
+        html: <h2>Hören und verstehen</h2><p>Hören Sie den Beitrag (4 Minuten). Achten Sie auf die Gründe für die Regelung. Danach beantworten Sie die Fragen.</p>
+      - art: audio
+        titel: Wenn der Chef hitzefrei gibt, Rendez-vous vom 15.07.2026
+        mp3: https://download-media.srf.ch/world/audio/Rendez-vous_radio/2026/07/Rendez-vous_radio_AUDI20260715_RS_0062_248c9d37396c493b8684848aa47330bd.mp3
+        urn: urn:srf:audio:c4eefed8-acb7-39f1-9017-62c1241f02f5
+      - art: fragenset
+        titel: Fragen zu hitzefrei
+        zu: hoeren
+        fragen:
+          - titel: Regelung
+            frage: Was gilt in der Firma, sobald es mindestens 30 Grad warm ist?
+            richtig: Sechs Stunden Arbeit zum gleichen Lohn
+            warum: Am Nachmittag haben die Angestellten hitzefrei.
+            falsch: [Sechs Stunden Arbeit zu tieferem Lohn, Acht Stunden Arbeit mit längeren Pausen]
+            korrektur: Die Angestellten arbeiten sechs Stunden und erhalten den gleichen Lohn.
+          - titel: Unfälle
+            frage: Warum passieren laut Suva an heissen Tagen mehr Unfälle?
+            richtig: Der Körper muss sich kühlen, die Konzentration sinkt
+            warum: Ab 30 Grad gibt es 7 Prozent mehr Unfälle.
+            falsch: ["Die Angestellten arbeiten schneller, um früher zu gehen", Die Maschinen überhitzen und fallen häufiger aus]
+            korrektur: Der Körper braucht Energie zum Schwitzen, für die Konzentration bleibt weniger übrig.
+          - titel: Liegengebliebene Arbeit
+            frage: Was geschieht in der Firma mit Arbeiten, die nicht dringend sind?
+            richtig: Sie werden erledigt, wenn es kühler ist
+            warum: Hecken schneiden oder Rasen mähen kann zum Beispiel warten.
+            falsch: [Sie werden am Wochenende nachgeholt, Sie werden anderen Firmen übergeben]
+            korrektur: Die Firma erledigt zuerst das Nötige und den Rest, wenn es kühler ist.
+          - titel: Fall Baustelle
+            frage: Ihre Kollegin arbeitet bei 32 Grad auf einer Baustelle ohne Schatten. Was gilt laut Beitrag für den Betrieb?
+            richtig: Er muss sie vor der Hitze schützen
+            warum: Kürzere Arbeitszeiten sind ein mögliches Mittel dafür.
+            falsch: [Er muss sie sofort nach Hause schicken, Er muss ihr einen Zuschlag bezahlen]
+            korrektur: Jeder Betrieb ist verpflichtet, seine Angestellten vor Hitze zu schützen.
+          - titel: Gesetz
+            aussage: Das Schweizer Gesetz legt fest, ab welcher Temperatur nicht mehr gearbeitet werden darf.
+            wahr: false
+            erklaerung: Eine Temperatur steht nicht im Gesetz, die Betriebe müssen ihre Angestellten aber schützen.
+          - titel: Teamgeist
+            aussage: Der Chef findet, dass die Regelung den Teamgeist stärkt.
+            wahr: true
+            erklaerung: Wer noch viel zu tun hat, bekommt sofort Hilfe von den anderen.
+  - titel: Ursache und Folge
+    bausteine:
+      - art: lueckentext
+        titel: Ursache und Folge
+        auftrag: Ziehen Sie die passenden Wörter in den Text.
+        text: |-
+          Bei grosser Hitze kühlt sich der Körper durch *Schwitzen:Die Haut wird nass*. Dafür braucht er viel *Energie:Kraft des Körpers*. Darum sinkt die *Konzentration:Aufmerksamkeit bei der Arbeit*, und es passieren mehr *Unfälle:Dafür ist die Suva zuständig*.
+          Die Firma in Allschwil verkürzt deshalb den Arbeitstag. Der *Lohn:Geld am Ende des Monats* bleibt gleich. Arbeiten wie Rasenmähen werden *verschoben:Man macht sie später*, bis es kühler ist.
+        falsch: [Motivation, Ferien, gestrichen]
+  - titel: Stellungnahme
+    bausteine:
+      - art: dokument
+        titel: Hitzefrei für alle?
+        seiten:
+          - titel: Ihre Meinung
+            text: In der Firma in Allschwil endet die Arbeit ab 30 Grad früher, der Lohn bleibt gleich. Soll das für alle Betriebe gelten?
+            felder:
+              - { frage: Was ist Ihre Meinung? Schreiben Sie einen Satz., zeilen: 1, pflicht: true }
+          - titel: Argumente
+            felder:
+              - { frage: Welches Argument aus dem Beitrag stützt Ihre Meinung?, zeilen: 3, pflicht: true }
+              - { frage: Welches Argument spricht dagegen?, zeilen: 3 }
+          - titel: Ihr Betrieb
+            felder:
+              - { frage: "Was müsste Ihr Lehrbetrieb ändern, damit eine solche Regelung funktioniert?", zeilen: 3 }
+        schluss: <p>Lesen Sie Ihre Antworten nochmals durch. Klicken Sie dann auf «Dokument erstellen». Oben rechts laden Sie den Text mit dem Wolken-Symbol als Word-Datei herunter. Geben Sie die Datei ab.</p>

@@ -1,0 +1,32 @@
+{
+  "name": "lms-kurslab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Interaktive Lerneinheiten im Chat bauen und als SCORM für OLAT oder als H5P speichern",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "bin": {
+    "lms-kurslab": "bin/lms-kurslab.mjs",
+    "lms-kurslab-mcp": "bin/lms-kurslab-mcp.mjs",
+    "lms-kurslab-http": "bin/lms-kurslab-http.mjs"
+  },
+  "dependencies": {
+    "@missing-elements/h5p-author": "1.4.3",
+    "@missing-elements/h5p-embed": "2.1.1",
+    "@missing-elements/h5p-verify": "2.0.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "playwright-core": "1.66.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "author": "Pietro Rossi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/allgemeinbildung/lms-kurslab.git"
+  }
+}

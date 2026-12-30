@@ -1,0 +1,35 @@
+{
+  "type": "H5P.MultiChoice",
+  "title": "Einzelfrage",
+  "language": "de",
+  "license": "CC BY-SA",
+  "licenseVersion": "4.0",
+  "authors": [
+    {
+      "name": "Test",
+      "role": "Author"
+    }
+  ],
+  "params": {
+    "question": "<p>Was zahlen Sie bei der ersten Arztrechnung im Jahr zuerst?</p>",
+    "behaviour": {
+      "type": "single"
+    },
+    "answers": [
+      {
+        "text": "Die Franchise",
+        "correct": true,
+        "tipsAndFeedback": {
+          "chosenFeedback": "Richtig. Der Selbstbehalt beginnt erst danach."
+        }
+      },
+      {
+        "text": "Den Selbstbehalt",
+        "correct": false,
+        "tipsAndFeedback": {
+          "chosenFeedback": "Zuerst zahlen Sie die Franchise, danach den Selbstbehalt."
+        }
+      }
+    ]
+  }
+}

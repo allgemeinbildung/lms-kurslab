@@ -1,0 +1,336 @@
+{
+  "type": "H5P.InteractiveBook",
+  "title": "Buch",
+  "language": "de",
+  "license": "CC BY-SA",
+  "licenseVersion": "4.0",
+  "authors": [
+    {
+      "name": "Ohne Angabe",
+      "role": "Author"
+    }
+  ],
+  "params": {
+    "showCoverPage": false,
+    "behaviour": {
+      "baseColor": "#002f6c",
+      "defaultTableOfContents": true,
+      "displaySummary": true
+    },
+    "chapters": [
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "Einstieg"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Einführung"
+                },
+                "params": {
+                  "text": "<h2>Wer zahlt die Arztrechnung?</h2><p>In dieser Einheit geht es um die <strong>Kostenbeteiligung</strong> in der Grundversicherung. Die Krankenkasse zahlt nicht jede Rechnung ganz. Einen Teil zahlen Sie selbst: zuerst die <strong>Franchise</strong>, dann den <strong>Selbstbehalt</strong>.</p><h3>Lernziele</h3><p>Sie können …<br>• Franchise und Selbstbehalt erklären,<br>• Ihren Anteil an einer Rechnung berechnen,<br>• begründen, welche Franchise zu Ihnen passt.</p>"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "So funktioniert es"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Erklärung"
+                },
+                "params": {
+                  "text": "<h2>Zwei Schritte pro Jahr</h2><p>Die Kostenbeteiligung gilt immer für ein <strong>Kalenderjahr</strong>.</p><p><strong>1. Franchise:</strong> Die ersten Kosten im Jahr zahlen Sie ganz selbst. Erwachsene wählen einen Betrag zwischen 300 und 2500 Franken. Je höher die Franchise, desto tiefer ist die Prämie.</p><p><strong>2. Selbstbehalt:</strong> Ist die Franchise aufgebraucht, zahlen Sie in der Regel 10 Prozent der weiteren Kosten. Für Erwachsene sind es höchstens 700 Franken im Jahr. Danach übernimmt die Krankenkasse den Rest.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Dialogcards",
+                "metadata": {
+                  "title": "Begriffe"
+                },
+                "params": {
+                  "title": "<p>Begriffe</p>",
+                  "mode": "normal",
+                  "description": "<p>Erklären Sie den Begriff in eigenen Worten. Dann drehen Sie die Karte um.</p>",
+                  "dialogs": [
+                    {
+                      "text": "<p>Prämie</p>",
+                      "answer": "<p>der Betrag, den Sie jeden Monat für die Versicherung zahlen</p>",
+                      "tips": {
+                        "front": "Was zahlen Sie auch ohne Arztbesuch?"
+                      }
+                    },
+                    {
+                      "text": "<p>Franchise</p>",
+                      "answer": "<p>die ersten Kosten im Jahr, die Sie ganz selbst zahlen</p>",
+                      "tips": {
+                        "front": "Was kommt zuerst?"
+                      }
+                    },
+                    {
+                      "text": "<p>Selbstbehalt</p>",
+                      "answer": "<p>10 Prozent der weiteren Kosten, höchstens 700 Franken im Jahr</p>",
+                      "tips": {
+                        "front": "Was kommt nach der Franchise?"
+                      }
+                    },
+                    {
+                      "text": "<p>Kostenbeteiligung</p>",
+                      "answer": "<p>alles, was Sie an die Behandlung selbst zahlen</p>",
+                      "tips": {
+                        "front": "Wie heissen Franchise und Selbstbehalt zusammen?"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "Rechnen und verstehen"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.QuestionSet",
+                "metadata": {
+                  "title": "Fragen zur Kostenbeteiligung"
+                },
+                "params": {
+                  "introPage": {
+                    "showIntroPage": false
+                  },
+                  "progressType": "dots",
+                  "passPercentage": 60,
+                  "randomQuestions": true,
+                  "questions": [
+                    {
+                      "library": "H5P.MultiChoice",
+                      "metadata": {
+                        "title": "Reihenfolge"
+                      },
+                      "params": {
+                        "question": "<p>Was zahlen Sie bei der ersten Arztrechnung im Jahr zuerst?</p>",
+                        "answers": [
+                          {
+                            "text": "Die Franchise",
+                            "correct": true,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Richtig. Der Selbstbehalt beginnt erst danach."
+                            }
+                          },
+                          {
+                            "text": "Den Selbstbehalt",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Zuerst zahlen Sie die Franchise, danach den Selbstbehalt."
+                            }
+                          },
+                          {
+                            "text": "Die Prämie für das nächste Jahr",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Zuerst zahlen Sie die Franchise, danach den Selbstbehalt."
+                            }
+                          }
+                        ],
+                        "behaviour": {
+                          "type": "single",
+                          "randomAnswers": true
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.MultiChoice",
+                      "metadata": {
+                        "title": "Kleine Rechnung"
+                      },
+                      "params": {
+                        "question": "<p>Mira hat eine Franchise von 300 Franken. Ihre erste Rechnung im Jahr beträgt 180 Franken. Wie viel zahlt sie?</p>",
+                        "answers": [
+                          {
+                            "text": "180 Franken",
+                            "correct": true,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Richtig. Die Rechnung liegt unter der Franchise, darum zahlt Mira alles."
+                            }
+                          },
+                          {
+                            "text": "18 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Mira zahlt 180 Franken, weil die Franchise noch nicht aufgebraucht ist."
+                            }
+                          },
+                          {
+                            "text": "300 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Mira zahlt 180 Franken, weil die Franchise noch nicht aufgebraucht ist."
+                            }
+                          }
+                        ],
+                        "behaviour": {
+                          "type": "single",
+                          "randomAnswers": true
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.MultiChoice",
+                      "metadata": {
+                        "title": "Grosse Rechnung"
+                      },
+                      "params": {
+                        "question": "<p>Luan hat eine Franchise von 300 Franken. Seine erste Rechnung im Jahr beträgt 1300 Franken. Wie viel zahlt er?</p>",
+                        "answers": [
+                          {
+                            "text": "400 Franken",
+                            "correct": true,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Richtig. 300 Franken Franchise und 10 Prozent von 1000 Franken geben zusammen 400 Franken."
+                            }
+                          },
+                          {
+                            "text": "430 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Luan zahlt 400 Franken, weil die 10 Prozent erst auf den Rest von 1000 Franken gelten."
+                            }
+                          },
+                          {
+                            "text": "130 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Luan zahlt 400 Franken, weil die 10 Prozent erst auf den Rest von 1000 Franken gelten."
+                            }
+                          }
+                        ],
+                        "behaviour": {
+                          "type": "single",
+                          "randomAnswers": true
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.MultiChoice",
+                      "metadata": {
+                        "title": "Hohe Franchise"
+                      },
+                      "params": {
+                        "question": "<p>Elif hat eine Franchise von 2500 Franken. Ihre erste Rechnung im Jahr beträgt 6500 Franken. Wie viel zahlt sie?</p>",
+                        "answers": [
+                          {
+                            "text": "2900 Franken",
+                            "correct": true,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Richtig. 2500 Franken Franchise und 10 Prozent von 4000 Franken geben zusammen 2900 Franken."
+                            }
+                          },
+                          {
+                            "text": "2500 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Elif zahlt 2900 Franken, weil zur Franchise noch 400 Franken Selbstbehalt kommen."
+                            }
+                          },
+                          {
+                            "text": "3150 Franken",
+                            "correct": false,
+                            "tipsAndFeedback": {
+                              "chosenFeedback": "Falsch: Elif zahlt 2900 Franken, weil zur Franchise noch 400 Franken Selbstbehalt kommen."
+                            }
+                          }
+                        ],
+                        "behaviour": {
+                          "type": "single",
+                          "randomAnswers": true
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.TrueFalse",
+                      "metadata": {
+                        "title": "Obergrenze"
+                      },
+                      "params": {
+                        "question": "<p>Der Selbstbehalt hat für Erwachsene eine Obergrenze von 700 Franken im Jahr.</p>",
+                        "correct": "true",
+                        "behaviour": {
+                          "feedbackOnCorrect": "Richtig. Danach übernimmt die Krankenkasse die weiteren Kosten der Grundversicherung.",
+                          "feedbackOnWrong": "Falsch. Danach übernimmt die Krankenkasse die weiteren Kosten der Grundversicherung."
+                        }
+                      }
+                    },
+                    {
+                      "library": "H5P.TrueFalse",
+                      "metadata": {
+                        "title": "Prämie"
+                      },
+                      "params": {
+                        "question": "<p>Wer eine höhere Franchise wählt, zahlt eine höhere Prämie.</p>",
+                        "correct": "false",
+                        "behaviour": {
+                          "feedbackOnCorrect": "Richtig. Eine höhere Franchise senkt die Prämie, dafür steigt das Risiko bei Krankheit.",
+                          "feedbackOnWrong": "Falsch. Eine höhere Franchise senkt die Prämie, dafür steigt das Risiko bei Krankheit."
+                        }
+                      }
+                    }
+                  ],
+                  "endGame": {
+                    "showResultPage": true,
+                    "overallFeedback": [
+                      {
+                        "from": 0,
+                        "to": 59,
+                        "feedback": "Lesen Sie den Text nochmals und versuchen Sie es erneut."
+                      },
+                      {
+                        "from": 60,
+                        "to": 100,
+                        "feedback": "Gut gemacht, Sie haben den Text verstanden."
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Zusammengefasst"
+                },
+                "params": {
+                  "taskDescription": "<p>Ziehen Sie die passenden Wörter in den Text.</p>",
+                  "textField": "Für die Versicherung zahlen Sie jeden Monat eine *Prämie:Auch ohne Arztbesuch fällig*. Gehen Sie zum Arzt, zahlen Sie die ersten Kosten im Jahr ganz selbst. Das ist die *Franchise:Sie wählen diesen Betrag*.\nDanach zahlen Sie 10 Prozent der weiteren Kosten, den *Selbstbehalt:Er kommt nach der Franchise*. Er beträgt für Erwachsene höchstens *700:Ein Betrag in Franken* Franken im Jahr. Im neuen *Kalenderjahr:Beginnt am 1. Januar* beginnt alles von vorne.\nWer selten krank ist, spart oft mit einer *hohen:hoch oder tief?* Franchise. Wer viele Behandlungen braucht, fährt meist mit einer *tiefen:hoch oder tief?* Franchise besser.",
+                  "distractors": "*Busse* *1500*"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

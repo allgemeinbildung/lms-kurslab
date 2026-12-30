@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+  <rect width="800" height="490" fill="#fff"/>
+  <text x="40" y="52" font-size="30" font-weight="700">Eine Arztrechnung von 2000 Franken</text>
+  <text x="40" y="86" font-size="21" fill="#4a5763">Franchise 300 Franken, erste Rechnung im Jahr</text>
+  <!-- Breite 720 = 2000 Franken: 300 = 108, 170 = 61.2, 1530 = 550.8 -->
+  <rect x="40" y="196" width="108" height="100" fill="#002f6c"/>
+  <rect x="148" y="196" width="61.2" height="100" fill="#b34700"/>
+  <rect x="209.2" y="196" width="550.8" height="100" fill="#cfdbe8"/>
+  <text x="94" y="255" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">300</text>
+  <text x="178.6" y="255" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">170</text>
+  <text x="484" y="255" font-size="26" font-weight="700" text-anchor="middle">1530</text>
+  <path d="M41.500 186v-12h166v12" fill="none" stroke="#17212b" stroke-width="3"/>
+  <text x="40" y="158" font-size="23" font-weight="700">Sie: 470 Franken</text>
+  <path d="M212 186v-12h546.500v12" fill="none" stroke="#17212b" stroke-width="3"/>
+  <text x="760" y="158" font-size="23" font-weight="700" text-anchor="end">Krankenkasse: 1530 Franken</text>
+  <rect x="40" y="334" width="26" height="26" fill="#002f6c"/>
+  <text x="80" y="355" font-size="22"><tspan font-weight="700">Franchise:</tspan> die ersten 300 Franken im Jahr</text>
+  <rect x="40" y="380" width="26" height="26" fill="#b34700"/>
+  <text x="80" y="401" font-size="22"><tspan font-weight="700">Selbstbehalt:</tspan> 10 Prozent vom Rest (1700 Franken) = 170 Franken</text>
+  <rect x="40" y="426" width="26" height="26" fill="#cfdbe8" stroke="#6b7a88"/>
+  <text x="80" y="447" font-size="22"><tspan font-weight="700">Krankenkasse:</tspan> alles, was übrig bleibt</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lms-kurslab": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/start.mjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+# Beispiel ohne Beitrag, mit eigener Grafik. Zahlen nach BAG (Kostenbeteiligung in der Grundversicherung), Stand Dezember 2026, auch 2027:
+# Franchise für Erwachsene 300 bis 2500 Franken, Selbstbehalt 10 Prozent bis höchstens 700 Franken im Jahr.
+titel: "Kostenbeteiligung: Franchise und Selbstbehalt"
+profil: standard
+kapitel:
+  - titel: Einstieg
+    bausteine:
+      - art: einfuehrung
+        titel: Wer zahlt die Arztrechnung?
+        text: "In dieser Einheit geht es um die <strong>Kostenbeteiligung</strong> in der Grundversicherung. Die Krankenkasse zahlt nicht jede Rechnung ganz. Einen Teil zahlen Sie selbst: zuerst die <strong>Franchise</strong>, dann den <strong>Selbstbehalt</strong>."
+        lernziele:
+          - Franchise und Selbstbehalt erklären
+          - Ihren Anteil an einer Rechnung berechnen
+          - begründen, welche Franchise zu Ihnen passt
+      - art: einstieg
+        titel: Ihre Erfahrung
+        auftrag: Besprechen Sie die Fragen zu zweit (3 Minuten).
+        fragen:
+          - Wer bezahlt bei Ihnen zu Hause die Arztrechnungen?
+          - Wie hoch ist Ihre Franchise? Wissen Sie es, oder wer weiss es?
+          - Welche unerwartete Rechnung würde Ihr Budget durcheinanderbringen?
+  - titel: So funktioniert es
+    bausteine:
+      - art: text
+        titel: Erklärung
+        html: "<h2>Zwei Schritte pro Jahr</h2><p>Die Kostenbeteiligung gilt immer für ein <strong>Kalenderjahr</strong>.</p><p><strong>1. Franchise:</strong> Die ersten Kosten im Jahr zahlen Sie ganz selbst. Erwachsene wählen einen Betrag zwischen 300 und 2500 Franken. Je höher die Franchise, desto tiefer ist die Prämie.</p><p><strong>2. Selbstbehalt:</strong> Ist die Franchise aufgebraucht, zahlen Sie in der Regel 10 Prozent der weiteren Kosten. Für Erwachsene sind es höchstens 700 Franken im Jahr. Danach übernimmt die Krankenkasse den Rest.</p>"
+      - art: bild
+        titel: So teilt sich eine Rechnung auf
+        bild: medien/rechnung.svg
+        alt: "Balken einer Rechnung von 2000 Franken: 300 Franken Franchise, 170 Franken Selbstbehalt und 1530 Franken Krankenkasse. Sie zahlen zusammen 470 Franken."
+        legende: "Rechenweg: 2000 − 300 = 1700. Davon 10 Prozent sind 170. Sie zahlen 300 + 170 = 470 Franken."
+        lizenz: CC BY-SA 4.0
+        urheber: lms-kurslab
+        quelle: eigene Darstellung
+      - art: karteikarten
+        titel: Begriffe
+        auftrag: Erklären Sie den Begriff in eigenen Worten. Dann drehen Sie die Karte um.
+        karten:
+          - { vorne: Prämie, hinten: "der Betrag, den Sie jeden Monat für die Versicherung zahlen", tipp: Was zahlen Sie auch ohne Arztbesuch? }
+          - { vorne: Franchise, hinten: "die ersten Kosten im Jahr, die Sie ganz selbst zahlen", tipp: Was kommt zuerst? }
+          - { vorne: Selbstbehalt, hinten: "10 Prozent der weiteren Kosten, höchstens 700 Franken im Jahr", tipp: Was kommt nach der Franchise? }
+          - { vorne: Kostenbeteiligung, hinten: "alles, was Sie an die Behandlung selbst zahlen", tipp: Wie heissen Franchise und Selbstbehalt zusammen? }
+  - titel: Rechnen und verstehen
+    bausteine:
+      - art: fragenset
+        titel: Fragen zur Kostenbeteiligung
+        zu: lesen
+        fragen:
+          - titel: Reihenfolge
+            frage: Was zahlen Sie bei der ersten Arztrechnung im Jahr zuerst?
+            richtig: Die Franchise
+            warum: Der Selbstbehalt beginnt erst danach.
+            falsch: [Den Selbstbehalt, Die Prämie für das nächste Jahr]
+            korrektur: Zuerst zahlen Sie die Franchise, danach den Selbstbehalt.
+          - titel: Kleine Rechnung
+            frage: "Mira hat eine Franchise von 300 Franken. Ihre erste Rechnung im Jahr beträgt 180 Franken. Wie viel zahlt sie?"
+            richtig: 180 Franken
+            warum: Die Rechnung liegt unter der Franchise, darum zahlt Mira alles.
+            falsch: [18 Franken, 300 Franken]
+            korrektur: "Mira zahlt 180 Franken, weil die Franchise noch nicht aufgebraucht ist."
+          - titel: Grosse Rechnung
+            frage: "Luan hat eine Franchise von 300 Franken. Seine erste Rechnung im Jahr beträgt 1300 Franken. Wie viel zahlt er?"
+            richtig: 400 Franken
+            warum: "300 Franken Franchise und 10 Prozent von 1000 Franken geben zusammen 400 Franken."
+            falsch: [430 Franken, 130 Franken]
+            korrektur: "Luan zahlt 400 Franken, weil die 10 Prozent erst auf den Rest von 1000 Franken gelten."
+          - titel: Hohe Franchise
+            frage: "Elif hat eine Franchise von 2500 Franken. Ihre erste Rechnung im Jahr beträgt 6500 Franken. Wie viel zahlt sie?"
+            richtig: 2900 Franken
+            warum: "2500 Franken Franchise und 10 Prozent von 4000 Franken geben zusammen 2900 Franken."
+            falsch: [2500 Franken, 3150 Franken]
+            korrektur: "Elif zahlt 2900 Franken, weil zur Franchise noch 400 Franken Selbstbehalt kommen."
+          - titel: Obergrenze
+            aussage: Der Selbstbehalt hat für Erwachsene eine Obergrenze von 700 Franken im Jahr.
+            wahr: true
+            erklaerung: Danach übernimmt die Krankenkasse die weiteren Kosten der Grundversicherung.
+          - titel: Prämie
+            aussage: Wer eine höhere Franchise wählt, zahlt eine höhere Prämie.
+            wahr: false
+            erklaerung: Eine höhere Franchise senkt die Prämie, dafür steigt das Risiko bei Krankheit.
+      - art: lueckentext
+        titel: Zusammengefasst
+        auftrag: Ziehen Sie die passenden Wörter in den Text.
+        text: |-
+          Für die Versicherung zahlen Sie jeden Monat eine *Prämie:Auch ohne Arztbesuch fällig*. Gehen Sie zum Arzt, zahlen Sie die ersten Kosten im Jahr ganz selbst. Das ist die *Franchise:Sie wählen diesen Betrag*.
+          Danach zahlen Sie 10 Prozent der weiteren Kosten, den *Selbstbehalt:Er kommt nach der Franchise*. Er beträgt für Erwachsene höchstens *700:Ein Betrag in Franken* Franken im Jahr. Im neuen *Kalenderjahr:Beginnt am 1. Januar* beginnt alles von vorne.
+          Wer selten krank ist, spart oft mit einer *hohen:hoch oder tief?* Franchise. Wer viele Behandlungen braucht, fährt meist mit einer *tiefen:hoch oder tief?* Franchise besser.
+        falsch: [Busse, "1500"]
+  - titel: Ihre Entscheidung
+    bausteine:
+      - art: freitext
+        titel: Welche Franchise passt zu Ihnen?
+        auftrag: "Welche Franchise würden Sie wählen: 300 oder 2500 Franken? Begründen Sie in drei bis vier Sätzen. Denken Sie an Ihre Gesundheit, Ihr Erspartes und die Prämie."
+        stichworte:
+          - { woerter: [weil, denn, deshalb, darum], da: Sie begründen Ihre Wahl., fehlt: "Begründen Sie Ihre Wahl, zum Beispiel mit «weil»." }
+          - { woerter: ["~prämie"], da: Sie denken an die Prämie., fehlt: Schreiben Sie auch etwas zur Prämie. }
+          - { woerter: ["~spar", Reserve, Notfall, "~budget"], da: "Sie denken daran, ob Sie eine hohe Rechnung zahlen könnten.", fehlt: Könnten Sie eine Rechnung von 2500 Franken bezahlen? Schreiben Sie dazu einen Satz. }
+        muster: "Ich wähle die Franchise von 300 Franken, weil ich noch wenig Erspartes habe. Die Prämie ist zwar höher, aber ich kann sie jeden Monat einplanen. Bei einem Notfall könnte ich 2500 Franken nicht auf einmal bezahlen."

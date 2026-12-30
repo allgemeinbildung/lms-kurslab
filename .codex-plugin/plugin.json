@@ -1,0 +1,26 @@
+{
+  "name": "lms-kurslab",
+  "version": "0.2.0",
+  "description": "Interaktive Lerneinheiten im Chat bauen, im Browser ansehen und als SCORM für OLAT oder als H5P speichern",
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "LMS-Kurslab",
+    "shortDescription": "Lerneinheiten für OLAT bauen",
+    "longDescription": "Interaktive Lerneinheiten im Chat bauen, im Browser ansehen und als SCORM für OLAT oder als H5P speichern.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Bauen Sie mit mir eine Kurzeinheit zu einem Thema für OLAT."
+    ]
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Pietro Rossi"
+  },
+  "repository": "https://github.com/allgemeinbildung/lms-kurslab"
+}
