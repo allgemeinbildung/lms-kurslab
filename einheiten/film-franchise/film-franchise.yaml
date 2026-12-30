@@ -1,0 +1,68 @@
+# Beispiel für «interaktivfilm»: zeigt alles, was im Film möglich ist. Für eine echte Einheit weniger davon nehmen.
+# Film: AXA Schweiz, YouTube, 3:52, Mundart. Zahlen nach dem Film und nach BAG (Stand Dezember 2026).
+titel: "Franchise und Selbstbehalt: ein Film mit Fragen"
+profil: standard
+kapitel:
+  - titel: Film
+    bausteine:
+      - art: text
+        titel: Auftrag
+        html: "<p>Schauen Sie den Film (4 Minuten, Mundart). Er hält an, wenn eine Aufgabe kommt. Danach klicken Sie unten links auf das Dreieck. Am Handy tippen Sie auf den Knopf im Bild.</p>"
+      - art: interaktivfilm
+        titel: Franchise und Selbstbehalt
+        adresse: "https://www.youtube.com/watch?v=lxWjbf3eb74"
+        dauer: "3:52"
+        kapitelmarken:
+          - { zeit: "0:14", titel: Selbstbehalt allgemein }
+          - { zeit: "0:47", titel: Franchise }
+          - { zeit: "1:30", titel: Welche Franchise? }
+          - { zeit: "2:17", titel: Selbstbehalt bei der Krankenkasse }
+          - { zeit: "2:46", titel: Im Spital }
+          - { zeit: "3:03", titel: Warum das Ganze? }
+        einblendungen:
+          - { zeit: "0:26", bis: "0:35", text: "**Prämie**<br>der Betrag, den Sie *jeden Monat* zahlen" }
+          - { zeit: "1:52", bis: "1:59", text: "**Franchise**<br>300 bis 2500 Franken *pro Jahr*" }
+          - { zeit: "2:30", bis: "2:42", tabelle: [["Begriff", "Betrag"], ["Franchise", "Sie wählen"], ["Selbstbehalt", "10 %"]] }
+          - { zeit: "3:10", bis: "3:20", text: "Mehr beim Bund", link: "https://www.bag.admin.ch" }
+        stopps:
+          - zeit: "1:04"
+            titel: Franchise
+            frage: Was ist die Franchise bei der Krankenkasse?
+            richtig: Der Betrag, den Sie pro Jahr zuerst selbst zahlen
+            warum: Je höher sie ist, desto tiefer ist die Prämie.
+            falsch: ["Der Betrag, den Sie jeden Monat zahlen", "Der Betrag, den die Krankenkasse Ihnen auszahlt"]
+            korrektur: Die Franchise ist der Betrag, den Sie pro Jahr zuerst selbst zahlen.
+            zurueck: "0:47"
+          - zeit: "2:16"
+            art: zuordnen
+            titel: Tief oder hoch?
+            gruppen:
+              - { titel: Tiefe Franchise, woerter: [oft beim Arzt, höhere Prämie] }
+              - { titel: Hohe Franchise, woerter: [selten beim Arzt, tiefere Prämie] }
+          - zeit: "2:45"
+            art: lueckentext
+            titel: Nach der Franchise
+            auftrag: Ziehen Sie die Zahlen in den Text.
+            text: "Nach der Franchise zahlen Sie *10:Wie viel Prozent?* Prozent der weiteren Kosten, höchstens *700:Wie viele Franken im Jahr?* Franken im Jahr."
+            falsch: ["25"]
+          - zeit: "3:35"
+            art: sprung
+            titel: Alles klar?
+            frage: Möchten Sie eine Stelle nochmals sehen?
+            wahl:
+              - { text: "Ja, zur Franchise", zeit: "0:47" }
+              - { text: "Ja, zum Selbstbehalt", zeit: "2:17" }
+              - { text: "Nein, weiter zur Zusammenfassung", zeit: "3:37" }
+        zusammenfassung:
+          - { richtig: Eine hohe Franchise senkt die Prämie., falsch: [Eine hohe Franchise erhöht die Prämie., Die Franchise hat keinen Einfluss auf die Prämie.], tipp: Was geschieht mit der Prämie? }
+          - { richtig: Die Franchise wählen Sie selbst., falsch: [Die Franchise bestimmt die Ärztin., Die Franchise ist für alle gleich hoch.], tipp: Wer entscheidet? }
+          - { richtig: Der Selbstbehalt beginnt nach der Franchise., falsch: [Der Selbstbehalt beginnt vor der Franchise., Der Selbstbehalt ersetzt die Franchise.], tipp: Was kommt zuerst? }
+          - { richtig: Die Kostenbeteiligung soll zu mehr Eigenverantwortung führen., falsch: [Die Kostenbeteiligung soll Arztbesuche für alle verbieten., Die Kostenbeteiligung soll die Prämien erhöhen.], tipp: Warum gibt es sie? }
+  - titel: Ihre Entscheidung
+    bausteine:
+      - art: freitext
+        titel: Welche Franchise passt zu Ihnen?
+        auftrag: Welche Franchise würden Sie wählen? Begründen Sie in zwei bis drei Sätzen.
+        stichworte:
+          - { woerter: [weil, denn, deshalb], da: Sie begründen Ihre Wahl., fehlt: "Begründen Sie Ihre Wahl, zum Beispiel mit «weil»." }
+        muster: Ich wähle die tiefe Franchise, weil ich noch wenig Erspartes habe.

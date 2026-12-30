@@ -418,6 +418,90 @@
                   "alt": "Balken einer Rechnung von 2000 Franken: 300 Franken Franchise, 170 Franken Selbstbehalt, 1530 Franken Krankenkasse"
                 }
               }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «pdf»</h2><p>Seiten aus einem PDF, dazu der Text zum Aufklappen und die Datei zum Herunterladen.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Arbeitsblatt «Mein Budget»"
+                },
+                "params": {
+                  "text": "<h3>Arbeitsblatt «Mein Budget»</h3>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "metadata": {
+                  "title": "Arbeitsblatt «Mein Budget», Seite 1"
+                },
+                "params": {
+                  "file": {
+                    "path": "bilder/budget-seite-1.jpg",
+                    "copyright": {
+                      "license": "CC BY-SA",
+                      "title": "Arbeitsblatt «Mein Budget»",
+                      "author": "lms-kurslab",
+                      "version": "4.0"
+                    }
+                  },
+                  "alt": "Arbeitsblatt «Mein Budget», Seite 1."
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "metadata": {
+                  "title": "Arbeitsblatt «Mein Budget», Seite 2"
+                },
+                "params": {
+                  "file": {
+                    "path": "bilder/budget-seite-2.jpg",
+                    "copyright": {
+                      "license": "CC BY-SA",
+                      "title": "Arbeitsblatt «Mein Budget»",
+                      "author": "lms-kurslab",
+                      "version": "4.0"
+                    }
+                  },
+                  "alt": "Arbeitsblatt «Mein Budget», Seite 2."
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Text"
+                },
+                "params": {
+                  "text": "<h2>Baustein «datei»</h2>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "metadata": {
+                  "title": "Budgetvorlage"
+                },
+                "params": {
+                  "text": "<h3>Budgetvorlage</h3><p>Laden Sie die Vorlage herunter und füllen Sie die zweite Spalte aus.</p><p>Die Datei bekommen Sie von Ihrer Lehrperson.</p>"
+                }
+              }
             }
           ]
         }

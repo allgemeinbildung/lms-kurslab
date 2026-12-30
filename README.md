@@ -59,6 +59,22 @@ Schreiben Sie in den Chat:
 
 Fachlich kontrollieren Sie: Das Werkzeug prüft Technik und Form, nicht ob der Inhalt stimmt.
 
+## Eigenes Material und Filme
+
+Schicken Sie im Chat einfach den Link oder den Pfad der Datei:
+
+- **YouTube-Film mit Fragen darin:** Der Film hält alle 60 bis 90 Sekunden für eine Frage an, am Schluss bauen die Lernenden eine Zusammenfassung. Hat der Film Kapitel,
+  übernimmt sie der Chat zum Springen. Dafür braucht er das Transkript: auf YouTube «Mehr» → «Transkript anzeigen», alles markieren und in den Chat kopieren. Ist auf
+  Ihrem Gerät das Programm [yt-dlp](https://github.com/yt-dlp/yt-dlp) installiert, holt er es selbst.
+  Dazu gehen Lückentext, Zuordnen, kurze Einblendungen am Rand und Sprünge. Beispiel mit allem: `einheiten/film-franchise/`.
+- **Film oder Hörbeitrag von SRF** (auch RTS, RSI, RTR): wird eingebettet, die Fragen stehen darunter. Fragen im Film gehen nur mit YouTube. Untertitel liest der Chat selbst, wenn es
+  welche gibt. Alle Filme bleiben beim Anbieter; YouTube kann Werbung zeigen.
+- **PDF zeigen:** Pfad der Datei und die Seiten, zum Beispiel «Seiten 1 und 2 aus C:Users…Arbeitsblatt.pdf». Die Seiten erscheinen als Bild, der Text lässt sich
+  darunter aufklappen. Höchstens 10 Seiten.
+- **Herunterladen lassen:** das PDF (nur die gezeigten Seiten, damit keine Lösungen mitgehen, oder das ganze), Word, Excel, PowerPoint und andere. Das geht **im
+  SCORM-Paket**. In Moodle und Lumi sieht H5P keinen Download vor: Dort die Datei daneben legen oder eine Webadresse angeben.
+- **Rechte:** Der Chat fragt, von wem das Material ist. Seiten aus Lehrmitteln und Zeitungen sind geschützt. Keine Dateien mit Angaben über Lernende.
+
 ## Wo liegen meine Einheiten?
 
 - **Claude Code, OpenCode:** in der Regel im Ordner, in dem Sie das Programm geöffnet haben.
@@ -83,7 +99,7 @@ Ein Rezept ist ein bewährter Ablauf: Kapitel und Bausteine, ohne Inhalt. Der Ch
 | Claude Code | `claude plugin marketplace update lms-kurslab`, dann `claude plugin update lms-kurslab@lms-kurslab` | `claude plugin uninstall lms-kurslab@lms-kurslab` |
 | Codex | `codex plugin marketplace upgrade lms-kurslab`, dann `codex plugin add lms-kurslab@lms-kurslab` | `codex plugin remove lms-kurslab@lms-kurslab` |
 | Antigravity | den Befehl zum Installieren nochmals ausführen | `agy plugin uninstall lms-kurslab` |
-| OpenCode | im Ordner `git pull` und `npm ci --ignore-scripts --omit=dev`, Skill neu kopieren | Eintrag in `~/.config/opencode/opencode.json` und Ordner löschen |
+| OpenCode | im Ordner `git pull` und `npm ci --ignore-scripts --omit=dev`, Skill neu kopieren, `opencode service restart` | Eintrag in `~/.config/opencode/opencode.json` und Ordner löschen |
 
 Antigravity vorher ganz schliessen, sonst meldet die Installation «plugin is in use».
 
@@ -112,7 +128,7 @@ npm ci
 npm test                                                # braucht Chrome oder Edge und Internet
 node bin/lms-kurslab.mjs --help                            # alles auch ohne Chat
 node bin/lms-kurslab.mjs einheit einheiten/alle-bausteine/alle-bausteine.yaml   # jeder Baustein einmal, durchgespielt
-node werkzeuge/fassung.mjs 0.2.1                        # vor jeder Verteilung, sonst kommt nichts an
+node werkzeuge/fassung.mjs 0.3.1                        # vor jeder Verteilung, sonst kommt nichts an
 ```
 
 | Ordner | Inhalt |
@@ -120,7 +136,7 @@ node werkzeuge/fassung.mjs 0.2.1                        # vor jeder Verteilung, 
 | `bausteine/` | Felder, Prüfung und Übersetzung nach H5P; jede exportierte Konstante ist ein Baustein |
 | `rezepte/`, `vorgaben/`, `profile/` | Abläufe, didaktische Regeln, Standardwerte |
 | `lib/`, `bin/` | Prüfen, Bauen, Durchspielen, Werkstatt, MCP-Server; `bin/start.mjs` ist der Start als Plugin |
-| `einheiten/` | Beispiele: Musterkoffer, Hitzefrei, Kostenbeteiligung |
+| `einheiten/` | Beispiele: Musterkoffer, Hitzefrei, Kostenbeteiligung, Film mit Fragen |
 | `skills/` | Anleitung für den Chat, für alle Programme dieselbe |
 | `.claude-plugin/`, `.codex-plugin/` mit `codex.mcp.json`, `.agents/`, `.antigravity-plugin/` mit `mcp_config.json` | Beschreibung für jedes Programm |
 

@@ -22,7 +22,7 @@ test('SCORM-Fassung: ohne Deckblatt und Zufallsauswahl, mit Hinweis, ohne Prüff
   const e = lies(join(KOFFER, 'alle-bausteine.yaml')); e.deckblatt = { text: 'Titel' }; e.kapitel.flatMap(k => k.bausteine).find(b => b.art === 'fragenset').zeigen = 1;
   const h = uebersetzen(e, { basis: KOFFER }), u = uebersetzen(e, { basis: KOFFER, ziel: 'scorm' });
   assert.equal(h.quelle.params.showCoverPage, true); assert.ok(JSON.stringify(h.quelle).includes('poolSize'));
-  assert.equal(u.quelle.params.showCoverPage, false); assert.ok(!JSON.stringify(u.quelle).includes('poolSize')); assert.equal(u.hinweise.length - h.hinweise.length, 2);
+  assert.equal(u.quelle.params.showCoverPage, false); assert.ok(!JSON.stringify(u.quelle).includes('poolSize')); assert.equal(u.hinweise.filter(t => !h.hinweise.includes(t)).length, 2);
   assert.deepEqual(pruefen(u.quelle, { scorm: true }).fehler, []);
 });
 
@@ -30,13 +30,13 @@ test('jeder Baustein: Beschreibung vollständig, Beispiel gültig und baubar', (
   for (const b of Object.values(BAUSTEINE)) {
     for (const k of ['zweck', 'typen', 'punkte', 'felder', 'pflicht', 'beispiel', 'bauen']) assert.ok(b[k], `${b.art}: ${k}`);
     assert.deepEqual(einheitPruefen(buch({ art: b.art, ...b.beispiel })).fehler, [], b.art);
-    if (!b.typen.some(t => /MemoryGame|ImageHotspots|H5P\.Image$/.test(t))) assert.ok(uebersetzen(buch({ art: b.art, ...b.beispiel })).quelle.params.chapters[0].params.content.length);
+    if (b.art !== 'datei' && !b.typen.some(t => /MemoryGame|ImageHotspots|H5P\.Image$/.test(t))) assert.ok(uebersetzen(buch({ art: b.art, ...b.beispiel })).quelle.params.chapters[0].params.content.length);
   }
 });
 
-test('der Musterkoffer zeigt jeden Baustein und ist fehlerfrei', () => {
-  const O = join(WURZEL, 'einheiten', 'alle-bausteine'), e = lies(join(O, 'alle-bausteine.yaml')), da = new Set(e.kapitel.flatMap(k => k.bausteine).map(b => b.art));
-  assert.deepEqual(Object.keys(BAUSTEINE).filter(b => !da.has(b)), []); assert.deepEqual(einheitPruefen(e, { basis: O }).fehler, []);
+test('Musterkoffer und Filmbeispiel zeigen zusammen jeden Baustein und sind fehlerfrei', () => {
+  const alle = ['alle-bausteine', 'film-franchise'].map(n => lies(join(WURZEL, 'einheiten', n, `${n}.yaml`))), da = new Set(alle.flatMap(e => e.kapitel).flatMap(k => k.bausteine).map(b => b.art));
+  assert.deepEqual(Object.keys(BAUSTEINE).filter(b => !da.has(b)), []); for (const e of alle) assert.deepEqual(einheitPruefen(e).fehler, []);
 });
 
 test('jedes Rezept und Profil ist lesbar, das Gerüst wird mit TODO abgelehnt', () => {

@@ -1,5 +1,5 @@
 // Bausteine mit Punkten.
-import { absatz, frageKnoten, knoten, text } from '../lib/knoten.mjs';
+import { absatz, frageFehler, frageKnoten, knoten, text } from '../lib/knoten.mjs';
 
 const ZU = {
   sehen: ['Schauen Sie den Beitrag nochmals an und versuchen Sie es erneut.', 'Gut gemacht, Sie haben das Wichtigste verstanden.', 'zum Video'],
@@ -23,10 +23,7 @@ export const fragenset = {
       { titel: 'Regelung', frage: 'Was gilt in der Firma, sobald es mindestens 30 Grad warm ist?', richtig: 'Sechs Stunden Arbeit zum gleichen Lohn', warum: 'Am Nachmittag haben die Angestellten hitzefrei.', falsch: ['Sechs Stunden Arbeit zu tieferem Lohn', 'Acht Stunden Arbeit mit längeren Pausen'], korrektur: 'Die Angestellten arbeiten sechs Stunden und erhalten den gleichen Lohn.' },
       { titel: 'Teamgeist', aussage: 'Der Chef findet, dass die Regelung den Teamgeist stärkt.', wahr: true, erklaerung: 'Wer noch viel zu tun hat, bekommt sofort Hilfe von den anderen.' }],
   },
-  fehler: b => [...zuFehler(b), ...(b.fragen ?? []).flatMap((f, i) => {
-    const soll = 'aussage' in f ? ['aussage', 'wahr', 'erklaerung'] : ['frage', 'richtig', 'warum', 'falsch', 'korrektur'];
-    return soll.filter(k => f[k] === undefined || f[k] === '').map(k => `Frage ${i + 1}: «${k}» fehlt`).concat('falsch' in f && f.falsch?.length !== 2 ? [`Frage ${i + 1}: braucht zwei Antworten in «falsch»`] : []);
-  }), ...(b.zeigen > b.fragen?.length ? ['«zeigen» ist grösser als die Zahl der Fragen'] : [])],
+  fehler: b => [...zuFehler(b), ...(b.fragen ?? []).flatMap((f, i) => frageFehler(f, `Frage ${i + 1}`)), ...(b.zeigen > b.fragen?.length ? ['«zeigen» ist grösser als die Zahl der Fragen'] : [])],
   bauen: (b, ctx) => {
     const [unten, oben, wozu] = ZU[b.zu ?? 'lesen'], titel = b.titel ?? 'Verständnisfragen';
     const auswahl = b.zeigen && ctx.ziel !== 'scorm';

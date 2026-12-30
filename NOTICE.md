@@ -7,6 +7,7 @@ Der eigene Code in diesem Repo steht unter der [MIT-Lizenz](LICENSE), die Bilder
 | `@missing-elements/h5p-runtime` | **GPL-3.0-only** | <https://github.com/missing-elements/h5p-toolkit>, `packages/runtime`; H5P-Kern: <https://github.com/h5p/h5p-php-library> |
 | `@missing-elements/h5p-libraries` | je Bibliothek verschieden, siehe `libraries.txt` im Paket | dort je Bibliothek genannt |
 | `@missing-elements/h5p-author`, `-embed`, `-verify`, `-offline-player`, `-normalize`, `-mcp`, `-mcp-app` | MIT | <https://github.com/missing-elements/h5p-toolkit> |
+| `@hyzyla/pdfium` | MIT; darin PDFium und weitere Teile, siehe `THIRD_PARTY_NOTICES.md` im Paket (vor allem BSD-3-Clause und Apache-2.0) | <https://github.com/hyzyla/pdfium> |
 | `zod` | MIT | <https://github.com/colinhacks/zod> |
 | `yaml` | ISC | <https://github.com/eemeli/yaml> |
 | `@zip.js/zip.js` | BSD-3-Clause | <https://github.com/gildas-lormeau/zip.js> |
@@ -22,4 +23,4 @@ SCORM-Zip und Standalone-Seite enthalten den Player aus `h5p-runtime` (GPL-3.0) 
 
 ## Bilder in den Beispielen
 
-Urheber, Lizenz und Quelle stehen je Bild in der `.json`-Datei daneben (`einheiten/alle-bausteine/medien/`): Wikimedia Commons, CC BY 2.0 und CC BY-SA 4.0.
+Urheber, Lizenz und Quelle stehen je Bild in der `.json`-Datei daneben (`einheiten/alle-bausteine/medien/`): Wikimedia Commons, CC BY 2.0 und CC BY-SA 4.0. `budget.pdf` und `budget.csv` sind eigenes Material, CC BY-SA 4.0.

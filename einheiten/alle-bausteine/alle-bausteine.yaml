@@ -80,6 +80,12 @@ kapitel:
         lizenz: CC BY-SA 4.0
         urheber: lms-kurslab
         quelle: eigene Darstellung
+      - art: text
+        html: <h2>Baustein «pdf»</h2><p>Seiten aus einem PDF, dazu der Text zum Aufklappen und die Datei zum Herunterladen.</p>
+      - { art: pdf, titel: Arbeitsblatt «Mein Budget», datei: medien/budget.pdf, auswahl: 1-2, herunterladen: true, lizenz: CC BY-SA 4.0, urheber: lms-kurslab }
+      - art: text
+        html: <h2>Baustein «datei»</h2>
+      - { art: datei, titel: Budgetvorlage, datei: medien/budget.csv, auftrag: Laden Sie die Vorlage herunter und füllen Sie die zweite Spalte aus., lizenz: CC BY-SA 4.0, urheber: lms-kurslab }
   - titel: 3 Begriffe
     bausteine:
       - art: text

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { bausteinAendern, bausteinLesen } from '../lib/bearbeiten.mjs';
 import { browserStarten } from '../lib/browser.mjs';
+import { pdfVorbereiten } from '../lib/einheit.mjs';
 import { bloeckeZaehlen, stelleFinden } from '../lib/kommentare.mjs';
 import { befehl, chatErkennen, NACHRICHT } from '../lib/wecken.mjs';
 import { werkstattStarten } from '../lib/werkstatt.mjs';
@@ -29,9 +30,9 @@ before(async () => {
 });
 after(async () => { await b?.close(); w?.schliessen(); if (tmp) rmSync(tmp, { recursive: true, force: true }); });
 
-test('Block im Player führt zum richtigen Baustein, auch wenn einer mehrere Blöcke ergibt', () => {
-  const e = parse(lesen('alle-bausteine')), z = bloeckeZaehlen(e, beispiel('alle-bausteine')), v = e.kapitel[3].bausteine.findIndex(x => x.art === 'zuordnen');
-  assert.equal(z[1].reduce((x, y) => x + y), 16); assert.equal(z[3].reduce((x, y) => x + y), 13);
+test('Block im Player führt zum richtigen Baustein, auch wenn einer mehrere Blöcke ergibt', async () => {
+  const e = parse(lesen('alle-bausteine')); await pdfVorbereiten(e, dirname(beispiel('alle-bausteine'))); const z = bloeckeZaehlen(e, beispiel('alle-bausteine')), v = e.kapitel[3].bausteine.findIndex(x => x.art === 'zuordnen');
+  assert.equal(z[1].reduce((x, y) => x + y), 24); assert.equal(z[3].reduce((x, y) => x + y), 13);
   assert.equal(stelleFinden(e, z, { kapitel: 3, block: v + 1 }).baustein, v); assert.equal(stelleFinden(e, z, { kapitel: 3, block: v + 2 }).baustein, v + 1);
   assert.equal(stelleFinden(e, z, {}).text, 'Ganze Einheit'); assert.match(stelleFinden(e, z, { kapitel: 6, block: -1 }).text, /Zusammenfassung/);
 });

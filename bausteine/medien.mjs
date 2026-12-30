@@ -1,18 +1,19 @@
 // Fremde Beiträge und eingebettete Seiten. Das Video oder die mp3 bleibt beim Anbieter.
 import { absatz, knoten, text } from '../lib/knoten.mjs';
+import { srgUrn, youtube } from '../lib/links.mjs';
 
 const SRF = 'https://www.srf.ch/play/embed?urn=';
 const rahmen = (titel, url, hoehe) => knoten('H5P.IFrameEmbed', titel, { source: url, width: '800', height: String(hoehe), resizeSupported: true, minWidth: '300' });
 
 export const video = {
-  zweck: 'Film: SRF-Beitrag (urn) oder YouTube (adresse)',
+  zweck: 'Film: Link zu YouTube oder zu einem Beitrag in Play SRF (auch RTS, RSI, RTR)',
   typen: ['H5P.IFrameEmbed', 'H5P.Video'], punkte: 'keine', netz: 'srf.ch oder youtube.com',
-  felder: { titel: 'Titel des Films', urn: 'urn:srf:video:…', adresse: 'statt urn: YouTube-Adresse' },
+  felder: { titel: 'Titel des Films', adresse: 'der Link, wie ihn die Lehrperson kopiert: YouTube oder Play SRF', urn: 'statt adresse: urn:srf:video:…' },
   pflicht: ['titel'],
   beispiel: { titel: 'Beitrag', urn: 'urn:srf:video:2446c88f-b509-45cd-b64a-dff887f3e9c6' },
-  fehler: b => (!b.urn === !b.adresse ? ['braucht genau eines von «urn» und «adresse»'] : []),
-  bauen: b => (b.adresse
-    ? knoten('H5P.Video', b.titel, { sources: [{ path: b.adresse }] })
+  fehler: b => (!b.urn === !b.adresse ? ['braucht genau eines von «urn» und «adresse»'] : /:audio:/.test(b.urn ?? srgUrn(b.adresse) ?? '') ? ['Das ist ein Hörbeitrag, dafür den Baustein «audio» nehmen'] : srgUrn(b.adresse) === '' ? ['Dieser Link führt nicht direkt zu einem Film. Den Beitrag in Play SRF öffnen und dort «Teilen» → Link kopieren'] : /youtu/.test(b.adresse ?? '') && !youtube(b.adresse) ? ['Dieser YouTube-Link führt nicht zu einem einzelnen Film (Kanal oder Playlist?)'] : []),
+  bauen: ({ ...b }) => ((b.urn ??= srgUrn(b.adresse) || undefined), !b.urn
+    ? knoten('H5P.Video', b.titel, { sources: [{ path: youtube(b.adresse) ?? b.adresse }] })
     : [rahmen(b.titel, SRF + b.urn, 450),
       text(`<p>Erscheint «Ihr Webbrowser wird nicht unterstützt», laden Sie die Seite neu. Sie können das Video auch <a href="${SRF}${b.urn}" target="_blank">direkt bei SRF</a> öffnen.</p>`, 'Link zum Video')]),
 };

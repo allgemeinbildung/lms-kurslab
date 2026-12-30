@@ -1,6 +1,6 @@
 {
   "name": "lms-kurslab",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Interaktive Lerneinheiten im Chat bauen und als SCORM für OLAT oder als H5P speichern",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test --test-concurrency=3 test/*.test.mjs"
   },
   "bin": {
     "lms-kurslab": "bin/lms-kurslab.mjs",
@@ -16,6 +16,7 @@
     "lms-kurslab-http": "bin/lms-kurslab-http.mjs"
   },
   "dependencies": {
+    "@hyzyla/pdfium": "3.0.1",
     "@missing-elements/h5p-author": "1.4.3",
     "@missing-elements/h5p-embed": "2.1.1",
     "@missing-elements/h5p-verify": "2.0.2",

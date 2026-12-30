@@ -10,6 +10,7 @@ Widerspruch gilt die Zweckdatei, ausser bei den Punkten unter «Immer» in `allg
 | `verstaendnis-pruefen.md` | Wissen und Verständnis abfragen, mit Rückmeldung pro Antwort | `H5P.MultiChoice`, `H5P.QuestionSet`, `H5P.TrueFalse` |
 | `begriffe-sichern.md` | Fachbegriffe lernen: Glossar und Lückentext | `H5P.DragText` |
 | `zusammenfassen.md` | Kernaussagen erkennen, Zusammenfassung Satz für Satz bauen | `H5P.Summary` |
+| `interaktiver-film.md` | YouTube-Film mit Stopps, Kapitelmarken und Zusammenfassung | `H5P.InteractiveVideo` |
 | `lektion-rahmen.md` | Einstieg, Inhaltsfragen, Recherche rund um einen Beitrag | `H5P.AdvancedText`, `H5P.Essay`, `H5P.MultiChoice` |
 
 Der Kopf jeder Datei (YAML) hält die zählbaren Werte (Anzahl, Bloom-Stufen, Rückmeldung), damit

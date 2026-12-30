@@ -51,7 +51,7 @@ after(() => {
 test('tools/list: Werkzeuge für Quellen und Einheiten', async () => {
   const r = await anfrage('tools/list', {});
   const namen = r.result.tools.map(t => t.name).sort();
-  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'kommentar_beantworten', 'kommentare_abholen', 'paket_speichern', 'paket_stand', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
+  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'datei_uebernehmen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'film_ansehen', 'kommentar_beantworten', 'kommentare_abholen', 'paket_speichern', 'paket_stand', 'pdf_lesen', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
   for (const t of r.result.tools) console.error(`${t.name}: ${t.description}`);
 });
 

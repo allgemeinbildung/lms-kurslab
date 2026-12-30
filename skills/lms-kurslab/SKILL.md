@@ -44,6 +44,13 @@ Bittet ein Kommentar ums Gegenlesen einer direkten Änderung: prüfen, ob Zahlen
 
 - Fachlich nichts erfinden. Zahlen, Recht und Zeitmarken prüfen oder der Lehrperson als unsicher melden. Spracherkennung verhört Namen und Zahlen.
 - **Keine Daten von Lernenden:** keine Namen, Noten, Texte oder Fotos, weder im Chat noch in einer Einheit.
+- **Film:** Link mit `kurslab_film_ansehen` prüfen. Fragen nur mit Transkript oder Untertiteln; fehlt es, die Lehrperson bitten, das Transkript mit Zeiten einzufügen.
+  - **YouTube:** `interaktivfilm`, vorher `kurslab_vorgaben` mit «interaktiver-film» lesen. Standard: ein Stopp alle 60 bis 90 Sekunden am Ende eines Gedankens, am Schluss die
+    Zusammenfassung mit einem Satz pro Minute, Kapitel von YouTube als Kapitelmarken. Aufgaben abwechseln (Frage, `lueckentext`, `zuordnen`). Einblendungen kurz, am linken Rand:
+    Begriff **fett**, ein Wort *kursiv*. Grössere Aufgaben unter den Film.
+  - **SRF, RTS, RSI, RTR** oder nur ansehen: `video`, Fragen als `fragenset` darunter.
+- **PDF und Dateien der Lehrperson:** `kurslab_pdf_lesen` (ganz lesen, auch auf Lösungen achten), `kurslab_datei_uebernehmen`, dann `pdf` (Seiten zeigen) oder `datei`
+  (herunterladen). `herunterladen: true` gibt nur die gezeigten Seiten mit. Lösungen nie zeigen oder mitgeben, ausser die Lehrperson will es. Rechte erfragen.
 - Beiträge von SRF und YouTube verlinken, nie herunterladen. Transkripte sind Arbeitsmaterial und gehören nicht in die Einheit.
 - Bilder: eigene Schemas mit `kurslab_svg_schreiben`, Fotos mit `kurslab_bild_suchen` und `kurslab_bild_laden`. Fremde Bilder ohne freie Lizenz nicht einsetzen.
 - Nichts hochladen oder verschicken; das macht die Lehrperson.
