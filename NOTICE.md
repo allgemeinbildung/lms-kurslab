@@ -17,11 +17,13 @@ Der eigene Code in diesem Repo steht unter der [MIT-Lizenz](LICENSE), die Bilder
 
 H5P ist eine Marke der H5P Group AS. Dieses Projekt ist unabhängig und weder von der H5P Group noch von missing-elements geprüft oder unterstützt.
 
-## In jedem erzeugten Paket
+## In den erzeugten Paketen
 
-SCORM-Zip und Standalone-Seite enthalten den Player aus `h5p-runtime` (GPL-3.0) und die benutzten H5P-Bibliotheken. Die Lizenztexte liegen bei:
+**Einheiten aus H5P-Bausteinen:** SCORM-Zip und Standalone-Seite enthalten den Player aus `h5p-runtime` (GPL-3.0) und die benutzten H5P-Bibliotheken. Die Lizenztexte liegen bei:
 `frame-assets/LICENSE.txt`, `frame-assets/NOTICE.txt` und `NOTICE.txt`. Sie nennen auch den Ort des Quellcodes. Beim Weitergeben nicht entfernen.
 `npm test` prüft, dass sie im SCORM-Paket sind. Eine `.h5p`-Datei enthält die H5P-Bibliotheken, aber nicht den Player.
+
+**SCORM-Kurse aus freiem HTML** enthalten weder diesen Player noch H5P-Bibliotheken. Mitgeliefert werden nur `kurslab.js` und `kurslab.css` aus diesem Repo (MIT).
 
 ## Bilder in den Beispielen
 

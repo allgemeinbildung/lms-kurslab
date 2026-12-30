@@ -133,7 +133,7 @@ Das Werkzeug legt den Player für die Vorschau in `.cache/lms-kurslab` in Ihrem 
 
 - **Ihre Einheiten** stehen unter CC BY-SA 4.0 mit Ihrem Namen. Fremde Bilder behalten ihre Lizenz; der Nachweis steckt im Paket.
 - **Beiträge von SRF und YouTube** sind nur verlinkt. Beiträge und Transkripte nicht herunterladen und nicht weitergeben.
-- **Der Player in jedem Paket** steht unter GPL-3.0. Die Lizenztexte liegen im Paket und müssen dort bleiben. Einzelheiten: [NOTICE.md](NOTICE.md).
+- **Der Player in jedem Paket aus H5P-Bausteinen** steht unter GPL-3.0. Die Lizenztexte liegen im Paket und müssen dort bleiben. Einzelheiten: [NOTICE.md](NOTICE.md).
 - **Dieses Werkzeug** steht unter der [MIT-Lizenz](LICENSE): benutzen, ändern und weitergeben ist erlaubt, der Lizenztext bleibt dabei. Ohne Garantie.
 
 ## Für alle, die am Werkzeug bauen
