@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abzüge verstehen</title>
+<link rel="stylesheet" href="kurslab.css">
+<style>
+.rechner { display: grid; gap: 12px; }
+.rechner input { width: 8em; }
+.balken { display: flex; height: 44px; border-radius: 6px; overflow: hidden; border: 1px solid var(--rand); }
+.balken span { background: var(--akzent); }
+.balken span + span { background: #d98324; }
+</style>
+</head>
+<body>
+<main>
+<h1>Abzüge verstehen</h1>
+
+<section data-seite="Begriffe">
+<h2>Die Begriffe</h2>
+<p>Erklären Sie jeden Begriff zuerst selbst. Drehen Sie dann die Karte um.</p>
+<div data-karten>
+<div><p><strong>Bruttolohn</strong></p><p>Der Lohn, der im Vertrag steht, vor allen Abzügen.</p></div>
+<div><p><strong>Nettolohn</strong></p><p>Der Lohn nach allen Abzügen. Er kommt auf Ihr Konto.</p></div>
+<div><p><strong>Sozialabzüge</strong></p><p>Beiträge an Versicherungen, zum Beispiel für das Alter oder bei Arbeitslosigkeit.</p></div>
+</div>
+<section data-aufgabe="paare" data-typ="paare">
+<p class="frage">Finden Sie die Paare.</p>
+<ul>
+<li><span>AHV</span><span>Rente im Alter</span></li>
+<li><span>ALV</span><span>Geld bei Arbeitslosigkeit</span></li>
+<li><span>NBU</span><span>Unfall in der Freizeit</span></li>
+</ul>
+</section>
+</section>
+
+<section data-seite="Üben">
+<h2>Lesen und ordnen</h2>
+<section data-aufgabe="zu" data-typ="zuordnung" data-optionen="Alter|Arbeitslosigkeit|Unfall in der Freizeit">
+<p class="frage">Wogegen sichert Sie der Abzug ab?</p>
+<label>AHV <select data-loesung="Alter"></select></label>
+<label>ALV <select data-loesung="Arbeitslosigkeit"></select></label>
+<label>NBU <select data-loesung="Unfall in der Freizeit"></select></label>
+</section>
+<section data-aufgabe="text" data-typ="luecken">
+<p class="frage">Ergänzen Sie den Satz.</p>
+<p>Vom <input type="text" data-loesung="Bruttolohn|Lohn im Vertrag"> gehen die <input type="text" data-loesung="Abzüge|Sozialabzüge"> weg. Übrig bleibt der <input type="text" data-loesung="Nettolohn">.</p>
+</section>
+<section data-aufgabe="wort" data-typ="markieren">
+<p class="frage">Markieren Sie die zwei Wörter, die einen Abzug bezeichnen.</p>
+<p data-text>Lea verdient 1000 Franken. Davon gehen die Beiträge an die <b data-richtig>AHV</b> und an die <b data-richtig>Arbeitslosenversicherung</b> weg. Den Rest überweist der Betrieb auf ihr Konto.</p>
+</section>
+<section data-aufgabe="folge" data-typ="reihenfolge">
+<p class="frage">Wie prüfen Sie eine Lohnabrechnung? Ordnen Sie die Schritte.</p>
+<ol>
+<li>Bruttolohn mit dem Vertrag vergleichen</li>
+<li>Jeden Abzug nachrechnen</li>
+<li>Nettolohn mit der Gutschrift auf dem Konto vergleichen</li>
+</ol>
+</section>
+</section>
+
+<section data-seite="Ausprobieren">
+<h2>Der Lohnrechner</h2>
+<p>Ändern Sie Bruttolohn und Abzüge und beobachten Sie den Nettolohn.</p>
+<div class="rechner aufgabe">
+<label>Bruttolohn in Franken<br><input type="number" id="brutto" min="0" max="10000" step="50" value="1000"></label>
+<label>Alle Abzüge zusammen in Prozent<br><input type="number" id="prozent" min="0" max="30" step="0.1" value="6.4"></label>
+<div class="balken" aria-hidden="true"><span id="teil1"></span><span id="teil2"></span></div>
+<p id="netto" role="status"></p>
+<p class="frage">Auftrag: Finden Sie einen Bruttolohn, bei dem mit 8 Prozent Abzügen genau 1104 Franken übrig bleiben.</p>
+<button type="button" id="fertig">Prüfen</button>
+<p id="antwort" role="status"></p>
+</div>
+<section data-aufgabe="transfer" data-typ="freitext" data-mindestens="60">
+<p class="frage">Nehmen Sie Ihre eigene Lohnabrechnung. Welche Abzüge finden Sie, und welchen könnten Sie jemandem erklären? Schreiben Sie keine Beträge auf.</p>
+<textarea></textarea>
+</section>
+</section>
+</main>
+<script src="lohnrechner.js"></script>
+</body>
+</html>

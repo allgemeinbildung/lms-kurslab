@@ -51,7 +51,7 @@ after(() => {
 test('tools/list: Werkzeuge für Quellen und Einheiten', async () => {
   const r = await anfrage('tools/list', {});
   const namen = r.result.tools.map(t => t.name).sort();
-  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'datei_uebernehmen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'film_ansehen', 'kommentar_beantworten', 'kommentare_abholen', 'paket_speichern', 'paket_stand', 'pdf_lesen', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
+  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'datei_uebernehmen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'film_ansehen', 'kommentar_beantworten', 'kommentare_abholen', 'kurs_anlegen', 'kurs_ansehen', 'kurs_datei_lesen', 'kurs_datei_schreiben', 'kurs_pruefen', 'kurs_rezept_speichern', 'kurs_rezepte', 'kurs_speichern', 'kurs_stand', 'paket_speichern', 'paket_stand', 'pdf_lesen', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
   for (const t of r.result.tools) console.error(`${t.name}: ${t.description}`);
 });
 
@@ -128,4 +128,24 @@ test('Einheit: anlegen, schreiben, ändern, Werkstatt, Rezept; nur im Arbeitsord
   writeFileSync(join(tmp, 'rezepte', 'kaputt.yaml'), 'name: x'); assert.match((await t('rezepte', {})).text, /kaputt \(eigenes\): fehlerhaft/);
   assert.ok(!(await t('einheit_anlegen', { datei: 'einheiten/zwei/zwei.yaml', rezept: 'mein-ablauf' })).fehler);
   for (const d of ['../aussen.yaml', 'x.json', 'rezepte/mein-ablauf.yaml']) assert.ok((await t('einheit_schreiben', { datei: d, inhalt })).fehler, d);
+});
+
+test('Kurs aus freiem HTML: anlegen, schreiben, prüfen, ansehen, speichern', async () => {
+  const datei = 'kurse/probe/kurs.yaml', text = r => r.content[0].text;
+  assert.match(text(await aufruf('kurslab_vorgaben', { zweck: 'scorm-kurs' })), /data-aufgabe/); assert.match(text(await aufruf('kurslab_kurs_rezepte', {})), /selbsttest/);
+  const a = await aufruf('kurslab_kurs_anlegen', { datei, titel: 'Probe', rezept: 'selbsttest' }); assert.ok(!a.isError, text(a)); assert.match(text(a), /01-selbsttest.html/);
+  assert.match(text(await aufruf('kurslab_kurs_pruefen', { datei })), /TODO/);
+  const inhalt = '<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width"><title>x</title></head><body><main><h1>x</h1><section data-aufgabe="a" data-typ="auswahl"><p class="frage">x</p><label><input type="radio" data-richtig> 1</label><label><input type="radio"> 2</label></section></main></body></html>';
+  assert.equal((await aufruf('kurslab_kurs_datei_schreiben', { datei, name: '01-selbsttest.html', inhalt })).isError, true, 'nicht ohne ersetzen');
+  assert.ok(!(await aufruf('kurslab_kurs_datei_schreiben', { datei, name: '01-selbsttest.html', inhalt, ersetzen: true })).isError);
+  assert.equal(text(await aufruf('kurslab_kurs_datei_lesen', { datei, name: '01-selbsttest.html' })), inhalt);
+  for (const x of ['../kurs.yaml', 'kurs.yaml', 'kurse/probe/x.yaml']) assert.equal((await aufruf('kurslab_kurs_anlegen', { datei: x, titel: 'x', rezept: 'selbsttest' })).isError, true, x);
+  const adresse = /http:\S+/.exec(text(await aufruf('kurslab_kurs_ansehen', { datei })))[0]; assert.equal((await fetch(adresse + 'k/01-selbsttest.html')).status, 200); assert.equal((await fetch(adresse + 'k/..%2F..%2Fprofil.yaml')).status, 404);
+  assert.match(text(await aufruf('kurslab_kurs_pruefen', { datei })), /Keine Fehler/);
+  assert.equal((await fetch(adresse + 'kommentar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'Einfacher', senden: true, stelle: { kapitel: 0, baustein: 1, zitat: 'x' } }) })).status, 200);
+  assert.match(text(await aufruf('kurslab_kommentare_abholen', {})), /Kurs: .*kurs\.yaml\nK1: 01-selbsttest\.html, Zeile 1: Aufgabe «a» \(auswahl\)[\s\S]*Einfacher/);
+  assert.match(text(await aufruf('kurslab_kommentar_beantworten', { datei, id: 'K1', stand: 'erledigt', antwort: 'ok' })), /Alles beantwortet/);
+  assert.equal((await aufruf('kurslab_werkstatt_oeffnen', { datei })).isError, true);
+  let s = text(await aufruf('kurslab_kurs_speichern', { datei })); while (/Läuft noch/.test(s)) s = text(await aufruf('kurslab_kurs_stand', { datei }));
+  assert.match(s, /Gespeichert und geprüft: .*probe.scorm.zip/); assert.match(s, /Navigationsknöpfe ausschalten/);
 });

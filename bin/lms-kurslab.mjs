@@ -22,6 +22,11 @@ const HILFE = `Aufruf: lms-kurslab <befehl> [optionen]
   rezept-aus <datei.yaml> <name> --zweck "…"
                                    aus einer Einheit einen eigenen Ablauf machen (im eigenen Rezeptordner)
   --rezepte <ordner>               eigener Rezeptordner neben dem eingebauten (Standard: ./rezepte)
+  kurs-rezepte                     Abläufe für SCORM-Kurse aus freiem HTML
+  kurs-neu <rezept> <ordner/kurs.yaml> --titel "…"
+                                   Ordner mit einer HTML-Datei pro Lektion anlegen
+  kurs <ordner/kurs.yaml>          SCORM bauen und im nachgebauten LMS durchspielen → ausgabe/v1, v2 …
+  kurs-ansehen <ordner/kurs.yaml>  Werkstatt im Browser: folgt jeder Änderung, kommentieren, bearbeiten, speichern
   bilder suche "<Wörter>" [--anzahl n]
   bilder lade "File:Name.jpg" <medien/name>
                                    Bilder von Wikimedia Commons, nur mit freier Lizenz; der Nachweis liegt als .json daneben
@@ -137,6 +142,18 @@ if (['bausteine', 'rezepte', 'neu', 'einheit', 'werkstatt', 'rezept-aus'].includ
       process.exit((await einheitBauen(arg, { ziele: o.nur ? [o.nur] : undefined, spiel: !o['ohne-spiel'] })).ok ? 0 : 1);
     }
   } catch (e) { console.error(e.code === 'EEXIST' ? `${arg2} besteht schon, nichts geschrieben.` : e.message); process.exit(1); }
+  process.exit(0);
+}
+
+if (['kurs', 'kurs-neu', 'kurs-ansehen', 'kurs-rezepte'].includes(befehl)) {
+  const { kursAnlegen, kursrezepte } = await import('../lib/kurs.mjs'), { kursBauen } = await import('../lib/kurs-probe.mjs'), eigene = resolve(o.rezepte ?? 'kursrezepte');
+  try {
+    if (befehl === 'kurs-rezepte') for (const r of kursrezepte(eigene)) console.log(`${r.name.padEnd(22)} ${r.fehler.length ? `FEHLER: ${r.fehler.join(' ')}` : r.zweck}${r.eigen ? ' [eigenes]' : ''}`);
+    else if (befehl === 'kurs-neu') { if (!arg || !arg2 || !o.titel) aufrufFehler('Aufruf: lms-kurslab kurs-neu <rezept> <ordner/kurs.yaml> --titel "…"'); for (const l of kursAnlegen(arg2, { titel: o.titel, rezept: arg }, eigene)) console.log(l.datei); }
+    else if (!arg) aufrufFehler('Es fehlt der Kurs, z. B. kurse/thema/kurs.yaml');
+    else if (befehl === 'kurs-ansehen') { const v = await (await import('../lib/kurs-werkstatt.mjs')).kursWerkstattStarten(arg); console.log(`Werkstatt: ${v.adresse}\nBeenden mit Ctrl+C.`); if (!o['ohne-browser']) (await import('../lib/werkstatt.mjs')).browserOeffnen(v.adresse); await new Promise(() => {}); }
+    else { const r = await kursBauen(arg, { melde: t => console.log(t) }); console.log(r.ok ? `\n${r.paket}\n${r.olat}` : '\nMit Fehlern, kein Paket geschrieben.'); process.exit(r.ok ? 0 : 1); }
+  } catch (e) { console.error(e.message); process.exit(1); }
   process.exit(0);
 }
 

@@ -1,0 +1,20 @@
+name: Lernpfad
+zweck: Ganzer Kurs zu einem Thema mit mehreren Lektionen und Schlusstest, 60 bis 120 Minuten
+lektionen:
+  - titel: Einstieg
+    auftrag: |
+      5 bis 10 Minuten. Eine Situation aus dem Alltag der Lernenden, dazu zwei bis drei Fragen an die eigene Erfahrung.
+      Lernziele («Danach können Sie …») und der Weg durch den Kurs. Eine Aufgabe «freitext»: Was wissen Sie schon?
+  - titel: Thema
+    wiederholen: true
+    auftrag: |
+      15 bis 25 Minuten, ein Teilthema. Zwei bis vier Seiten (data-seite). Jede Seite: kurze Erklärung mit Beispiel,
+      dann gleich eine Übung dazu. Verschiedene Formen mischen, mindestens eine auf Stufe Anwenden.
+      Am Schluss ein kurzer Auftrag für den eigenen Alltag oder Betrieb («freitext»).
+  - titel: Schlusstest
+    auftrag: |
+      10 Minuten. Ein Satz, was kommt. Dann Fragen mit data-schritte, data-ziehen und data-sperren: 12 bis 16 im Vorrat, 8 gezogen.
+      Mindestens ein Drittel sind kleine Fälle. Keine Frage wiederholt wörtlich eine Übung.
+regeln:
+  - Alle Lektionen teilen ein Beispiel oder eine Person, die durch den Kurs führt.
+  - Gleiche Gestaltung in allen Lektionen, gemeinsamer Stil in einer Datei.

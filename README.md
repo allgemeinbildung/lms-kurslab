@@ -59,6 +59,21 @@ Schreiben Sie in den Chat:
 
 Fachlich kontrollieren Sie: Das Werkzeug prüft Technik und Form, nicht ob der Inhalt stimmt.
 
+## Ganzer Kurs aus freiem HTML (neu, in Erprobung)
+
+> Bauen Sie mit mir einen SCORM-Kurs zum Thema Lohnabrechnung: Einstieg, zwei Lektionen, Schlusstest.
+
+Statt fester Bausteine schreibt der Chat die Seiten selbst. Damit gehen auch Rechner, Simulationen, Fallstudien mit Entscheiden und Schlusstests mit gezogenen Fragen.
+
+- **Mehrere Lektionen in einem Paket.** Sie erscheinen in OLAT als Menü; die Punkte zählt OLAT zusammen. Darum bleiben «Modul-Menü» und «Navigationsknöpfe» eingeschaltet.
+- **Abläufe:** Lernpfad, Fallstudie, Ausprobieren, Beitrag verstehen, Selbsttest, dazu Ihre eigenen in `kursrezepte/`.
+- **Freie Texte geben 1 Punkt** fürs Speichern. Sagen Sie im Chat, wenn es anders sein soll.
+- **Antworten lesen:** Die Lernenden laden sie unten in jeder Lektion als Seite herunter und geben sie ab.
+- **Werkstatt:** Markieren, Bearbeiten und «Als SCORM 1.2 speichern» gehen wie bei Einheiten. Antworten hinzufügen oder ganze Teile umbauen: als Kommentar.
+- **Nicht möglich:** als .h5p speichern, benotete Prüfungen.
+
+Beispiel: `kurse/musterkurs/`.
+
 ## Eigenes Material und Filme
 
 Schicken Sie im Chat einfach den Link oder den Pfad der Datei:
@@ -135,6 +150,7 @@ node werkzeuge/fassung.mjs 0.3.1                        # vor jeder Verteilung, 
 |---|---|
 | `bausteine/` | Felder, Prüfung und Übersetzung nach H5P; jede exportierte Konstante ist ein Baustein |
 | `rezepte/`, `vorgaben/`, `profile/` | Abläufe, didaktische Regeln, Standardwerte |
+| `scorm/`, `kursrezepte/`, `kurse/` | Kurse aus freiem HTML: Laufzeit und Grundstil, Abläufe, Musterkurs |
 | `lib/`, `bin/` | Prüfen, Bauen, Durchspielen, Werkstatt, MCP-Server; `bin/start.mjs` ist der Start als Plugin |
 | `einheiten/` | Beispiele: Musterkoffer, Hitzefrei, Kostenbeteiligung, Film mit Fragen |
 | `skills/` | Anleitung für den Chat, für alle Programme dieselbe |

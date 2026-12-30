@@ -7,3 +7,5 @@ erzeugt/
 /profil.yaml
 /quellen/
 /.agents/tasks/
+# Kommentare aus der Werkstatt
+*.kommentare.json

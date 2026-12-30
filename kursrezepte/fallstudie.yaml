@@ -1,0 +1,13 @@
+name: Fallstudie
+zweck: Eine Person, ein Problem, mehrere Entscheide mit Folgen, 20 bis 30 Minuten
+lektionen:
+  - titel: Der Fall
+    auftrag: |
+      Drei Seiten (data-seite).
+      1. Situation: erfundene Person im Alter der Lernenden, Ort, Betrag, Frist. Unterlagen zum Lesen (Brief, Rechnung, Chat) als HTML nachgebaut.
+      2. Entscheiden: data-szenen mit drei bis vier Entscheiden. Jede Wahl führt zu einer Folge, auch die falsche geht ein Stück weiter.
+         Danach zwei bis drei Aufgaben zum Sachwissen, das für den besten Weg nötig war.
+      3. Zurückschauen: «freitext»: Wie hätten Sie entschieden und warum? Mit Musterlösung.
+regeln:
+  - Keine offensichtlich dummen Möglichkeiten. Jede Wahl hat einen nachvollziehbaren Grund.
+  - Recht, Beträge und Fristen belegen oder der Lehrperson als unsicher melden.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs-Vorschau</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --tinte: #17212b; --leise: #56636f; --linie: #d5dbe1; --grund: #eef1f4; --blau: #002f6c; --gut: #1c6b3c; --schlecht: #a3231b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font: 16px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--tinte); background: var(--grund); }
+  header { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--linie); }
+  header h1 { font-size: 1.05rem; margin: 0; }
+  button, .knopf { font: inherit; font-weight: 600; min-height: 40px; padding: 6px 12px; border: 1px solid var(--blau); border-radius: 6px; background: #fff; color: var(--blau); cursor: pointer; text-decoration: none; }
+  button.haupt, .knopf, header button[aria-current], header button[aria-pressed=true] { background: var(--blau); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+  .knoepfe, #lektionen { display: flex; flex-wrap: wrap; gap: 6px; }
+  #stand { margin-left: auto; }
+  .meldung { background: #fff; border-bottom: 1px solid var(--linie); border-left: 5px solid var(--schlecht); padding: 8px 16px; max-height: 35vh; overflow: auto; overflow-wrap: anywhere; }
+  .meldung[data-ok=true], .meldung[data-ok=null] { border-left-color: var(--gut); }
+  .meldung h2 { font-size: 1rem; margin: 0; } .meldung ul { margin: 4px 0; padding-left: 1.2em; } .meldung p { margin: 6px 0; }
+  pre { margin: 6px 0 0; font: .85rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  main { flex: 1; display: flex; justify-content: center; min-height: 240px; }
+  iframe { width: 100%; border: 0; background: #fff; }
+  body.schmal iframe { width: 390px; }
+</style>
+<link rel="stylesheet" href="leiste.css">
+</head>
+<body>
+<!-- Werkstatt und Prüfstand in einem: spielt die Lektionen in einer nachgebauten LMS-API (SCORM 1.2, streng bei 4096 Zeichen)
+     und zählt die Punkte aller Lektionen zusammen, wie OLAT es tut. Nur auf 127.0.0.1, ersetzt keinen Test in OLAT. -->
+<header><h1 id="titel">Kurs</h1><nav id="lektionen" aria-label="Lektionen"></nav>
+<div class="knoepfe"><button id="schmal" aria-pressed="false">Handybreite</button><button id="neu">Neu starten</button><button id="leer">Antworten löschen</button><button id="speichern" class="haupt" hidden>Als SCORM 1.2 speichern</button></div><span id="stand" role="status"></span></header>
+<section id="fehler" class="meldung" role="alert" hidden><h2>Das passt noch nicht</h2><ul></ul></section>
+<section id="paket" class="meldung" hidden><h2 role="status"></h2><div></div></section>
+<div class="unten"><main><iframe id="sco" title="Lektion" allow="microphone; encrypted-media"></iframe></main><aside id="leiste" aria-label="Kommentare und Bearbeiten" hidden></aside></div>
+<script type="module">
+  const $ = id => document.getElementById(id), daten = {}, rahmen = $('sco'), neu = (t, text, klasse) => { const e = document.createElement(t); if (text != null) e.textContent = text; if (klasse) e.className = klasse; return e; };
+  let kurs = { lektionen: [] }, offen = null, fehler = '0', kette = Promise.resolve(), z = null, leiste = null;
+  const frisch = l => ({ 'cmi.core.student_id': 'probe', 'cmi.core.student_name': 'Probe, Person', 'cmi.core.lesson_status': 'not attempted', 'cmi.core.entry': 'ab-initio', 'cmi.core.credit': 'credit', 'cmi.core.lesson_mode': 'normal', 'cmi.student_data.mastery_score': String(l?.grenze ?? ''), 'cmi.suspend_data': '' });
+  const d = () => (daten[offen] ??= frisch(kurs.lektionen.find(l => l.datei === offen)));
+  window.probe = { daten, abgelehnt: 0, beendet: 0, oeffnen, summe: () => Math.round(Object.values(daten).reduce((s, x) => s + (Number(x['cmi.core.score.raw']) || 0), 0) * 100) / 100 };
+  window.API = {
+    LMSInitialize: () => 'true', LMSFinish: () => { window.probe.beendet++; return 'true'; }, LMSCommit: () => { zeigen(); return 'true'; },
+    LMSGetValue: k => d()[k] ?? '',
+    LMSSetValue: (k, v) => { if (k === 'cmi.suspend_data' && String(v).length > 4096) { window.probe.abgelehnt = String(v).length; fehler = '405'; return 'false'; } d()[k] = String(v); return 'true'; },
+    LMSGetLastError: () => fehler, LMSGetErrorString: () => '', LMSGetDiagnostic: () => '',
+  };
+  function zeigen() {
+    $('titel').textContent = kurs.titel ?? 'Kurs';
+    const fokus = document.activeElement?.dataset?.datei;
+    $('lektionen').replaceChildren(...kurs.lektionen.map(l => {
+      const b = neu('button', l.titel + (daten[l.datei]?.['cmi.core.lesson_status'] === 'passed' ? ' ✓' : '')); b.dataset.datei = l.datei;
+      if (l.datei === offen) b.setAttribute('aria-current', 'page'); b.onclick = () => oeffnen(l.datei); return b;
+    }));
+    if (fokus) document.querySelector(`[data-datei="${fokus}"]`)?.focus();
+    const p = daten[offen]?.['cmi.core.score.raw']; $('stand').textContent = kurs.gewichtet ? `Kurs: ${window.probe.summe()} von 100` : p === undefined ? '' : `Diese Lektion: ${p} %`;
+    const f = [...(z?.fehler ?? []), ...(rahmen.contentWindow?.Kurslab?.pruefung?.().befunde ?? [])]; $('fehler').hidden = !f.length; $('fehler').querySelector('ul').replaceChildren(...f.map(t => neu('li', t)));
+  }
+  const lade = adresse => new Promise(ok => { rahmen.onload = () => { rahmen.onload = null; ok(); }; rahmen.src = adresse; });
+  // Zuerst die alte Lektion verlassen, damit sie ihren Stand noch meldet, dann erst die neue öffnen. Eins nach dem andern.
+  function oeffnen(datei, vorher) {
+    return (kette = kette.then(async () => {
+      const y = datei === offen ? rahmen.contentWindow?.scrollY ?? 0 : 0; await lade('about:blank'); vorher?.(); if (!datei) return zeigen();
+      offen = datei; if (daten[datei]) daten[datei]['cmi.core.entry'] = 'resume'; d(); await lade(`k/${datei}`); if (y) rahmen.contentWindow.scrollTo(0, y); zeigen();
+    }));
+  }
+  async function laden() {
+    kurs = await (await fetch('kurs.json')).json(); const da = kurs.lektionen.some(l => l.datei === offen);
+    if (kurs.werkstatt && !leiste) await werkstatt();
+    await oeffnen(da ? offen : kurs.lektionen[0]?.datei); window.probe.bereit = true;
+  }
+  $('schmal').onclick = () => $('schmal').setAttribute('aria-pressed', document.body.classList.toggle('schmal'));
+  $('neu').onclick = () => oeffnen(offen);
+  $('leer').onclick = () => oeffnen(offen, () => { for (const k of Object.keys(daten)) delete daten[k]; try { localStorage.clear(); } catch { /* ohne Speicher */ } });
+
+  // ---- Werkstatt: kommentieren, bearbeiten, speichern ----
+  const B = '[data-kk-block]', lektionen = () => kurs.lektionen;
+  async function werkstatt() {
+    const { leisteStarten } = await import('/leiste.mjs'); document.title = 'Werkstatt'; $('leiste').hidden = false; $('speichern').hidden = false;
+    leiste = leisteStarten($('leiste'), {
+      neu, ganzes: 'Ganzer Kurs (Titel und Lektionen)',
+      dokument: () => { const x = rahmen.contentDocument; return x?.documentElement?.dataset.kurslab ? x : null; }, paket: () => rahmen.contentDocument?.querySelector('meta[name=kurslab-fassung]')?.content,
+      stellen: { bereich: B, ziel: (el, modus) => (modus === 'bearbeiten' ? el.closest(B) : el), stelle: el => { const n = lektionen().findIndex(l => l.datei === offen); return { stelle: { kapitel: n, baustein: Number(el.closest(B).dataset.kkBlock) }, name: `Lektion ${n + 1}: ${lektionen()[n]?.titel ?? ''}` }; } },
+    });
+    if (z) leiste.malen(z);
+  }
+  $('speichern').onclick = () => fetch('/speichern', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  let letzterAuftrag = '';
+  function auftrag(a) {
+    $('speichern').disabled = !!a?.laeuft; const jetzt = JSON.stringify(a); if (!a || jetzt === letzterAuftrag) return; letzterAuftrag = jetzt;
+    const p = $('paket'), k = p.querySelector('div'), auf = p.querySelector('details')?.open, teile = []; p.hidden = false; p.dataset.ok = a.ok;
+    p.querySelector('h2').textContent = a.laeuft ? 'SCORM wird gebaut und durchgespielt …' : a.ok ? 'SCORM gespeichert und geprüft' : 'Kein Paket: Die Prüfung hat Fehler gefunden';
+    if (a.veraltet) teile.push(neu('p', 'Der Kurs wurde seither geändert. Dieses Paket enthält die Änderungen noch nicht.'));
+    const schlecht = a.zeilen.filter(t => t.startsWith('FEHLER')); if (schlecht.length) { const u = neu('ul'); u.append(...schlecht.map(t => neu('li', t.replace(/^FEHLER\s*/, '')))); teile.push(u); }
+    if (a.paket) { const l = neu('a', 'Datei herunterladen', 'knopf'); l.href = '/paket'; teile.push(l, neu('p', a.paket), neu('p', a.olat)); }
+    if (a.zeilen.length) { const e = neu('details'); e.open = !!auf; e.append(neu('summary', 'Prüfbericht'), neu('pre', a.zeilen.join('\n'))); teile.push(e); } k.replaceChildren(...teile);
+  }
+  const q = new EventSource('/ereignisse');
+  q.onmessage = e => { const alt = z; z = JSON.parse(e.data); auftrag(z.auftrag); leiste?.malen(z); if (alt && alt.fassung !== z.fassung) laden(); else zeigen(); };
+  q.onerror = () => { if (leiste) { leiste.beendet(); $('speichern').disabled = true; } };
+  laden();
+</script>
+</body>
+</html>

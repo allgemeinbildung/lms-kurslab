@@ -1,0 +1,13 @@
+name: Beitrag verstehen
+zweck: Eine Lektion rund um einen Film, Hörbeitrag oder Text, 30 bis 45 Minuten
+lektionen:
+  - titel: Der Beitrag
+    auftrag: |
+      Vier Seiten (data-seite).
+      1. Einstieg: drei Sätze zum Thema, zwei Fragen an die eigene Meinung, schwierige Begriffe als Lernkarten (data-karten).
+      2. Beitrag: YouTube mit data-film und Fragen an den Stopps; SRF oder Audio einbetten und die Fragen darunter; Text direkt auf der Seite.
+      3. Ordnen: das Wichtige in eine Form bringen, die zum Beitrag passt («reihenfolge» für Ablauf, «zuordnung» für Positionen,
+         «markieren» für Behauptung und Beleg).
+      4. Stellung nehmen: «freitext» mit data-mindestens und Musterlösung.
+regeln:
+  - Fragen nur aus Transkript, Untertiteln oder Text, nie aus dem Titel geraten.

@@ -123,7 +123,13 @@ for (const b of document.querySelectorAll('[data-format]')) b.onclick = async ()
   const r = await fetch('/speichern', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ format: b.dataset.format }) }).catch(() => null);
   if (r && !r.ok) { $('#fehler').hidden = false; $('#fehler h2').textContent = 'Nicht gespeichert'; $('#fehler ul').replaceChildren(neu('li', (await r.json()).fehler)); }
 };
-const leiste = leisteStarten($('#leiste'), { neu, kapitel, knoepfe, dokument: () => rahmen && buch(rahmen.contentDocument), paket: () => gezeigt });
+// Ein Baustein ergibt im Buch einen oder mehrere Blöcke; verschachtelte zählen nicht.
+const bloecke = k => [...k.querySelectorAll('.h5p-column-content')].filter(x => !x.parentElement.closest('.h5p-column-content')), im = el => el.closest('.h5p-interactive-book-chapter');
+const stellen = {
+  bereich: '.h5p-interactive-book-chapter', ziel: (el, modus) => (modus === 'bearbeiten' ? bloecke(im(el)).find(x => x.contains(el)) : el),
+  stelle(el, d) { const n = kapitel(d).indexOf(im(el)); return { stelle: { kapitel: n, block: bloecke(im(el)).findIndex(x => x.contains(el)) }, name: `Kapitel ${n + 1}: ${knoepfe(d)[n]?.textContent.trim() ?? ''}` }; },
+};
+const leiste = leisteStarten($('#leiste'), { neu, stellen, dokument: () => rahmen && buch(rahmen.contentDocument), paket: () => gezeigt });
 const q = new EventSource('/ereignisse');
 q.onmessage = e => { z = JSON.parse(e.data); malen(); leiste.malen(z); if (z.paket && z.paket !== will) zeigen(z.paket); };
 q.onerror = () => { const s = $('#stand'); s.dataset.s = 'weg'; s.textContent = 'Werkstatt beendet'; for (const b of document.querySelectorAll('[data-format]')) b.disabled = true; leiste.beendet(); $('#leer').textContent = 'Die Werkstatt läuft nicht mehr. Öffnen Sie sie im Chat neu.'; };

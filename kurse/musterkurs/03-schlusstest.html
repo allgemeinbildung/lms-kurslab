@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlusstest</title>
+<link rel="stylesheet" href="kurslab.css">
+</head>
+<body>
+<main>
+<h1>Schlusstest</h1>
+<p>Sie erhalten vier Fragen aus einem grösseren Vorrat. Jede Frage können Sie einmal beantworten.</p>
+<div data-schritte data-ziehen="4" data-sperren>
+<section data-aufgabe="t1" data-typ="auswahl">
+<p class="frage">Welcher Betrag steht im Lehrvertrag?</p>
+<label><input type="radio" data-richtig data-rm="Richtig. Im Vertrag steht der Lohn vor den Abzügen."> Der Bruttolohn</label>
+<label><input type="radio" data-rm="Falsch. Der Nettolohn ergibt sich erst nach den Abzügen."> Der Nettolohn</label>
+<label><input type="radio" data-rm="Falsch. Die Abzüge stehen auf der Lohnabrechnung."> Die Summe der Abzüge</label>
+</section>
+<section data-aufgabe="t2" data-typ="auswahl">
+<p class="frage">Milo verdient brutto 900 Franken. Die Abzüge betragen 10 Prozent. Was kommt auf sein Konto?</p>
+<label><input type="radio" data-richtig data-rm="Richtig. 10 Prozent von 900 sind 90 Franken, 900 minus 90 ergibt 810."> 810 Franken</label>
+<label><input type="radio" data-rm="Falsch. Hier wurden 10 Franken statt 10 Prozent abgezogen."> 890 Franken</label>
+<label><input type="radio" data-rm="Falsch. Die Abzüge gehen vom Bruttolohn weg, sie kommen nicht dazu."> 990 Franken</label>
+</section>
+<section data-aufgabe="t3" data-typ="mehrfach" data-wertung="kprim">
+<p class="frage">Welche Aussagen stimmen?</p>
+<label><input type="checkbox" data-richtig> Der Nettolohn ist kleiner als der Bruttolohn, sobald es Abzüge gibt.</label>
+<label><input type="checkbox" data-richtig> Die ALV zahlt bei Arbeitslosigkeit.</label>
+<label><input type="checkbox"> Die AHV bezahlt Unfälle beim Fussball.</label>
+<label><input type="checkbox"> Der Betrieb behält die Abzüge als Gewinn.</label>
+</section>
+<section data-aufgabe="t4" data-typ="auswahl">
+<p class="frage">Auf Saras Abrechnung fehlt ein Zuschlag, der im Vertrag steht. Was tut sie zuerst?</p>
+<label><input type="radio" data-richtig data-rm="Richtig. Mit Vertrag und Abrechnung lässt sich der Fehler rasch klären."> Sie zeigt im Betrieb Vertrag und Abrechnung und fragt nach.</label>
+<label><input type="radio" data-rm="Falsch. Ohne Rückfrage merkt vielleicht niemand den Fehler."> Sie wartet, ob der Betrag im nächsten Monat kommt.</label>
+<label><input type="radio" data-rm="Falsch. Zuerst klärt man es im Gespräch mit dem Betrieb."> Sie bleibt der Arbeit fern, bis das Geld da ist.</label>
+</section>
+<section data-aufgabe="t5" data-typ="auswahl">
+<p class="frage">Sie verletzen sich am Sonntag beim Skifahren. Welche Zeile auf der Abrechnung passt dazu?</p>
+<label><input type="radio" data-richtig data-rm="Richtig. NBU steht für Nichtberufsunfall."> NBU</label>
+<label><input type="radio" data-rm="Falsch. Die ALV hilft bei Arbeitslosigkeit."> ALV</label>
+<label><input type="radio" data-rm="Falsch. Die AHV zahlt vor allem Renten im Alter."> AHV</label>
+</section>
+</div>
+</main>
+</body>
+</html>

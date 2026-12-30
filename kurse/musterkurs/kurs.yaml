@@ -1,0 +1,8 @@
+titel: Meine Lohnabrechnung
+rezept: lernpfad
+bestehen: 60
+freitext_punkte: 1
+lektionen:
+  - { datei: 01-einstieg.html, titel: Einstieg }
+  - { datei: 02-abzuege.html, titel: Abzüge verstehen }
+  - { datei: 03-schlusstest.html, titel: Schlusstest }

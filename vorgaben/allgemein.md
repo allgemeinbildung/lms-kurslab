@@ -57,6 +57,8 @@ Die Stufe steht nicht in der Aktivität, die Lernende sehen.
 
 ## Immer (gilt auch gegen eine Zweckdatei)
 
+Die Punkte zu Deckblatt, Zwischenstand und Zufallsauswahl betreffen H5P. Für Kurse aus freiem HTML gilt dort `scorm-kurs.md`.
+
 - **Bestehen 60 %.**
 - **SCORM ohne Deckblatt.** Interactive Book 1.15 bleibt mit Deckblatt nach einem Neustart in OLAT
   leer. Deckblatt nur für `.h5p` und Standalone ohne Lernstand.

@@ -1,0 +1,12 @@
+name: Ausprobieren
+zweck: Etwas verändern und sehen, was geschieht (Rechner, Regler, Simulation), 15 bis 25 Minuten
+lektionen:
+  - titel: Ausprobieren
+    auftrag: |
+      Eine eigene Übung steht im Zentrum: Werte ändern, Wirkung sofort sehen, zum Beispiel Budget, Lohnabzüge, Leasing, Stromverbrauch.
+      Vorher eine Vermutung festhalten («auswahl» oder «freitext»). Dann zwei bis drei Aufträge mit einem Ziel
+      («Bringen Sie das Budget ins Gleichgewicht»), die die Übung selbst prüft und mit Kurslab.antwort meldet.
+      Danach erklären lassen: Was hat Sie überrascht? Zwei Fragen zum Zusammenhang.
+regeln:
+  - Die Rechnung im Skript mit mindestens zwei bekannten Beispielen nachrechnen und die Annahmen auf der Seite nennen.
+  - Regler immer auch als Zahlenfeld oder mit den Pfeiltasten bedienbar.

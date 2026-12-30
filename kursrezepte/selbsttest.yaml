@@ -1,0 +1,10 @@
+name: Selbsttest
+zweck: Üben mit gezogenen Fragen, beliebig oft korrigierbar, 10 bis 15 Minuten
+lektionen:
+  - titel: Selbsttest
+    auftrag: |
+      Ein Satz, was geübt wird. Dann ein Block mit data-schritte und data-ziehen="8": 16 bis 20 Fragen im Vorrat, jede mit data-max="1".
+      Drei Viertel «auswahl» und «mehrfach», der Rest «luecken», «zuordnung» oder «reihenfolge». Ein Drittel sind kleine Fälle.
+      Jede falsche Antwort hat eine Rückmeldung, die beim Denkfehler ansetzt, ohne die Lösung zu nennen.
+regeln:
+  - Ohne data-sperren, damit Korrigieren erlaubt ist. Nichts Benotetes.

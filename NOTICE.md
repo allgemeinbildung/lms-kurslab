@@ -9,6 +9,8 @@ Der eigene Code in diesem Repo steht unter der [MIT-Lizenz](LICENSE), die Bilder
 | `@missing-elements/h5p-author`, `-embed`, `-verify`, `-offline-player`, `-normalize`, `-mcp`, `-mcp-app` | MIT | <https://github.com/missing-elements/h5p-toolkit> |
 | `@hyzyla/pdfium` | MIT; darin PDFium und weitere Teile, siehe `THIRD_PARTY_NOTICES.md` im Paket (vor allem BSD-3-Clause und Apache-2.0) | <https://github.com/hyzyla/pdfium> |
 | `zod` | MIT | <https://github.com/colinhacks/zod> |
+| `parse5` | MIT | <https://github.com/inikulin/parse5> |
+| `entities` | BSD-2-Clause | <https://github.com/fb55/entities> |
 | `yaml` | ISC | <https://github.com/eemeli/yaml> |
 | `@zip.js/zip.js` | BSD-3-Clause | <https://github.com/gildas-lormeau/zip.js> |
 | `playwright-core`, `@modelcontextprotocol/server`, `@modelcontextprotocol/core`, `@opentelemetry/api` | Apache-2.0 | im jeweiligen Paket genannt |
