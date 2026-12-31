@@ -1,0 +1,48 @@
+name: Position beziehen
+zweck: Lernende ordnen sich auf einer Linie zwischen zwei Haltungen ein, hören abwechselnd das stärkste Argument jeder Seite und dürfen sich nach jedem neu einordnen oder bleiben.
+einsatz: >-
+  Für Streitfragen, bei denen vernünftige Menschen verschieden denken (Handy in der Pause, Tempo 30, Probezeit-Regeln im Betrieb).
+  Am Schluss sehen die Lernenden ihren Weg und welches Argument sie am stärksten bewegt hat. Es gibt kein Richtig und Falsch.
+  Nicht für Fragen mit einer richtigen Antwort (dafür auswahl oder mehrfach) und nicht, wenn eine Seite nur mit erfundenen Gründen auskommt: Beide Seiten müssen gleich stark sein.
+stufe: K4
+punkte: >-
+  Höchstens 1 Punkt, nur fürs vollständige Durchgehen (Start, alle Argumente, Abschluss), nie für die Haltung. Jeder Schritt wird als Zwischenstand gemerkt, Punkte gibt es erst nach dem Abschluss.
+  Die Haltung wird dem LMS nicht als Einzelantwort gemeldet (neutral); sie liegt nur im Lernstand und im eigenen Download. Die Lehrperson setzt data-max="0", wenn es keinen Punkt geben soll.
+tastatur: >-
+  Die Linie ist eine Gruppe von Optionsfeldern: mit Tab hineingehen, mit den Pfeiltasten die Stufe wählen, mit Tab zum Knopf und Enter oder Leertaste.
+  Am Schluss Tab zum Textfeld (freiwillig) und zum Knopf «Abschliessen».
+aufbau: |
+  <section data-aufgabe="…" data-typ="position-beziehen" data-stufen="9">
+    <p class="frage">Die Streitfrage, als Frage formuliert.</p>
+    <p data-pol="a">Haltung der linken Seite (ein knapper Satz)</p>
+    <p data-pol="b">Haltung der rechten Seite (ein knapper Satz)</p>
+    <p data-pol="mitte">Freiwillig: Name der Mitte, nur bei ungerader Stufenzahl</p>
+    <ol>
+      <li data-fuer="a" data-titel="Kurztitel">Argument der linken Seite, ein bis drei Sätze.</li>
+      <li data-fuer="b" data-titel="Kurztitel">Argument der rechten Seite, ein bis drei Sätze.</li>
+      … weitere Paare
+    </ol>
+    <div class="loesung"><p>Freiwillig: Frage zum Besprechen, erscheint nach dem Abschluss.</p></div>
+  </section>
+
+  Attribute und Elemente:
+  - data-aufgabe: Schlüssel der Aufgabe, in der Lektion einmalig. data-typ="position-beziehen".
+  - data-stufen (freiwillig): Anzahl Stufen der Linie, ganze Zahl von 5 bis 11, Standard 9. Bei ungerader Zahl gibt es eine Mitte.
+  - data-start (freiwillig): «a» oder «b», die Seite, die das erste Argument bekommt. Ohne Angabe wird je Person fest gemischt, damit keine Seite immer zuerst kommt.
+  - data-max (freiwillig): Punkte, Standard 1. «0» heisst: ohne Punkte.
+  - class="frage": die Streitfrage. Pflicht.
+  - data-pol="a" und data-pol="b": die beiden Haltungen. «a» steht links auf der Linie, «b» rechts. Pflicht.
+  - data-pol="mitte": Name der mittleren Stufe, freiwillig.
+  - data-fuer="a" oder "b" auf einem <li>: ein Argument. Der Text des <li> ist das Argument. Pflicht.
+  - data-titel auf demselben <li>: Kurztitel (höchstens 60 Zeichen). Er erscheint im Rückblick, damit die Lernenden sehen, welches Argument sie bewegt hat. Pflicht.
+  - Die Reihenfolge innerhalb einer Seite gilt als Rangfolge: Das erste <li> jeder Seite ist ihr stärkstes Argument. Gezeigt wird abwechselnd: erstes von a, erstes von b, zweites von a, zweites von b …
+  - Fairness, vom Format geprüft: Beide Seiten haben gleich viele Argumente (1 bis 5), und gleich nummerierte Argumente sind nicht mehr als doppelt so lang.
+  - class="loesung" (freiwillig): erscheint nach dem Abschluss, z. B. eine Frage fürs Klassengespräch.
+  Antwort (Lernstand, höchstens rund 260 Zeichen): { p: [Stufe vor dem ersten Argument, Stufe nach Argument 1, …], t: "Begründung", f: 1 }. Stufen zählen ab 0 (links). «f» steht erst nach dem Abschluss, «t» nur, wenn eine Begründung geschrieben wurde (höchstens 200 Zeichen).
+felder:
+  data-stufen: Anzahl Stufen der Linie (5 bis 11)
+  data-start: Seite, die beginnt (a oder b, sonst je Person gemischt)
+  data-fuer: Seite des Arguments (a links, b rechts)
+  data-titel: Kurztitel des Arguments
+  data-pol: Haltung der Seite (a, b oder mitte)
+  data-max: Punkte fürs Durchgehen (0 oder 1)

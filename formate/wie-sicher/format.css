@@ -1,0 +1,64 @@
+[data-typ=wie-sicher] .ws-regel { margin: 4px 0 8px; padding: 10px 14px; background: var(--akzent-hell); color: var(--text); border-radius: var(--ecken-klein); font-size: .9rem; line-height: 1.45; }
+[data-typ=wie-sicher] .ws-liste { list-style: none; margin: 0; padding: 0; }
+[data-typ=wie-sicher] .ws-frage { padding: 20px 0 22px; border-top: 1px solid var(--rand); margin: 0; }
+[data-typ=wie-sicher] .ws-liste > .ws-frage:first-child { border-top: 0; }
+[data-typ=wie-sicher] .ws-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+[data-typ=wie-sicher] .ws-nr { color: var(--leise); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+[data-typ=wie-sicher] .ws-chip { font-size: .85rem; font-weight: 700; padding: 2px 12px; border-radius: 999px; color: var(--text); border: 1px solid var(--rand); }
+[data-typ=wie-sicher] .ws-chip:empty { display: none; }
+[data-typ=wie-sicher] .ws-gut .ws-chip { background: var(--gut-hell); border-color: var(--gut); }
+[data-typ=wie-sicher] .ws-schlecht .ws-chip { background: var(--schlecht-hell); border-color: var(--schlecht); }
+[data-typ=wie-sicher] .ws-text { margin: 4px 0 12px; font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
+
+[data-typ=wie-sicher] .ws-antworten { display: grid; gap: 8px; }
+[data-typ=wie-sicher] .ws-zwei { grid-template-columns: 1fr 1fr; }
+[data-typ=wie-sicher] .ws-antworten label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 48px; margin: 0; padding: 8px 12px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken-klein); cursor: pointer; }
+[data-typ=wie-sicher] .ws-antworten label:hover { border-color: var(--akzent); }
+[data-typ=wie-sicher] .ws-antworten input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--akzent); }
+[data-typ=wie-sicher] .ws-opt { flex: 1 1 0; min-width: 0; }
+[data-typ=wie-sicher] .ws-marke { flex-basis: 100%; padding-left: 30px; font-size: .85rem; font-weight: 700; color: var(--text); }
+[data-typ=wie-sicher] .ws-marke:empty { display: none; }
+[data-typ=wie-sicher] .ws-antworten label:where(:has(input:checked)) { border-color: var(--akzent); background: var(--akzent-hell); box-shadow: 0 0 0 1px var(--akzent); }
+[data-typ=wie-sicher] .ws-antworten label.ws-gut { border-color: var(--gut); background: var(--gut-hell); box-shadow: 0 0 0 1px var(--gut); }
+[data-typ=wie-sicher] .ws-antworten label.ws-schlecht { border-color: var(--schlecht); background: var(--schlecht-hell); box-shadow: none; border-style: dashed; }
+[data-typ=wie-sicher] .ws-antworten label:has(input:focus-visible), [data-typ=wie-sicher] .ws-stufe:has(input:focus-visible) { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+[data-typ=wie-sicher] .ws-sicher { margin-top: 16px; }
+[data-typ=wie-sicher] .ws-sicher-titel { display: block; margin-bottom: 6px; color: var(--leise); font-size: .88rem; }
+[data-typ=wie-sicher] .ws-stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+[data-typ=wie-sicher] label.ws-stufe { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; margin: 0; padding: 6px 4px; text-align: center; font-size: .88rem; line-height: 1.25; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken-klein); cursor: pointer; }
+[data-typ=wie-sicher] .ws-stufe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+[data-typ=wie-sicher] .ws-stufe:hover { border-color: var(--akzent); }
+[data-typ=wie-sicher] .ws-punkte { letter-spacing: .15em; font-size: .8rem; color: var(--akzent); }
+[data-typ=wie-sicher] label.ws-stufe:where(:has(input:checked)) { background: var(--akzent); color: var(--akzent-text); border-color: var(--akzent); font-weight: 700; }
+[data-typ=wie-sicher] .ws-stufe:where(:has(input:checked)) .ws-punkte { color: var(--akzent-text); }
+[data-typ=wie-sicher] .ws-stufe:where(:has(input:checked)) .ws-stufentext::before { content: '✓ '; }
+
+[data-typ=wie-sicher] .ws-auswertung { margin-top: 16px; padding: 12px 14px; background: var(--grund); border-left: 5px solid var(--rand); border-radius: var(--ecken-klein); color: var(--text); }
+[data-typ=wie-sicher] .ws-gut .ws-auswertung { background: var(--gut-hell); border-left-color: var(--gut); }
+[data-typ=wie-sicher] .ws-schlecht .ws-auswertung { background: var(--schlecht-hell); border-left-color: var(--schlecht); }
+[data-typ=wie-sicher] .ws-auswertung p { margin: 6px 0; }
+[data-typ=wie-sicher] .ws-urteil { font-weight: 700; }
+[data-typ=wie-sicher] .ws-erst { font-size: .9rem; }
+[data-typ=wie-sicher] .ws-auswertung .grund { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--rand); }
+
+[data-typ=wie-sicher] .ws-bild { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--text); }
+[data-typ=wie-sicher] .ws-bild h3 { margin: 0 0 12px; }
+[data-typ=wie-sicher] .ws-kern { margin: 0 0 10px; padding: 12px 14px; color: var(--text); border-left: 6px solid var(--rand); border-radius: var(--ecken-klein); }
+[data-typ=wie-sicher] .ws-kern strong { display: block; font-size: 1.05rem; }
+[data-typ=wie-sicher] .ws-kern.ws-leer { background: var(--grund); }
+[data-typ=wie-sicher] .ws-kern.ws-warn { background: var(--schlecht-hell); border-left-color: var(--schlecht); }
+[data-typ=wie-sicher] .ws-kern.ws-ueb { background: var(--gut-hell); border-left-color: var(--gut); }
+[data-typ=wie-sicher] .ws-kern.ws-warn strong::before { content: '✗ '; }
+[data-typ=wie-sicher] .ws-kern.ws-ueb strong::before { content: '✓ '; }
+[data-typ=wie-sicher] .ws-matrix { width: 100%; margin-top: 16px; table-layout: fixed; font-size: .92rem; overflow-wrap: anywhere; }
+[data-typ=wie-sicher] .ws-matrix caption { padding-bottom: 6px; text-align: left; color: var(--leise); font-size: .85rem; }
+[data-typ=wie-sicher] .ws-matrix th { font-size: .85rem; overflow-wrap: break-word; }
+[data-typ=wie-sicher] .ws-matrix th:first-child { width: 38%; }
+[data-typ=wie-sicher] .ws-matrix thead th { background: var(--grund); }
+[data-typ=wie-sicher] .ws-matrix .ws-keine { color: var(--leise); }
+[data-typ=wie-sicher] .ws-matrix td.ws-warn { background: var(--schlecht-hell); color: var(--text); font-weight: 700; }
+[data-typ=wie-sicher] .ws-matrix td.ws-ueb { background: var(--gut-hell); color: var(--text); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=wie-sicher] .ws-antworten label, [data-typ=wie-sicher] .ws-stufe { transition: background .15s, border-color .15s; }
+}

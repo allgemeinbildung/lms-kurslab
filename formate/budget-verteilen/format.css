@@ -1,0 +1,42 @@
+/* Kasse: bleibt beim Scrollen oben, damit der Rest immer zu sehen ist */
+[data-typ=budget-verteilen] .kasse { position: sticky; top: 0; z-index: 3; background: var(--flaeche); border: 1px solid var(--rand); border-bottom: 3px solid var(--akzent); border-radius: var(--ecken); padding: 10px 14px 12px; margin: 0 0 12px; }
+[data-typ=budget-verteilen] .kasse-zeile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; }
+[data-typ=budget-verteilen] .kasse-rest { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+[data-typ=budget-verteilen] .kasse-von { color: var(--leise); font-size: .9rem; }
+[data-typ=budget-verteilen] .balken { height: 12px; margin-top: 8px; border-radius: 6px; background: var(--akzent-hell); border: 1px solid var(--rand); overflow: hidden; }
+[data-typ=budget-verteilen] .fuell { display: block; height: 100%; width: 0; background: var(--akzent); }
+[data-typ=budget-verteilen] .kasse.ueber { border-bottom-color: var(--schlecht); background: var(--schlecht-hell); }
+[data-typ=budget-verteilen] .kasse.ueber .kasse-rest { color: var(--text); }
+[data-typ=budget-verteilen] .kasse.ueber .kasse-rest::before { content: '\2717\00a0'; }
+[data-typ=budget-verteilen] .kasse.ueber .fuell { background: var(--schlecht); }
+[data-typ=budget-verteilen] .kasse.ueber .kasse-von { color: var(--text); }
+[data-typ=budget-verteilen] .ansage { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Posten */
+[data-typ=budget-verteilen] .postenliste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
+[data-typ=budget-verteilen] .posten { display: flex; flex-direction: column; gap: 4px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken); padding: 12px 14px 14px; }
+[data-typ=budget-verteilen] .posten > b { font-size: 1.05rem; line-height: 1.3; }
+[data-typ=budget-verteilen] .info, [data-typ=budget-verteilen] .vorgabe { margin: 0; color: var(--leise); font-size: .92rem; line-height: 1.4; }
+[data-typ=budget-verteilen] .vorgabe { font-weight: 600; }
+[data-typ=budget-verteilen] .eingabe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+[data-typ=budget-verteilen] .eingabe .schritt { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; border-radius: 50%; }
+[data-typ=budget-verteilen] .eingabe .betrag { width: 5.6em; min-height: 44px; text-align: center; font-weight: 700; font-size: 1.05rem; -moz-appearance: textfield; appearance: textfield; }
+[data-typ=budget-verteilen] .eingabe .betrag::-webkit-inner-spin-button, [data-typ=budget-verteilen] .eingabe .betrag::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+[data-typ=budget-verteilen] .einheit { color: var(--leise); }
+[data-typ=budget-verteilen] .posten :is(button, input) { scroll-margin-top: 110px; }
+
+/* Folge nach dem Prüfen: Wort und Zeichen, nicht nur Farbe */
+[data-typ=budget-verteilen] .folge { margin-top: 8px; padding: 8px 12px; border-radius: var(--ecken-klein); border-left: 6px solid var(--rand); background: var(--grund); color: var(--text); }
+[data-typ=budget-verteilen] .folge.gut { background: var(--gut-hell); border-left-color: var(--gut); }
+[data-typ=budget-verteilen] .folge.schlecht { background: var(--schlecht-hell); border-left-color: var(--schlecht); }
+[data-typ=budget-verteilen] .folge .chip::before { content: '\2013\00a0'; }
+[data-typ=budget-verteilen] .folge.gut .chip::before { content: '\2713\00a0'; }
+[data-typ=budget-verteilen] .folge.schlecht .chip::before { content: '\2717\00a0'; }
+[data-typ=budget-verteilen] .folge .satz { margin: 2px 0 0; }
+[data-typ=budget-verteilen] .folge .zahlen { margin: 4px 0 0; font-size: .85rem; color: var(--text); opacity: .8; }
+[data-typ=budget-verteilen] .loesung { margin-top: 14px; }
+[data-typ=budget-verteilen] .loesung p { margin: 4px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=budget-verteilen] .fuell { transition: width .25s; }
+}

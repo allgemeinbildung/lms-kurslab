@@ -13,7 +13,7 @@ const antw = (text, correct, feedback) => ({ text, correct, tipsAndFeedback: { c
 const regeln = liste => liste.map(b => b.regel);
 
 test('vorgaben: Liste, Zweck, unbekannter Zweck', () => {
-  assert.equal(vorgabenLesen().length, 7);
+  assert.equal(vorgabenLesen().length, 11);
   assert.equal(vorgabe('allgemein').kopf.bestehen_prozent, 60);
   assert.throws(() => vorgabe('gibtsnicht'), /allgemein/);
 });

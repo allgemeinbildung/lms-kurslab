@@ -1,0 +1,29 @@
+name: Chat-Geschichte
+zweck: Ein Gespräch als Nachrichtenverlauf, in dem die Lernenden jede Antwort selbst wählen und das Gespräch sich verzweigt
+einsatz: "Ja bei Gesprächen mit Folgen: Kunde, Vorgesetzte, Vermieterin, Amt, Kollegin. Man entscheidet Schritt für Schritt und sieht, wie das Gegenüber reagiert. Besser etwas anderes bei Wissensfragen mit einer einzigen richtigen Antwort (dafür auswahl) oder wenn die Lernenden den Text selbst formulieren sollen (dafür freitext)."
+stufe: K3
+punkte: "Jede Antwort hat Punkte (data-punkte). Gewertet wird erst, wenn ein Ende erreicht ist: Die Punkte der gewählten Antworten werden zusammengezählt, nie unter 0. Das Maximum ist die beste Punktsumme aller Wege und wird aus dem Gespräch gerechnet. Ein Neustart zählt die Punkte neu."
+tastatur: "Jede Antwort ist ein Knopf (Tab, Enter oder Leertaste). Nach der Wahl liegt der Fokus auf dem Gespräch; sobald die neuen Antworten da sind, springt er auf die erste Antwort, am Schluss auf die Auswertung. Neue Nachrichten liest der Screenreader vor (role=log)."
+aufbau: |
+  Die Aufgabe ist <section data-aufgabe="…" data-typ="chat-geschichte" data-gegenueber="Name"> mit
+  (1) <p class="frage"> (Ausgangslage, steht über dem Gespräch),
+  (2) beliebig vielen Stationen <section data-station="id"> und
+  (3) freiwillig <div class="loesung"> (erscheint am Ende des Gesprächs).
+  Attribute auf der Aufgabe: data-gegenueber (Pflicht): Name der Person, die schreibt, z. B. «Herr Aebi».
+  data-rolle (frei): zweite Zeile im Kopf, z. B. «Berufsbildner». data-kuerzel (frei): Buchstabe im Rundbild, sonst der erste Buchstabe des letzten Wortes im Namen.
+  data-fest (frei): Antworten nicht mischen, sondern in der Reihenfolge des HTML zeigen. data-tempo="sofort" (frei): Nachrichten ohne «schreibt …» und ohne Verzögerung.
+  Stationen: Jede Station ist ein Moment im Gespräch. Die Station mit data-station="start" ist der Anfang (Pflicht, genau eine).
+  Darin steht, was das Gegenüber schreibt: je Nachricht ein <p>. <p data-hinweis> ist eine Zeile ohne Absender, z. B. «Am nächsten Tag …» oder der Schlusssatz.
+  Danach folgen die Antworten der Lernenden als <button data-zu="id-der-nächsten-Station" data-punkte="2" data-rm="Erklärung">Antworttext</button>, höchstens neun je Station.
+  Der Text des Knopfs ist, was die Lernenden «schreiben». data-zu (Pflicht) nennt die nächste Station. data-punkte (frei, Standard 0, auch Kommazahl oder negativ) gibt die Punkte für diese Antwort.
+  data-rm (frei) ist die Erklärung, die am Schluss in der Auswertung zu dieser Antwort steht: der Grund, nicht nur «richtig» oder «falsch».
+  Ein Ende ist eine Station ohne Knöpfe. Ihre Nachrichten sind die letzten Worte des Gegenübers; ein <p data-hinweis> darf das Ergebnis in einem Satz nennen.
+  Mehrere Antworten dürfen zur selben Station führen. Auch Schleifen (zurück zu einer früheren Station) sind erlaubt, wenn die Antworten in der Schleife 0 oder weniger Punkte geben.
+  Die Prüfung meldet: fehlendes oder falsches data-zu, fehlende Station «start», Stationen, die man nie erreicht, Sackgassen (kein Weg zu einem Ende), Schleifen, in denen man Punkte sammeln kann, und Gespräche, in denen es nirgends Punkte gibt.
+  Die Reihenfolge der Antworten im HTML ist die Nummerierung im gespeicherten Stand. Wer Antworten umstellt oder löscht, macht alte Stände ungültig; diese beginnen dann von vorn.
+felder:
+  data-gegenueber: Name des Gegenübers
+  data-rolle: Rolle des Gegenübers (z. B. Berufsbildner)
+  data-kuerzel: Buchstabe im Rundbild
+  data-fest: Antworten nicht mischen
+  data-tempo: sofort = ohne Schreib-Verzögerung

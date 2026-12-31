@@ -1,0 +1,99 @@
+<section data-aufgabe="ueberstunden" data-typ="chat-geschichte" data-gegenueber="Herr Aebi" data-rolle="Berufsbildner">
+<p class="frage">Ihr Berufsbildner, Herr Aebi, schreibt Ihnen am Morgen. Entscheiden Sie bei jeder Nachricht, wie Sie antworten.</p>
+
+<section data-station="start">
+<p>Guten Morgen. Haben Sie kurz Zeit?</p>
+<p>Der Auftrag für den Kunden Brun ist knapp. Könnten Sie am Dienstag und am Donnerstag je zwei Stunden länger bleiben, also bis 19 Uhr?</p>
+<button data-zu="zusage" data-punkte="1" data-rm="Sie sagen sofort zu. Das ist freundlich, aber Sie haben nicht gefragt, wie die Zeit ausgeglichen wird. Klären Sie das besser vorher, nicht nachher.">Ja, das mache ich.</button>
+<button data-zu="ausgleich" data-punkte="2" data-rm="Sie zeigen guten Willen und klären gleich, was Sie dafür bekommen. So gibt es später keine Missverständnisse.">Das kann ich einrichten. Wie wird die Zusatzzeit ausgeglichen?</button>
+<button data-zu="nein" data-punkte="0" data-rm="Ein Nein ohne Grund und ohne Angebot lässt wenig Raum für eine Lösung. Wenn etwas nicht geht, nennen Sie den Grund und sagen Sie, was möglich wäre.">Nein, so kurzfristig geht das nicht.</button>
+</section>
+
+<section data-station="zusage">
+<p>Super, danke! Dann bis 19 Uhr, am Dienstag und am Donnerstag.</p>
+<p data-hinweis>Später fällt Ihnen ein: Am Donnerstag um 18 Uhr haben Sie Ihr Training.</p>
+<button data-zu="umplanen" data-punkte="2" data-rm="Sie melden den Konflikt früh und machen einen Vorschlag. Das hilft dem Betrieb bei der Planung.">Am Donnerstag habe ich um 18 Uhr einen festen Termin. Geht stattdessen der Mittwoch?</button>
+<button data-zu="absagen" data-punkte="0" data-rm="Sie lösen das Problem allein und auf eigene Kosten. Ihr Berufsbildner erfährt nicht, dass Sie etwas aufgeben.">Ich sage meinen Termin einfach ab.</button>
+</section>
+
+<section data-station="umplanen">
+<p>Mittwoch geht auch. Danke, dass Sie es früh sagen.</p>
+<p data-hinweis>Ende: Sie haben zugesagt und den Konflikt rechtzeitig gemeldet. Wie die Zeit ausgeglichen wird, ist aber noch offen.</p>
+</section>
+
+<section data-station="absagen">
+<p>Danke, Sie sind eine grosse Hilfe!</p>
+<p data-hinweis>Ende: Der Betrieb ist zufrieden. Ihr Training haben Sie ohne Not aufgegeben, und über den Ausgleich haben Sie nie gesprochen.</p>
+</section>
+
+<section data-station="ausgleich">
+<p>Gute Frage. Bei uns schreiben wir die Stunden gut. Sie können sie später als freie Zeit beziehen.</p>
+<p>Soll ich Ihnen das kurz schriftlich bestätigen?</p>
+<button data-zu="mail" data-punkte="3" data-rm="Eine schriftliche Bestätigung schützt beide Seiten: Später wissen alle, was abgemacht war.">Ja, bitte kurz per Mail, dann haben wir beide es schriftlich.</button>
+<button data-zu="offen" data-punkte="1" data-rm="Sie vertrauen auf das Gespräch. Das ist nicht falsch. Ohne etwas Schriftliches gibt es aber leicht Streit darüber, was abgemacht war.">Nein, das passt so.</button>
+<button data-zu="geld" data-punkte="1" data-rm="Der Wunsch ist erlaubt. Ob Geld oder freie Zeit gilt, hängt vom Vertrag und vom Betrieb ab. Rechnen Sie damit, dass die Antwort etwas dauert.">Ich hätte lieber Geld statt freie Zeit.</button>
+</section>
+
+<section data-station="offen">
+<p>Gut, dann machen wir es so. Danke!</p>
+<p data-hinweis>Ende: Sie haben zugesagt, aber nichts Schriftliches. Wenn es später Fragen zur Gutschrift gibt, bleibt nur Ihre Erinnerung.</p>
+</section>
+
+<section data-station="geld">
+<p>Hm. Das muss ich mit der Geschäftsleitung besprechen. Das dauert ein paar Tage.</p>
+<p>Der Auftrag ist aber diese Woche.</p>
+<button data-zu="mail" data-punkte="1" data-rm="Sie suchen eine Lösung, die jetzt funktioniert, und bestehen auf etwas Schriftlichem. Das ist ein guter Kompromiss.">Dann nehme ich zuerst freie Zeit. Schicken Sie mir das bitte kurz per Mail.</button>
+<button data-zu="warten" data-punkte="0" data-rm="Sie setzen den Betrieb unter Druck, bevor Sie nach einer Zwischenlösung gefragt haben. Das verschlechtert meist die Stimmung, ohne dass es schneller geht.">Dann bleibe ich nicht länger, bis das geklärt ist.</button>
+</section>
+
+<section data-station="warten">
+<p>Schade. Dann muss ich den Auftrag anders lösen.</p>
+<p data-hinweis>Ende: Die Frage bleibt offen, die Stimmung ist schlechter, und der Auftrag läuft ohne Sie.</p>
+</section>
+
+<section data-station="mail">
+<p>Mache ich heute noch. Dann also Dienstag und Donnerstag bis 19 Uhr?</p>
+<button data-zu="freitag" data-punkte="2" data-rm="Sie sagen zu, nennen den Konflikt früh und machen einen konkreten Vorschlag.">Dienstag geht. Am Donnerstag habe ich um 18 Uhr einen festen Termin. Könnte ich dafür am Mittwoch bleiben?</button>
+<button data-zu="verschoben" data-punkte="0" data-rm="Sie geben Ihren eigenen Termin auf, ohne zu fragen, ob es auch anders geht.">Ja, an beiden Tagen. Ich verschiebe meinen Termin.</button>
+</section>
+
+<section data-station="verschoben">
+<p>Danke, sehr gut. Die Mail kommt heute.</p>
+<p data-hinweis>Ende: Der Betrieb hat, was er braucht, und Sie haben eine schriftliche Abmachung. Ihren Termin haben Sie aber ohne Not verschoben.</p>
+</section>
+
+<section data-station="freitag">
+<p>Mittwoch passt. Und falls der Kunde am Freitag nochmals mehr verlangt?</p>
+<button data-zu="top" data-punkte="2" data-rm="Sie halten die Abmachung fest und entscheiden Neues nicht allein unter Zeitdruck.">Dann melde ich mich zuerst bei Ihnen, bevor ich etwas zusage.</button>
+<button data-zu="gut" data-punkte="0" data-rm="Sie sagen im Voraus zu, ohne die Abmachung anzupassen. Die nächste Zusatzzeit ist dann nicht mehr abgesprochen.">Dann bleibe ich halt wieder.</button>
+</section>
+
+<section data-station="top">
+<p>Gut so. Dann halten wir es so fest.</p>
+<p data-hinweis>Ende: Alles ist geklärt und schriftlich, und Ihr Termin bleibt bestehen.</p>
+</section>
+
+<section data-station="gut">
+<p>Danke, das hilft mir.</p>
+<p data-hinweis>Ende: Diese Woche ist geklärt. Für die nächste Zusatzzeit gibt es keine Abmachung.</p>
+</section>
+
+<section data-station="nein">
+<p>Schade. Ich habe sonst niemanden, der das kann.</p>
+<p>Woran liegt es denn?</p>
+<button data-zu="teil" data-punkte="2" data-rm="Sie nennen den Grund und machen ein Angebot. Damit kann der Betrieb planen.">Am Donnerstag habe ich um 18 Uhr einen festen Termin. Am Dienstag kann ich bis 19 Uhr bleiben.</button>
+<button data-zu="streit" data-punkte="0" data-rm="Sie geben weder Grund noch Angebot. Das Gespräch endet im Konflikt, und es bleibt nichts, worüber man noch reden könnte.">Ich arbeite nicht länger, fertig.</button>
+</section>
+
+<section data-station="teil">
+<p>Das geht. Dann bleibe ich am Donnerstag selbst da. Danke fürs Sagen.</p>
+<p data-hinweis>Ende: Es gibt eine Lösung, aber nur zur Hälfte. Über den Ausgleich haben Sie nicht gesprochen.</p>
+</section>
+
+<section data-station="streit">
+<p>Verstanden. Dann muss ich das mit der Geschäftsleitung besprechen.</p>
+<p data-hinweis>Ende: Das Gespräch ist zu Ende, ohne dass etwas geklärt ist.</p>
+</section>
+
+<div class="loesung"><p><b>Merkhilfe:</b> Sagen Sie zu, was Sie leisten können. Nennen Sie früh, was nicht geht, mit einem Vorschlag. Halten Sie die Abmachung schriftlich fest. Alle Namen und Angaben in diesem Gespräch sind erfunden.</p></div>
+</section>

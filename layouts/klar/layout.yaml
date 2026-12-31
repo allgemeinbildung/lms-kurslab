@@ -1,0 +1,17 @@
+name: Klar
+zweck: Ruhig und sachlich, Seiten als Reiter oben. Passt zu kurzen Kursen und viel Text.
+farben:
+  akzent: "#0b5c55"
+  akzent-hell: "#e3f1ef"
+  text: "#16211f"
+  leise: "#50605d"
+  grund: "#ffffff"
+  flaeche: "#ffffff"
+  rand: "#cbd6d4"
+schrift: "Segoe UI, system-ui, -apple-system, Roboto, sans-serif"
+breite: 760
+ecken: 4
+kopf: Unser Kurs
+fuss: Neutrales Beispiel-Layout. Name, Farben und Logo lassen sich ersetzen.
+logo: logo.svg
+logo_alt: Platzhalter für ein Logo

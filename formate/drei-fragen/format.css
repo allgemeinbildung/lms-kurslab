@@ -1,0 +1,73 @@
+/* Drei Fragen: Lage, Fragenbudget, Gespräch aus Fragen und Antworten, Entscheid, Auswertung */
+[data-typ=drei-fragen] .lage { background: var(--akzent-hell); border-left: 6px solid var(--akzent); border-radius: var(--ecken-klein); padding: 12px 16px; margin: 4px 0 16px; color: var(--text); }
+[data-typ=drei-fragen] .lage::before { content: 'Die Lage'; display: block; margin-bottom: 4px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--akzent); }
+[data-typ=drei-fragen] .lage p { margin: 0 0 8px; }
+[data-typ=drei-fragen] .lage > :last-child { margin-bottom: 0; }
+[data-typ=drei-fragen] .frage { font-size: 1.15em; margin: 0 0 4px; }
+[data-typ=drei-fragen] .ds-kopf { margin: 18px 0 6px; font-weight: 700; font-size: 1.02em; }
+[data-typ=drei-fragen] .ds-hinweis { margin: 0 0 8px; color: var(--leise); font-size: .93em; }
+[data-typ=drei-fragen] .ds-nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Fragenbudget */
+[data-typ=drei-fragen] .ds-budget { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 12px; padding: 8px 12px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken-klein); font-weight: 600; }
+[data-typ=drei-fragen] .ds-pips { display: flex; gap: 6px; }
+[data-typ=drei-fragen] .ds-pip { width: 18px; height: 18px; border: 2px solid var(--akzent); border-radius: 50%; background: var(--akzent); }
+[data-typ=drei-fragen] .ds-pip.verbraucht { background: transparent; border-style: dashed; }
+
+/* Fragen und Antworten */
+[data-typ=drei-fragen] .fragen { list-style: none; margin: 0; padding: 0; }
+[data-typ=drei-fragen] .fragen > li { margin: 0 0 8px; }
+[data-typ=drei-fragen] .ds-frage { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 14px 8px 10px; text-align: left; color: var(--text); background: var(--flaeche); border: 1px solid var(--akzent); border-radius: var(--ecken-klein); }
+[data-typ=drei-fragen] .ds-frage::before { content: '?'; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--akzent); color: var(--akzent-text); font-weight: 700; }
+[data-typ=drei-fragen] .ds-frage:hover { background: var(--akzent-hell); color: var(--text); }
+[data-typ=drei-fragen] .gestellt > .ds-frage { background: var(--akzent-hell); border-color: transparent; cursor: default; font-weight: 600; }
+[data-typ=drei-fragen] .gestellt > .ds-frage::before { content: attr(data-reihe); }
+[data-typ=drei-fragen] .ds-aus > .ds-frage, [data-typ=drei-fragen] .ds-aus > .ds-frage:hover { background: var(--flaeche); border: 1px dashed var(--rand); color: var(--leise); cursor: not-allowed; }
+[data-typ=drei-fragen] .ds-aus > .ds-frage::before { background: var(--rand); color: var(--text); }
+[data-typ=drei-fragen] .ds-antwort { display: block; margin: 6px 0 4px 20px; padding: 10px 14px; background: var(--flaeche); border: 1px solid var(--rand); border-left: 4px solid var(--akzent); border-radius: var(--ecken-klein); }
+[data-typ=drei-fragen] .ds-antwort::before { content: 'Antwort'; display: block; margin-bottom: 2px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--leise); }
+
+/* Entscheid */
+[data-typ=drei-fragen] .ds-optionen { display: grid; gap: 8px; margin: 0 0 12px; }
+[data-typ=drei-fragen] .ds-option { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 12px 14px; background: var(--flaeche); border: 2px solid var(--rand); border-radius: var(--ecken-klein); cursor: pointer; }
+[data-typ=drei-fragen] .ds-option input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--akzent); }
+[data-typ=drei-fragen] .ds-option.gewaehlt { border-color: var(--akzent); background: var(--akzent-hell); }
+[data-typ=drei-fragen] .ds-option.richtig { border-color: var(--gut); }
+[data-typ=drei-fragen] .ds-option.falsch { border-color: var(--schlecht); border-style: dashed; }
+[data-typ=drei-fragen] .ds-option.richtig::after, [data-typ=drei-fragen] .ds-option.falsch::after { margin-left: auto; font-weight: 700; white-space: nowrap; }
+[data-typ=drei-fragen] .ds-option.richtig::after { content: '✓ tragfähig'; }
+[data-typ=drei-fragen] .ds-option.falsch::after { content: '✗ trägt nicht'; }
+[data-typ=drei-fragen] .ds-meldung { margin: 0 0 8px; min-height: 0; color: var(--schlecht); font-weight: 600; }
+[data-typ=drei-fragen] .ds-entscheiden { min-width: 12rem; font-weight: 600; background: var(--akzent); color: var(--akzent-text); }
+[data-typ=drei-fragen] .ds-entscheiden:hover:not(:disabled) { background: var(--akzent); color: var(--akzent-text); filter: brightness(.88); }
+
+/* Auswertung */
+[data-typ=drei-fragen] .ds-auswertung { margin-top: 20px; padding: 4px 12px 12px; border-top: 2px solid var(--rand); border-radius: var(--ecken-klein); }
+[data-typ=drei-fragen] .ds-urteil { display: flex; align-items: center; gap: 12px; margin: 14px 0 8px; padding: 10px 14px; font-size: 1.15rem; font-weight: 700; color: var(--text); border-radius: var(--ecken-klein); }
+[data-typ=drei-fragen] .ds-urteil.gut { background: var(--gut-hell); border-left: 6px solid var(--gut); }
+[data-typ=drei-fragen] .ds-urteil.mittel { background: var(--akzent-hell); border-left: 6px solid var(--akzent); }
+[data-typ=drei-fragen] .ds-urteil.schlecht { background: var(--schlecht-hell); border-left: 6px solid var(--schlecht); }
+[data-typ=drei-fragen] .ds-zeichen { flex: none; font-size: 1.4em; line-height: 1; }
+[data-typ=drei-fragen] .ds-auswertung p { margin: 6px 0; }
+[data-typ=drei-fragen] .ds-satz { color: var(--text); }
+[data-typ=drei-fragen] .ds-liste { list-style: none; margin: 0 0 8px; padding: 0; }
+[data-typ=drei-fragen] .ds-liste > li { margin: 0 0 8px; padding: 10px 12px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken-klein); }
+[data-typ=drei-fragen] .ds-liste p { margin: 4px 0; }
+[data-typ=drei-fragen] .ds-a { padding-left: 10px; border-left: 3px solid var(--akzent); }
+[data-typ=drei-fragen] .ds-w { color: var(--leise); font-size: .93em; }
+[data-typ=drei-fragen] .ds-marke { display: inline-block; margin-right: 4px; padding: 1px 10px; font-size: .85rem; font-weight: 700; color: var(--text); border: 1px solid var(--rand); border-radius: 999px; }
+[data-typ=drei-fragen] .ds-marke.gut { background: var(--gut-hell); border-color: var(--gut); }
+[data-typ=drei-fragen] .ds-marke.schlecht { background: var(--schlecht-hell); border-color: var(--schlecht); }
+[data-typ=drei-fragen] .ds-marke.neutral { background: var(--akzent-hell); border-color: transparent; font-weight: 600; }
+[data-typ=drei-fragen] .ds-punkte { margin-top: 14px; font-weight: 700; }
+
+@media (max-width: 560px) {
+  [data-typ=drei-fragen] .ds-entscheiden { width: 100%; }
+  [data-typ=drei-fragen] .ds-antwort { margin-left: 8px; }
+  [data-typ=drei-fragen] .ds-option.richtig::after { content: '✓'; }
+  [data-typ=drei-fragen] .ds-option.falsch::after { content: '✗'; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=drei-fragen] .ds-frage, [data-typ=drei-fragen] .ds-option { transition: background .2s, border-color .2s; }
+  [data-typ=drei-fragen] .ds-pip { transition: background .25s; }
+}

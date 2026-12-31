@@ -1,0 +1,25 @@
+<section data-aufgabe="monatsbudget" data-typ="regler-modell">
+<p class="frage">Sie sind im zweiten Lehrjahr und planen Ihr Geld für einen Monat. Stellen Sie die Regler so ein, dass Sie alle vier Ziele gleichzeitig erreichen.</p>
+<div class="annahmen">
+<p><b>Annahmen. Alle Zahlen sind erfunden, nur für diese Übung:</b></p>
+<ul>
+<li>Ihr Lehrlohn netto: 900 Franken im Monat.</li>
+<li>Nebenjob: netto 20 Franken pro Stunde.</li>
+<li>Fixe Kosten (Kostgeld, Handy, ÖV-Abo): 420 Franken im Monat.</li>
+<li>Ein Monat hat vier Wochen. Ohne Nebenjob haben Sie 20 Stunden pro Woche frei. Vier Stunden Nebenjob im Monat kosten eine dieser Stunden pro Woche.</li>
+</ul>
+</div>
+<ul data-regler>
+<li data-kuerzel="job" data-von="0" data-bis="40" data-schritt="2" data-start="20" data-muster="8" data-einheit="Std." data-info="Netto 20 Franken pro Stunde">Nebenjob pro Monat</li>
+<li data-kuerzel="ausgang" data-von="0" data-bis="100" data-schritt="5" data-start="30" data-muster="40" data-einheit="Fr." data-info="Kino, Essen, Treffen mit Freunden">Ausgang pro Woche</li>
+<li data-kuerzel="sparen" data-von="0" data-bis="500" data-schritt="20" data-start="100" data-muster="300" data-einheit="Fr." data-info="Fester Betrag, der zu Monatsbeginn aufs Sparkonto geht">Sparen pro Monat</li>
+</ul>
+<ul data-ergebnisse>
+<li data-kuerzel="einnahmen" data-formel="900 + 20 * job" data-einheit="Fr.">Einnahmen im Monat</li>
+<li data-kuerzel="uebrig" data-formel="einnahmen - 420 - 4 * ausgang - sparen" data-einheit="Fr." data-ziel=">= 150" data-hinweis="Alles, was Sie ausgeben oder sparen, fehlt am Monatsende auf dem Konto. Mehr Geld bringt nur der Nebenjob.">Auf dem Konto übrig am Monatsende</li>
+<li data-kuerzel="gespart" data-formel="sparen * 12" data-einheit="Fr." data-ziel=">= 3600" data-hinweis="Der Sparbetrag gilt für einen Monat. Das Ergebnis ist er mal zwölf Monate.">Gespart in einem Jahr</li>
+<li data-kuerzel="freizeit" data-formel="4 * ausgang" data-einheit="Fr." data-ziel=">= 160" data-hinweis="Das Freizeitbudget im Monat ist der Betrag pro Woche mal vier.">Freizeitbudget im Monat</li>
+<li data-kuerzel="frei" data-formel="20 - job / 4" data-einheit="Std." data-ziel=">= 18" data-hinweis="Jede Stunde Nebenjob im Monat kostet eine Viertelstunde freie Zeit pro Woche.">Freie Zeit pro Woche</li>
+</ul>
+<p class="loesung"><b>Eine mögliche Lösung:</b> 8 Stunden Nebenjob, 40 Franken Ausgang pro Woche, 300 Franken sparen. Einnahmen: 900 + 8 × 20 = 1060 Franken. Davon gehen 420 (fix), 160 (4 × 40) und 300 (sparen) weg: 180 Franken bleiben übrig. Freie Zeit: 20 − 8 ÷ 4 = 18 Stunden. Der Nebenjob ist durch die freie Zeit begrenzt, das Sparen durch die Reserve: Jeder Franken mehr fürs Sparen oder den Ausgang fehlt am Monatsende. Es gibt mehr als eine Lösung: Mit 45 Franken Ausgang bleiben noch 160 Franken übrig.</p>
+</section>

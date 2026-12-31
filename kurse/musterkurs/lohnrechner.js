@@ -1,6 +1,8 @@
 // Beispiel für eine eigene Übung: anmelden, alten Stand zeigen, nach dem Prüfen melden.
 const $ = id => document.getElementById(id), franken = n => `${n.toFixed(2)} Franken`;
-const alt = Kurslab.aufgabe('rechner', { frage: 'Bruttolohn für 1104 Franken netto bei 8 Prozent Abzügen', max: 2 });
+const alt = Kurslab.aufgabe('rechner', { frage: 'Bruttolohn für 1104 Franken netto bei 8 Prozent Abzügen', max: 2,
+  // Damit die Prüfung vor dem Speichern die Übung wirklich bedient
+  loesen() { for (const [id, w] of [['prozent', 8], ['brutto', 1200]]) { $(id).value = w; $(id).dispatchEvent(new Event('input')); } $('fertig').click(); } });
 if (Array.isArray(alt?.antwort)) { $('brutto').value = alt.antwort[0]; $('prozent').value = alt.antwort[1]; $('antwort').textContent = `Ihr letztes Ergebnis: ${alt.punkte} von 2 Punkten.`; }
 
 const werte = () => [Number($('brutto').value), Number($('prozent').value)], netto = ([b, p]) => b * (1 - p / 100);

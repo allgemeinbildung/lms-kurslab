@@ -1,0 +1,59 @@
+name: Regler-Modell
+zweck: Lernende drehen an wenigen Reglern, sehen sofort die Wirkung auf mehrere Ergebnisse und suchen Einstellungen, die alle Ziele zugleich erreichen.
+einsatz: >-
+  Ja bei Zielkonflikten, die man rechnen kann: Haushaltsbudget, Lohn und Sparen, Leasing gegen Kaufen, Abzüge, Mietbudget, Zeitplan.
+  Nein, wenn es nur eine richtige Zahl gibt (dann Lücken) oder wenn sich die Wirkung nicht in einer Formel fassen lässt (dann Entscheidungsweg).
+  Das Modell ist immer eine Vereinfachung mit erfundenen oder genannten Annahmen; diese gehören sichtbar auf die Seite.
+stufe: K3 bis K4
+punkte: "Ein Punkt pro erreichtem Ziel (data-ziel), Teilpunkte möglich. Prüfen wertet die eingestellten Regler; man darf danach weiterdrehen und nochmals prüfen."
+tastatur: >-
+  Jeder Regler ist ein Schieberegler (Pfeiltasten, Bild auf und ab, Pos1 und Ende) und zugleich ein Zahlenfeld zum Eintippen.
+  Dann «Prüfen». «Startwerte» setzt alle Regler zurück.
+aufbau: |
+  Eine Aufgabe: <section data-aufgabe="schluessel" data-typ="regler-modell"> mit
+    <p class="frage">Auftrag</p>                          Pflicht, nennt die Ausgangslage und was erreicht werden soll
+    <div class="annahmen">…</div>                         freiwillig, aber empfohlen: die Annahmen des Modells als Liste (erfundene Zahlen so anschreiben)
+    <ul data-regler> … </ul>                              Pflicht, 2 bis 6 Regler
+    <ul data-ergebnisse> … </ul>                          Pflicht, mindestens 2 Ergebnisse, davon mindestens 2 Ziele (höchstens 8)
+    <p class="loesung">Musterlösung mit Rechnung</p>      freiwillig, erscheint nach dem Prüfen
+
+  Ein Regler: <li data-kuerzel="job" data-von="0" data-bis="40" data-schritt="2" data-start="20" data-muster="8" data-einheit="Std." data-info="Netto Fr. 20 pro Stunde">Nebenjob pro Monat</li>
+    Der Text im <li> ist der Name. Pflicht: data-kuerzel, data-von, data-bis, data-start, data-muster.
+    data-kuerzel   Kurzes Wort für die Formeln (Buchstaben, Ziffern, _; beginnt mit einem Buchstaben; nicht min, max, runden, abrunden, aufrunden, abs, wenn)
+    data-von / data-bis   kleinster und grösster Wert; bis minus von muss ein Vielfaches des Schritts sein
+    data-schritt   Schrittweite, Standard 1 (auch 0.5 usw., mit Punkt)
+    data-start     Startwert; muss im Raster liegen; die Startwerte dürfen nicht schon alle Ziele erfüllen
+    data-muster    Wert der Musterlösung; muss im Raster liegen; mit allen Mustern müssen alle Ziele erreicht sein
+    data-einheit   freiwillig, steht hinter der Zahl (Fr., Std., %)
+    data-info      freiwillig, eine Zeile unter dem Namen
+
+  Ein Ergebnis: <li data-kuerzel="uebrig" data-formel="einnahmen - 420 - 4 * ausgang - sparen" data-einheit="Fr." data-ziel=">= 150" data-hinweis="…">Name</li>
+    Der Text im <li> ist der Name. Pflicht: data-formel. Ergebnisse werden von oben nach unten gerechnet.
+    data-formel    Rechnung mit den Kürzeln der Regler und der Ergebnisse darüber. Erlaubt: Zahlen mit Punkt (0.8), + - * / ^ ( ),
+                   min(a; b; …), max(a; b; …), runden(x; stellen), abrunden(x), aufrunden(x), abs(x), wenn(bedingung; dann; sonst),
+                   Vergleiche < > <= >= == != (ergeben 1 oder 0). Funktionswerte trennt Strichpunkt oder Komma. Kein Prozentzeichen: 5 % von x ist x * 5 / 100.
+    data-kuerzel   freiwillig; nötig, wenn ein späteres Ergebnis darauf zugreift
+    data-ziel      freiwillig; Ziel als Vergleich mit einer Zahl: ">= 1500", "<= 5", "> 0", "< 10" oder "10 bis 20". Ohne data-ziel wird das Ergebnis nur gezeigt.
+    data-einheit   freiwillig, steht hinter der Zahl
+    data-stellen   freiwillig, Nachkommastellen der Anzeige, 0 bis 6, Standard 2; das Ziel wird mit dem gerundeten Wert verglichen
+    data-von / data-bis   freiwillig, Bereich des Balkens; Standard: kleinster und grösster Wert über alle Regler-Ecken (und das Ziel)
+    data-hinweis   freiwillig, ein Satz, der nach dem Prüfen steht, wenn das Ziel fehlt: der Grund, nicht die Lösung. Ohne Hinweis nennt die Rückmeldung die Regler, von denen das Ergebnis abhängt.
+
+  Der Aufbau wird beim Öffnen geprüft. Gemeldet werden: unbekannte Kürzel, Formelfehler, ein Ergebnis, das auf ein späteres zugreift,
+  Division durch null in irgendeiner Reglerstellung, Werte ausserhalb des Rasters, ein Regler ohne Wirkung, Startwerte, die schon alles erfüllen,
+  und eine Musterlösung, die nicht alle Ziele erreicht.
+
+  Punkte: so viele wie Ziele (data-ziel). Im Lernstand steht nur die Liste der Reglerwerte, zum Beispiel [8,40,300].
+felder:
+  data-kuerzel: Kürzel für die Formeln
+  data-von: kleinster Wert
+  data-bis: grösster Wert
+  data-schritt: Schrittweite
+  data-start: Startwert
+  data-muster: Wert der Musterlösung
+  data-einheit: Einheit
+  data-info: Hinweis unter dem Namen
+  data-formel: Formel
+  data-ziel: Ziel als Vergleich, z. B. >= 1500
+  data-stellen: Nachkommastellen
+  data-hinweis: Hinweis, wenn das Ziel fehlt

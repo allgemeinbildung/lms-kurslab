@@ -1,0 +1,17 @@
+/* Farbband über die ganze Breite: Kopfzeile und Titel */
+html { overflow-x: clip; }
+.kk-kopf { background: var(--akzent); color: var(--akzent-text); box-shadow: 0 0 0 100vmax var(--akzent); clip-path: inset(0 -100vmax); padding-top: 16px; }
+main { padding-top: 0; }
+main > h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; background: var(--akzent); color: var(--akzent-text); box-shadow: 0 0 0 100vmax var(--akzent); clip-path: inset(0 -100vmax); margin: 0 0 28px; padding: 28px 0 36px; }
+h2 { font-size: 1.5rem; }
+button { border-radius: 999px; }
+.kk-karte, [data-szene] button[data-zu] { border-radius: var(--ecken); }
+/* Fortschritt als Balkenreihe, der Name steht nur bei der offenen Seite */
+.kk-seiten { gap: 6px; flex-wrap: nowrap; }
+.kk-seiten button { flex: 1 1 0; min-width: 24px; min-height: 44px; padding: 0; border: 0; border-top: 6px solid var(--rand); border-radius: 0; background: none; font-size: 0; }
+.kk-seiten button:hover:not(:disabled) { background: none; border-top-color: var(--leise); }
+.kk-seiten button[aria-current], .kk-seiten button[aria-current]:hover { flex-grow: 4; background: none; border-top-color: var(--akzent); color: var(--akzent); font-size: .95rem; font-weight: 700; text-align: left; padding-top: 4px; }
+.kk-blaettern { position: sticky; bottom: 0; z-index: 3; background: var(--grund); border-top: 1px solid var(--rand); padding: 10px 0; }
+.kk-blaettern button:last-child:not(:disabled) { background: var(--akzent); color: var(--akzent-text); }
+.aufgabe { padding: 20px 22px; }
+@media (max-width: 560px) { .aufgabe { padding: 14px; } }

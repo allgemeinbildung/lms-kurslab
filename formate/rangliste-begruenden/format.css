@@ -1,0 +1,47 @@
+[data-typ=rangliste-begruenden] .rl-regel { margin: 0 0 12px; }
+[data-typ=rangliste-begruenden] .rl-zaehler { position: sticky; top: 0; z-index: 3; margin: 0 0 8px; padding: 8px 12px; border-radius: var(--ecken-klein); background: var(--akzent-hell); color: var(--text); font-weight: 600; }
+[data-typ=rangliste-begruenden] ul.rl-liste { list-style: none; margin: 0; padding: 0; }
+
+/* Ein Eintrag: Karte mit Stand, Text und Stufenknöpfen */
+[data-typ=rangliste-begruenden] .rl-eintrag { margin: 0 0 10px; padding: 10px 12px 12px; border: 1px solid var(--rand); border-left: 6px solid var(--akzent); border-radius: var(--ecken); background: var(--flaeche); color: var(--text); }
+[data-typ=rangliste-begruenden] .rl-eintrag.rl-offen { border-style: dashed; border-left: 6px solid var(--leise); background: var(--grund); }
+[data-typ=rangliste-begruenden] .rl-eintrag.rl-mahnung { border: 2px dashed var(--schlecht); border-left: 6px solid var(--schlecht); }
+[data-typ=rangliste-begruenden] .rl-eintrag.richtig { border-color: var(--gut); border-left-color: var(--gut); border-style: solid; }
+[data-typ=rangliste-begruenden] .rl-eintrag.falsch { border-color: var(--schlecht); border-left-color: var(--schlecht); border-style: solid; }
+[data-typ=rangliste-begruenden] .rl-eintrag.rl-nah { background: var(--akzent-hell); border-style: solid; }
+[data-typ=rangliste-begruenden] .rl-stand { display: block; font-size: .82rem; color: var(--leise); font-weight: 600; margin-bottom: 2px; }
+[data-typ=rangliste-begruenden] .rl-eintrag.rl-mahnung .rl-stand { color: var(--schlecht); }
+[data-typ=rangliste-begruenden] .rl-text { display: block; font-weight: 600; }
+
+[data-typ=rangliste-begruenden] .rl-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; margin-top: 10px; }
+[data-typ=rangliste-begruenden] .rl-wahl label { position: relative; display: block; margin: 0; padding: 0; background: none; }
+[data-typ=rangliste-begruenden] .rl-wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+[data-typ=rangliste-begruenden] .rl-name { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; height: 100%; padding: 6px 6px; border: 1px solid var(--akzent); border-radius: var(--ecken-klein); background: var(--flaeche); color: var(--akzent); text-align: center; line-height: 1.25; font-size: .95rem; }
+[data-typ=rangliste-begruenden] .rl-wahl input:checked + .rl-name { background: var(--akzent); color: var(--akzent-text); font-weight: 600; }
+[data-typ=rangliste-begruenden] .rl-wahl input:checked + .rl-name::before { content: '✓'; }
+@media (hover: hover) {
+  [data-typ=rangliste-begruenden] .rl-wahl input:not(:checked):hover + .rl-name { background: var(--akzent-hell); color: var(--text); }
+}
+[data-typ=rangliste-begruenden] .rl-wahl input:focus-visible + .rl-name { outline: 3px solid var(--akzent); outline-offset: 2px; }
+/* Nach dem Prüfen: Wo die Fachperson den Eintrag eingeordnet hat */
+[data-typ=rangliste-begruenden] .rl-wahl label[data-fach] .rl-name { border: 3px solid var(--text); padding: 4px 4px; }
+[data-typ=rangliste-begruenden] .rl-wahl label[data-fach] .rl-name::after { content: 'Fachperson'; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+
+[data-typ=rangliste-begruenden] .rl-ergebnis { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rand); }
+[data-typ=rangliste-begruenden] .rl-ergebnis p { margin: 0 0 4px; }
+[data-typ=rangliste-begruenden] .rl-urteil { font-weight: 600; }
+
+/* Die Rückmeldung unten zählt Punkte; ein Teilergebnis ist kein Fehler, deshalb neutral */
+[data-typ=rangliste-begruenden] .rm.falsch { color: var(--text); }
+[data-typ=rangliste-begruenden] .rm.falsch::before { content: ''; }
+[data-typ=rangliste-begruenden] .rm:not(:empty) { padding: 10px 12px; border-left: 6px solid var(--akzent); background: var(--akzent-hell); border-radius: var(--ecken-klein); }
+[data-typ=rangliste-begruenden] .rm.richtig:not(:empty) { border-left-color: var(--gut); background: var(--gut-hell); color: var(--text); }
+
+@media (max-width: 560px) {
+  /* Prüfen bleibt am unteren Rand in Daumenreichweite, bis es an seinem Platz steht */
+  [data-typ=rangliste-begruenden] .kk-pruefen { position: sticky; bottom: 8px; z-index: 3; width: 100%; background: var(--akzent); color: var(--akzent-text); box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=rangliste-begruenden] .rl-name { transition: background .15s, color .15s; }
+}
+[data-typ=rangliste-begruenden] .rl-eintrag { scroll-margin-bottom: 72px; scroll-margin-top: 56px; }

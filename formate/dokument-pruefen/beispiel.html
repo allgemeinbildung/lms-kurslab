@@ -1,0 +1,36 @@
+<section data-aufgabe="lohn-mail" data-typ="dokument-pruefen">
+<p class="frage">Ihre Kollegin Lena Keller macht eine Lehre in einer Garage. Sie hat diese E-Mail mit ihrer Lohnabrechnung bekommen. Markieren Sie jede Stelle, die Sie ändern würden.</p>
+<article data-dokument="E-Mail der Personalabteilung mit der Lohnabrechnung November 2026">
+<header>
+<dl>
+<dt>Von</dt><dd>Personalabteilung, Muster-Garage AG (erfunden)</dd>
+<dt>An</dt><dd>Lena Keller</dd>
+<dt>Datum</dt><dd data-stelle data-grund="Der 24.11.2026 ist ein Dienstag. Wochentag und Datum passen zusammen.">Dienstag, 24.11.2026</dd>
+<dt>Betreff</dt><dd>Ihre Lohnabrechnung November 2026</dd>
+</dl>
+</header>
+<p data-stelle data-fehler data-grund="Die Empfängerin heisst Lena Keller. Die Anrede muss «Guten Tag Frau Keller» lauten.">Guten Tag Herr Keller</p>
+<p><span data-stelle>Unten finden Sie Ihre Lohnabrechnung für den Monat November 2026.</span> <span data-stelle>Der Lohn setzt sich aus Ihrem Lehrlingslohn und der Samstagszulage zusammen.</span></p>
+<table>
+<caption>Alle Sätze und Beträge in dieser Übung sind erfunden.</caption>
+<thead><tr><th scope="col">Position</th><th scope="col">Berechnung</th><th scope="col">Fr.</th></tr></thead>
+<tbody>
+<tr data-stelle><td>Lehrlingslohn</td><td>Monatslohn, 2. Lehrjahr</td><td>1’250.00</td></tr>
+<tr data-stelle data-fehler data-grund="3 × Fr. 25.00 sind Fr. 75.00, nicht Fr. 85.00. Das Total darunter (1’325.00) rechnet schon mit den richtigen 75.00."><td>Samstagszulage</td><td>3 Einsätze zu Fr. 25.00</td><td>85.00</td></tr>
+<tr data-stelle class="summe" data-grund="Stimmt: 1’250.00 + 75.00 = 1’325.00. Das Total ist richtig, falsch gedruckt ist nur die Zulage darüber."><td>Bruttolohn</td><td>Lohn plus Zulage</td><td>1’325.00</td></tr>
+<tr data-stelle data-fehler data-grund="5 % von 1’325.00 sind 66.25. Gedruckt ist 66.52: Zwei Ziffern sind vertauscht."><td>AHV-Beitrag</td><td>5 % von 1’325.00</td><td>−66.52</td></tr>
+<tr data-stelle><td>ALV-Beitrag</td><td>1 % von 1’325.00</td><td>−13.25</td></tr>
+<tr data-stelle><td>Unfall-Beitrag</td><td>1,2 % von 1’325.00</td><td>−15.90</td></tr>
+<tr data-stelle data-grund="20 Mittagessen zu Fr. 2.00 sind Fr. 40.00. Der Abzug stimmt."><td>Kantine</td><td>20 Essen zu Fr. 2.00</td><td>−40.00</td></tr>
+<tr data-stelle class="summe" data-grund="66.25 + 13.25 + 15.90 + 40.00 = 135.40. Das Total stimmt, auch wenn der AHV-Betrag darüber falsch gedruckt ist."><td>Total Abzüge</td><td>Summe der vier Abzüge</td><td>−135.40</td></tr>
+<tr data-stelle data-fehler class="summe" data-grund="1’325.00 − 135.40 = 1’189.60. Gedruckt ist 1’198.60: Zwei Ziffern sind vertauscht. Lena würde so Fr. 9.00 zu viel erhalten."><td>Nettolohn</td><td>Brutto minus Abzüge</td><td>1’198.60</td></tr>
+</tbody>
+</table>
+<p><span data-stelle data-fehler data-grund="Der November hat nur 30 Tage, ein 31.11.2026 gibt es nicht. Richtig wäre zum Beispiel der 30.11.2026.">Ihr Lohn wird am 31.11.2026 auf Ihr Konto überwiesen.</span> <span data-stelle>Bitte prüfen Sie die Abrechnung und melden Sie uns Fehler bis Ende Monat.</span></p>
+<footer>
+<p data-stelle>Freundliche Grüsse</p>
+<p>Personalabteilung<br>Muster-Garage AG</p>
+</footer>
+</article>
+<div class="loesung"><p>Merken Sie sich: Rechnen Sie zuerst jede Zeile einzeln nach, dann erst die Summen. Ein Total kann richtig sein, obwohl eine Zeile darüber falsch ist.</p></div>
+</section>

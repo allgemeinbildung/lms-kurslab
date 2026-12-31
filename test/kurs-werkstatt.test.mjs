@@ -63,3 +63,8 @@ test('SCORM-Knopf baut das Paket ohne Nummern und Kommentare; danach veraltet', 
 test('fremde Seiten lösen nichts aus', async () => {
   assert.equal((await ruf('kommentar', { text: 'x' }, { origin: 'https://example.org' })).status, 403); assert.equal((await fetch(`${w.adresse}bearbeiten`, { method: 'POST', body: '{}', headers: { 'content-type': 'text/plain' } })).status, 415); assert.equal((await fetch(`${w.adresse}k/kurs.kommentare.json`)).status, 404);
 });
+
+test('Layout umschalten: steht in kurs.yaml, gilt in der Vorschau, rückgängig', async () => {
+  await p.selectOption('#layout', 'randspalte'); await bis(async () => await rahmen().evaluate(() => document.documentElement.dataset.layout) === 'randspalte', 'Layout'); assert.match(lies('kurs.yaml'), /^layout: randspalte$/m);
+  assert.equal((await ruf('layout', { name: '../x' })).status, 409); assert.equal((await ruf('rueckgaengig')).status, 200); await bis(async () => await p.inputValue('#layout') === '', 'Grundstil'); assert.doesNotMatch(lies('kurs.yaml'), /layout/);
+});

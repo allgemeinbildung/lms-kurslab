@@ -27,6 +27,10 @@ const HILFE = `Aufruf: lms-kurslab <befehl> [optionen]
                                    Ordner mit einer HTML-Datei pro Lektion anlegen
   kurs <ordner/kurs.yaml>          SCORM bauen und im nachgebauten LMS durchspielen → ausgabe/v1, v2 …
   kurs-ansehen <ordner/kurs.yaml>  Werkstatt im Browser: folgt jeder Änderung, kommentieren, bearbeiten, speichern
+  formate [name]                   Übungsformen für Kurse; mit Name: Aufbau und Beispiel
+  format-pruefen <name> [--ziel <ordner>]
+                                   ein Format im Browser prüfen; mit --ziel auch Bilder in jedem Layout
+  layouts                          Gestaltungen für Kurse
   bilder suche "<Wörter>" [--anzahl n]
   bilder lade "File:Name.jpg" <medien/name>
                                    Bilder von Wikimedia Commons, nur mit freier Lizenz; der Nachweis liegt als .json daneben
@@ -142,6 +146,17 @@ if (['bausteine', 'rezepte', 'neu', 'einheit', 'werkstatt', 'rezept-aus'].includ
       process.exit((await einheitBauen(arg, { ziele: o.nur ? [o.nur] : undefined, spiel: !o['ohne-spiel'] })).ok ? 0 : 1);
     }
   } catch (e) { console.error(e.code === 'EEXIST' ? `${arg2} besteht schon, nichts geschrieben.` : e.message); process.exit(1); }
+  process.exit(0);
+}
+
+{ const { eigeneBibliothek } = await import('../lib/bibliothek.mjs'); eigeneBibliothek('.'); }
+if (['formate', 'format-pruefen', 'layouts'].includes(befehl)) {
+  const { format, formate, layouts } = await import('../lib/bibliothek.mjs');
+  try {
+    if (befehl === 'format-pruefen') { if (!arg) aufrufFehler('Aufruf: lms-kurslab format-pruefen <name>'); const r = await (await import('../lib/format-probe.mjs')).formatPruefen(arg, { ziel: o.ziel && resolve(o.ziel) }); console.log(r.zeilen.join('\n')); process.exit(r.ok ? 0 : 1); }
+    if (arg && befehl === 'formate') { const x = format(arg); console.log(readFileSync(resolve(x.ordner, 'format.yaml'), 'utf8') + '\n' + readFileSync(resolve(x.ordner, 'beispiel.html'), 'utf8')); }
+    else for (const x of befehl === 'formate' ? formate() : layouts()) console.log(`${x.name.padEnd(22)} ${x.fehler.length ? `FEHLER: ${x.fehler.join(' ')}` : x.zweck}${x.eigen ? ' [eigenes]' : ''}`);
+  } catch (e) { console.error(e.message); process.exit(1); }
   process.exit(0);
 }
 

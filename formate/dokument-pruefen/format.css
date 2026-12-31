@@ -1,0 +1,75 @@
+/* Dokument prüfen: ein Blatt Papier auf einer getönten Unterlage; markierte Stellen mit Wellenlinie, Urteil mit Marke und Anmerkung */
+[data-typ=dokument-pruefen] .ds-hinweis { margin: 0 0 10px; color: var(--leise); font-size: .92rem; }
+[data-typ=dokument-pruefen] .ds-tisch { background: var(--akzent-hell); border-radius: var(--ecken); padding: clamp(6px, 3vw, 24px); }
+
+[data-typ=dokument-pruefen] [data-dokument] { max-width: 42rem; margin: 0 auto; padding: clamp(12px, 4vw, 34px); background: var(--flaeche); color: var(--text); border: 1px solid var(--rand); border-top: 5px solid var(--akzent); border-radius: var(--ecken-klein);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--text) 40%, transparent); font-size: .95rem; line-height: 1.75; }
+[data-typ=dokument-pruefen] [data-dokument] > :first-child { margin-top: 0; }
+[data-typ=dokument-pruefen] [data-dokument] > :last-child { margin-bottom: 0; }
+[data-typ=dokument-pruefen] [data-dokument] p { margin: 0 0 .85em; }
+[data-typ=dokument-pruefen] [data-dokument] header { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rand); }
+[data-typ=dokument-pruefen] [data-dokument] dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 14px; margin: 0; font-size: .88rem; line-height: 1.6; }
+[data-typ=dokument-pruefen] [data-dokument] dt { color: var(--leise); }
+[data-typ=dokument-pruefen] [data-dokument] dd { margin: 0; overflow-wrap: anywhere; }
+[data-typ=dokument-pruefen] [data-dokument] footer { margin-top: 16px; color: var(--leise); }
+
+[data-typ=dokument-pruefen] [data-dokument] table { width: 100%; margin: 6px 0 14px; border-collapse: collapse; font-size: .88rem; line-height: 1.4; hyphens: auto; overflow-wrap: anywhere; }
+[data-typ=dokument-pruefen] [data-dokument] caption { caption-side: bottom; padding-top: 6px; text-align: left; color: var(--leise); font-size: .8rem; }
+[data-typ=dokument-pruefen] [data-dokument] th, [data-typ=dokument-pruefen] [data-dokument] td { border: 0; border-bottom: 1px solid var(--rand); padding: 11px 7px; vertical-align: top; }
+[data-typ=dokument-pruefen] [data-dokument] thead th { padding-block: 6px; border-bottom: 2px solid var(--text); color: var(--leise); font-size: .78rem; font-weight: 600; }
+[data-typ=dokument-pruefen] [data-dokument] :is(th, td):first-child { min-width: 8.6em; }
+[data-typ=dokument-pruefen] [data-dokument] :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-typ=dokument-pruefen] [data-dokument] tr.summe :is(th, td) { font-weight: 700; border-bottom-color: var(--text); }
+
+/* Stellen */
+[data-typ=dokument-pruefen] .ds-stelle { position: relative; cursor: pointer; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-typ=dokument-pruefen] .ds-stelle:not(tr) { padding: .12em .2em; }
+[data-typ=dokument-pruefen] p.ds-stelle, [data-typ=dokument-pruefen] dd.ds-stelle, [data-typ=dokument-pruefen] li.ds-stelle { display: block; padding: .15em .35em; margin-inline: -.35em; }
+[data-typ=dokument-pruefen] tr.ds-stelle > :first-child { position: relative; }
+[data-typ=dokument-pruefen] .ds-haken { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+[data-typ=dokument-pruefen] :is(.ds-stelle:not(tr), tr.ds-stelle > *):hover { background: var(--akzent-hell); }
+[data-typ=dokument-pruefen] .ds-stelle:has(.ds-haken:focus-visible) { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+/* Eigene Markierung: Tönung, Wellenlinie, bei Zeilen zusätzlich ein Balken links */
+[data-typ=dokument-pruefen] :is(.ds-markiert:not(tr), tr.ds-markiert > *) { background: var(--akzent-hell); text-decoration: underline wavy var(--akzent) 2px; text-underline-offset: .22em; }
+[data-typ=dokument-pruefen] tr.ds-markiert > :first-child { box-shadow: inset 5px 0 0 var(--akzent); padding-left: 13px; }
+
+/* Urteil */
+[data-typ=dokument-pruefen] :is(.ds-gefunden:not(tr), tr.ds-gefunden > *) { background: var(--gut-hell); text-decoration-color: var(--gut); }
+[data-typ=dokument-pruefen] tr.ds-gefunden > :first-child { box-shadow: inset 5px 0 0 var(--gut); }
+[data-typ=dokument-pruefen] :is(.ds-zuviel:not(tr), tr.ds-zuviel > *) { background: var(--schlecht-hell); text-decoration-color: var(--schlecht); }
+[data-typ=dokument-pruefen] tr.ds-zuviel > :first-child { box-shadow: inset 5px 0 0 var(--schlecht); }
+[data-typ=dokument-pruefen] :is(.ds-uebersehen:not(tr), tr.ds-uebersehen > *) { background: var(--schlecht-hell); }
+[data-typ=dokument-pruefen] .ds-uebersehen:not(tr) { outline: 2px dashed var(--schlecht); outline-offset: 1px; }
+[data-typ=dokument-pruefen] tr.ds-uebersehen > * { border-block: 2px dashed var(--schlecht); }
+[data-typ=dokument-pruefen] .ds-urteil { display: inline-block; margin: 0 0 0 .5em; padding: 0 .55em; border: 1px solid var(--rand); border-radius: 999px; background: var(--flaeche); color: var(--text); font-size: .74rem; font-weight: 600; line-height: 1.6; text-decoration: none; letter-spacing: 0; vertical-align: .08em; }
+[data-typ=dokument-pruefen] .ds-urteil b { margin-right: .15em; }
+[data-typ=dokument-pruefen] .ds-urteil[data-art=gefunden] { border-color: var(--gut); background: var(--gut-hell); }
+[data-typ=dokument-pruefen] .ds-urteil:is([data-art=uebersehen], [data-art=zuviel]) { border-color: var(--schlecht); background: var(--schlecht-hell); }
+
+[data-typ=dokument-pruefen] .ds-zaehler { margin: 10px 0 0; color: var(--leise); font-size: .9rem; }
+
+/* Anmerkungen der Fachperson */
+[data-typ=dokument-pruefen] .ds-notizen { margin: 14px 0 0; padding: 14px clamp(12px, 3vw, 20px) 16px; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken); }
+[data-typ=dokument-pruefen] .ds-titel { margin: 0 0 10px; font-weight: 700; }
+[data-typ=dokument-pruefen] .ds-liste { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: ds; }
+[data-typ=dokument-pruefen] .ds-notiz { display: flex; gap: 12px; counter-increment: ds; }
+[data-typ=dokument-pruefen] .ds-notiz::before { content: counter(ds); flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid var(--rand); border-radius: 50%; background: var(--flaeche); color: var(--text); font-size: .85rem; font-weight: 700; }
+[data-typ=dokument-pruefen] .ds-notiz[data-art=gefunden]::before { border-color: var(--gut); background: var(--gut-hell); }
+[data-typ=dokument-pruefen] .ds-notiz:is([data-art=uebersehen], [data-art=zuviel])::before { border-color: var(--schlecht); background: var(--schlecht-hell); }
+[data-typ=dokument-pruefen] .ds-notiz > div { min-width: 0; }
+[data-typ=dokument-pruefen] .ds-art { font-weight: 700; }
+[data-typ=dokument-pruefen] .ds-notiz[data-art=gefunden] .ds-art { color: var(--gut); }
+[data-typ=dokument-pruefen] .ds-notiz:is([data-art=uebersehen], [data-art=zuviel]) .ds-art { color: var(--schlecht); }
+[data-typ=dokument-pruefen] .ds-notiz[data-art=ok] .ds-art { color: var(--leise); }
+[data-typ=dokument-pruefen] .ds-zitat { color: var(--leise); overflow-wrap: anywhere; }
+[data-typ=dokument-pruefen] .ds-grund { margin: 2px 0 0; }
+
+@media (max-width: 560px) {
+  [data-typ=dokument-pruefen] [data-dokument] table { font-size: .83rem; }
+  [data-typ=dokument-pruefen] [data-dokument] :is(th, td) { padding-inline: 4px; }
+  [data-typ=dokument-pruefen] [data-dokument] tr.ds-markiert > :first-child { padding-left: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=dokument-pruefen] :is(.ds-stelle:not(tr), tr.ds-stelle > *) { transition: background-color .15s; }
+}

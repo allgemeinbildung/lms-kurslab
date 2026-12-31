@@ -1,0 +1,9 @@
+name: Ampel
+zweck: Eine Aussage auf einer Stufe von Rot bis Grün einordnen
+einsatz: Nur für die Tests
+stufe: K2
+punkte: "1"
+tastatur: Knöpfe
+aufbau: data-richtig nennt die Nummer der richtigen Stufe, je Stufe ein <li>
+felder:
+  data-richtig: Nummer der richtigen Stufe

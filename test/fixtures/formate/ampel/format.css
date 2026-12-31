@@ -1,0 +1,2 @@
+[data-typ=ampel] ul { list-style: none; padding: 0; }
+[data-typ=ampel] .stufe[aria-pressed=true] { background: var(--akzent); color: var(--akzent-text); }

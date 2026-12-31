@@ -1,0 +1,17 @@
+name: Randspalte
+zweck: Inhaltsverzeichnis links, nummeriert und immer sichtbar. Passt zu langen Lektionen mit vielen Seiten.
+farben:
+  akzent: "#2b4c9b"
+  akzent-hell: "#e6ebf8"
+  text: "#1b2030"
+  leise: "#525a70"
+  grund: "#eef0f5"
+  flaeche: "#ffffff"
+  rand: "#c9cfdd"
+schrift: "Candara, Optima, Segoe UI, system-ui, sans-serif"
+breite: 1080
+ecken: 10
+kopf: Unser Kurs
+fuss: Neutrales Beispiel-Layout. Name, Farben und Logo lassen sich ersetzen.
+logo: logo.svg
+logo_alt: Platzhalter für ein Logo

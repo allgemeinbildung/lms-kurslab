@@ -1,0 +1,25 @@
+titel: Neun Formate zum Ausprobieren
+bestehen: 60
+freitext_punkte: 1
+lektionen:
+  - datei: 01-ueberblick.html
+    titel: Überblick
+  - datei: 02-chat-geschichte.html
+    titel: Chat-Geschichte
+  - datei: 03-drei-fragen.html
+    titel: Nur drei Fragen
+  - datei: 04-budget-verteilen.html
+    titel: Budget verteilen
+  - datei: 05-regler-modell.html
+    titel: Regler-Modell
+  - datei: 06-kurve-schaetzen.html
+    titel: Kurve schätzen
+  - datei: 07-dokument-pruefen.html
+    titel: Dokument prüfen
+  - datei: 08-rangliste-begruenden.html
+    titel: Rangliste begründen
+  - datei: 09-wie-sicher.html
+    titel: Wie sicher?
+  - datei: 10-position-beziehen.html
+    titel: Position beziehen
+layout: buehne

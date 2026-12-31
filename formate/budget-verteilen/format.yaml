@@ -1,0 +1,50 @@
+name: Budget verteilen
+zweck: Einen festen Betrag (Geld, Zeit oder Personen) auf mehr Bedürfnisse verteilen, als er deckt, und danach bei jedem Posten sehen, was mit dem eigenen Betrag geschieht.
+einsatz: >-
+  Ja bei Prioritäten und Zielkonflikten mit mehreren guten Lösungen: Monatslohn, erste Wohnung, Zeitplan vor einer Prüfung, Personal in einem Betrieb.
+  Besser etwas anderes, wenn es genau eine richtige Antwort gibt (dann «auswahl» oder «zuordnung»)
+  oder wenn nur Meinungen gefragt sind (dann ein Format mit «neutral»). Die Posten brauchen erfundene oder belegte Zahlen.
+stufe: K3
+punkte: "1 Punkt pro gedeckten Pflichtposten. Mit data-alles=\"ja\" ein weiterer, wenn der ganze Betrag verteilt ist. Wer mehr verteilt, als da ist, bekommt 0 Punkte, bis es aufgeht. Wunschposten geben keine Punkte, sie zeigen nur ihre Folgen."
+tastatur: >-
+  Tab geht von Posten zu Posten. Im Zahlenfeld stellen die Pfeiltasten hoch und runter den Betrag in Schritten von data-schritt,
+  oder man tippt die Zahl. Die Knöpfe «+» und «−» machen dasselbe. Prüfen mit Enter oder Leertaste auf dem Knopf «Prüfen».
+aufbau: |
+  Eine Aufgabe ist <section data-aufgabe="…" data-typ="budget-verteilen"> mit einem <p class="frage"> und genau einer <ul>, je Posten ein <li>.
+  Es gibt mehrere gültige Lösungen. Die Lernenden sehen bis zum Prüfen weder Minimum noch Pflicht/Wunsch (ausser mit data-offen="ja").
+
+  Attribute der <section>:
+  - data-betrag (Pflicht): der Betrag, der zu verteilen ist, eine Zahl grösser als 0, z. B. 1200. Die Einheit und Tausendertrennung setzt das Format.
+  - data-einheit (freiwillig, Standard «Franken»): kurzes Wort, das hinter jeder Zahl steht, z. B. «Franken», «Std.», «Personen». Gleichbleibend schreiben, nicht in Einzahl und Mehrzahl.
+  - data-schritt (freiwillig): Schrittweite der Knöpfe «+» und «−» und der Pfeiltasten, z. B. 10. Ohne Angabe wählt das Format eine runde Zahl, die höchstens 100 Schritte ergibt.
+  - data-alles (freiwillig, «ja» oder «nein», Standard «nein»): bei «ja» gibt es einen Punkt mehr, wenn der ganze Betrag verteilt ist. Sinnvoll, wenn Übriggebliebenes verloren geht (Personen, Arbeitszeit). Bei Geld meist «nein», weil Sparen eine gültige Entscheidung ist.
+  - data-offen (freiwillig, «ja» oder «nein», Standard «nein»): bei «ja» sehen die Lernenden schon vor dem Prüfen bei jedem Posten «Pflicht» oder «Wunsch» und das Minimum. Leichtere Fassung.
+  - data-max (freiwillig, wie bei allen Aufgaben): überschreibt die Punktzahl.
+
+  Elemente und Attribute je Posten (<li>), in dieser Reihenfolge der Inhalte:
+  - data-min (Pflicht): Minimum, eine Zahl grösser als 0. Ab diesem Betrag ist der Posten «genug» gedeckt, darunter «zu wenig».
+  - data-art (Pflicht): «pflicht» oder «wunsch». Nur Pflichtposten geben Punkte, je einen. Mindestens ein Posten muss «pflicht» sein.
+  - data-reichlich (freiwillig): Betrag, ab dem der Posten «reichlich» bedacht ist. Grösser als data-min und höchstens data-betrag. Dann braucht der Posten auch <p class="reichlich">.
+  - <b>: Name des Postens (erstes <b>), z. B. <b>Zimmer in der WG</b>. Er steht als Titel der Karte.
+  - <p class="info"> (freiwillig): ein kurzer Satz zur Lage, bleibt immer sichtbar.
+  - <p class="wenig">: Folge, wenn der Betrag unter data-min liegt (auch bei 0). Nennt, was dann geschieht.
+  - <p class="genug">: Folge, wenn der Betrag mindestens data-min und unter data-reichlich ist.
+  - <p class="reichlich"> (nur mit data-reichlich): Folge bei mindestens data-reichlich.
+  Die drei Folgetexte sind für die Lernenden erst nach dem Prüfen sichtbar. Sie sagen in Worten, was mit dem Betrag möglich ist, nicht nur «richtig» oder «falsch».
+
+  Weiteres:
+  - <div class="loesung"> (freiwillig, nach der <ul>): erscheint nach dem Prüfen von selbst. Sinnvoll als Beispielverteilung mit dem Hinweis, dass es mehrere gute gibt.
+  - Das Format baut Plus/Minus-Knöpfe, ein Zahlenfeld, die Kasse mit dem Rest («Noch frei», «Alles verteilt» oder «Überzogen um») und die Rückmeldung je Posten selbst.
+  - Der Betrag darf überzogen werden. Das ist eine gültige Eingabe und gibt 0 Punkte, bis es aufgeht.
+  - Aufbaufehler, die das Format meldet: data-betrag fehlt oder ist keine Zahl; data-schritt, data-min oder data-reichlich ist keine passende Zahl; data-art ist nicht «pflicht» oder «wunsch»;
+    ein Folgetext (wenig, genug, reichlich) oder der Name <b> fehlt; weniger als zwei Posten; kein Pflichtposten;
+    die Pflichtminima ergeben zusammen mehr als data-betrag (dann kann niemand alle decken); alle Minima zusammen passen in den Betrag (dann gibt es nichts abzuwägen).
+felder:
+  data-betrag: Betrag, der zu verteilen ist
+  data-einheit: Einheit (Franken, Std., Personen)
+  data-schritt: Schrittweite der Knöpfe
+  data-alles: Ganzer Betrag muss verteilt sein (ja oder nein)
+  data-offen: Minimum und Pflicht schon vorher zeigen (ja oder nein)
+  data-min: Minimum des Postens
+  data-art: Pflicht oder Wunsch (pflicht oder wunsch)
+  data-reichlich: Betrag, ab dem der Posten reichlich bedacht ist

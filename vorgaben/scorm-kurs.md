@@ -17,9 +17,11 @@ Seitenwechsel, Download der Antworten und das Manifest, und spielt das Paket vor
 
 ```
 kurse/<thema>/
-  kurs.yaml            titel, bestehen, freitext_punkte, lektionen: [{ datei, titel }]
+  steckbrief.md        was mit der Lehrperson abgemacht ist, kommt nie ins Paket
+  kurs.yaml            titel, layout, bestehen, freitext_punkte, lektionen: [{ datei, titel }]
   01-einstieg.html     eine Datei pro Lektion, Name aus kleinen Buchstaben, Ziffern, Bindestrich
   medien/              Bilder, Audio, Dateien
+  formate/, layouts/   Kopien, legt das Werkzeug beim Speichern an
   eigenes.css, eigenes.js   nach Bedarf, mit <link> und <script src> am Ende des <body>
 ```
 
@@ -29,6 +31,7 @@ kurse/<thema>/
 - Von aussen kommt nichts: keine fremden Skripte, Schriften und Stile. Ausnahmen: YouTube über `data-film`, Hörbeiträge und Filme von SRF als `<audio>` oder `<iframe>`.
 - **Nie auf eine andere Lektion verlinken** und nie in derselben Ansicht weg: Das beendet die Lektion. Andere Webseiten mit `target="_blank"`, Dateien mit `download`.
 - Mehrere Seiten in einer Lektion: `<section data-seite="Titel">…</section>` hintereinander. Menü und «Weiter» kommen von selbst.
+- **Das Menü von OLAT zeigt nur Lektionen, keine Seiten.** Was die Lernenden dort direkt anwählen sollen, wird eine eigene Lektion. Titel der Lektionen kurz halten, rund 20 Zeichen; längere schneidet OLAT ab.
 
 ## Aufgaben
 
@@ -59,6 +62,9 @@ Jede Aufgabe hat einen kurzen Schlüssel, der in der Lektion einmalig ist, und e
 | `paare` | `<ul>`, in jedem `<li>` genau zwei `<span>` oder `<img alt>`; wird ein Memory | 1 fürs Lösen |
 | `freitext` | `<textarea>`, `data-mindestens="80"` (Zeichen), Musterlösung in `class="loesung"` | 1 fürs Speichern |
 
+**Weitere Formate** (Budget verteilen, Dokument prüfen, Chat-Geschichte und andere): `kurslab_formate` zeigt sie, mit «name» Aufbau und Beispiel. Benutzt werden sie gleich: `data-typ="<name>"`. Skript und Stil bindet das Werkzeug ein.
+Fehlt eine Form, die Sie öfter brauchen: Vorgabe «format-bauen».
+
 - `data-fest`: Antworten nicht mischen (Zahlenreihen, «alle genannten»).
 - `data-schritte` um mehrere Aufgaben: eine nach der andern. `data-ziehen="4"`: so viele zufällig aus dem Vorrat, je Person fest; alle Aufgaben im Vorrat geben gleich viele Punkte.
 - `data-sperren` um Aufgaben: nur ein Versuch, für einen Schlusstest.
@@ -70,7 +76,7 @@ Jede Aufgabe hat einen kurzen Schlüssel, der in der Lektion einmalig ist, und e
 |---|---|
 | Lernkarten | `<div data-karten>`, jede Karte ein `<div>` mit zwei Elementen, Vorderseite und Rückseite |
 | Bild mit Punkten | `<div data-bildpunkte><img alt="…"><div data-x="30" data-y="60" data-titel="…">Text</div>…</div>`, Stelle in Prozent |
-| Entscheidungsweg | `<div data-szenen>` mit `<section data-szene="start">` und Knöpfen `<button data-zu="folge">`; die erste Szene ist der Anfang |
+| Entscheidungsweg | `<div data-szenen>` mit `<section data-szene="start">` und Knöpfen `<button data-zu="folge">`; die erste Szene ist der Anfang. Der Weg bleibt nach einem Neustart erhalten und steht im Download (`data-titel` gibt ihm einen Namen). Jede Szene muss erreichbar sein |
 | Zeitstrahl | `<ol class="zeitstrahl">` |
 | Aufklappen | `<details><summary>…</summary>…</details>` |
 | Aufnahme | `<div data-aufnahme>`; die Datei wird heruntergeladen. In Erprobung: Ob das LMS das Mikrofon freigibt, ist offen |
@@ -82,14 +88,14 @@ Jede Aufgabe hat einen kurzen Schlüssel, der in der Lektion einmalig ist, und e
 Im eigenen Skript am Ende des `<body>`, sofort beim Laden:
 
 ```js
-const alt = Kurslab.aufgabe('budget', { frage: 'Budget im Gleichgewicht', max: 3 }); // alles anmelden, bevor geantwortet wird
+const alt = Kurslab.aufgabe('budget', { frage: 'Budget im Gleichgewicht', max: 3, loesen }); // alles anmelden, bevor geantwortet wird
 if (alt) wiederherstellen(alt.antwort);                                             // null oder { antwort, punkte }
 Kurslab.antwort('budget', { antwort: { miete: 900 }, punkte: 2 });                  // nach jedem Prüfen
 ```
 
 - `antwort` ist kurz: Text, Zahl, Liste oder flaches Objekt. Sie steht so in der Datei der Lernenden. Passt ein alter Wert nicht, still übergehen.
 - Mit Tastatur und auf dem Handy bedienbar, echte `<button>` und `<label>`, Ergebnis in einem Element mit `role="status"`. Ziehen mit der Maus nie als einziger Weg.
-- Das Werkzeug kann eigene Übungen nicht lösen. Selbst in der Vorschau durchspielen und es der Lehrperson sagen.
+- `loesen` ist eine Funktion, die Ihre Übung über die Bedienelemente richtig löst (Werte setzen, Ereignis auslösen, Knopf klicken). Damit prüft das Werkzeug sie vor dem Speichern wirklich. Ohne sie prüft es nur die Meldung der Punkte; dann selbst durchspielen und es der Lehrperson sagen.
 
 ## Punkte
 
@@ -98,10 +104,12 @@ Kurslab.antwort('budget', { antwort: { miete: 900 }, punkte: 2 });              
   ganzen Kurs, `data-max="2"` nur für diese Aufgabe. `data-max` geht bei jeder Aufgabe.
 - Eine Lektion ohne Aufgaben gilt als erledigt, sobald alle Seiten offen waren.
 - **Nichts Benotetes:** Die Punkte entstehen im Browser und die Lösungen stehen im Quelltext. Prüfungen gehören in einen OLAT-Test.
+- **Einzelne Antworten** gehen als `cmi.interactions` ans LMS: Aufgabe, Antwort, richtig oder falsch. Bei freien Texten und Meinungen steht dort nur, dass es eine Antwort gibt; der Text selbst liegt im Lernstand, damit er nach einem Neustart wieder da ist. Ob OLAT sie der Lehrperson brauchbar zeigt, ist noch nicht erprobt. Ausschalten: `einzelantworten: false` in `kurs.yaml`.
 - Was Lernende schreiben, sieht die Lehrperson im LMS nicht. Dafür gibt es unten in jeder Lektion «Meine Antworten herunterladen» (Seite zum Drucken oder Abgeben).
 
 ## Gestaltung
 
+- **Layout:** `layout: <name>` in `kurs.yaml` oder die Auswahl in der Werkstatt; `kurslab_layouts` zeigt sie. Eigenes für Schule, Abteilung oder Lehrperson: Vorgabe «layout-bauen». Mit Layout keine festen Farben und Schriften in die Lektion schreiben, sondern `var(--akzent)` und die übrigen Variablen.
 - `kurslab.css` ist ein schlichter Grundstil. Farben über `:root { --akzent: … }` in einem eigenen `<style>`. Eine Lektion darf ganz anders aussehen; dann `kurslab.css` weglassen und auch
   die Zustände `.richtig`, `.falsch`, `[hidden]`, `.kk-…` gestalten.
 - Ein Gedanke pro Abschnitt, Text höchstens 75 Zeichen breit, Kontrast mindestens 4,5 zu 1, nichts Wichtiges nur über Farbe.

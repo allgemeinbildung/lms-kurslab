@@ -1,0 +1,38 @@
+name: Drei Fragen
+zweck: Aus einer längeren Liste nur wenige Fragen stellen dürfen und dann entscheiden, obwohl Angaben fehlen
+einsatz: |
+  Ja: Fälle, in denen Wissen fehlt und Nachfragen etwas kostet (Zeit, Budget, Geduld): ein Kaufentscheid, eine erste Einschätzung bei einem Streit,
+  ein Jobangebot, eine Diagnose. Die Lernenden üben, zuerst zu klären, was einen Entscheid kippen kann.
+  Besser etwas anderes: Wenn alle Angaben vorliegen, genügt «auswahl». Wenn es keinen klar besseren Entscheid gibt (Wertfrage, Meinung),
+  passt das Format nicht, denn es verlangt genau eine tragfähige Möglichkeit.
+stufe: K4 (Analysieren), mit K3 (Anwenden)
+punkte: |
+  1 Punkt für den richtigen Entscheid, dazu 1 Punkt für jede gestellte entscheidende Frage (data-wichtig).
+  Höchstens 1 plus die Zahl der entscheidenden Fragen. Diese darf das Budget (data-fragen) nicht übersteigen, sonst meldet das Format einen Fehler.
+  Wer weniger Fragen stellt, darf trotzdem entscheiden und verliert nur die Punkte der nicht gestellten entscheidenden Fragen.
+tastatur: |
+  Tab zu den Fragen, Enter oder Leertaste stellt eine Frage. Pfeiltasten wählen die Möglichkeit. Tab zu «Entscheiden», Enter.
+  Danach springt der Fokus auf die Auswertung.
+aufbau: |
+  Eine <section data-aufgabe="…" data-typ="drei-fragen"> mit diesen Teilen, in dieser Reihenfolge (Texte der Lage frei, alles in normalen Elementen):
+  1. Optional <div class="lage"> mit einem oder mehreren <p>: die Ausgangslage. Alle Zahlen darin erfunden und so angeschrieben, oder belegt.
+  2. <p class="frage">: die Entscheidungsfrage, zum Beispiel «Wie entscheiden Sie sich?».
+  3. <ul class="fragen">: die Fragen, die gestellt werden dürfen. Jedes <li> hat zwei Elemente (zum Beispiel <span>) und ein drittes ist freiwillig:
+     erstes = die Frage, zweites = die Antwort, die nach dem Stellen erscheint, drittes = «Warum», das erst bei der Auswertung erscheint
+     (fehlt es, setzt das Format einen Standardsatz). Das <li> mit data-wichtig ist eine entscheidende Frage: Ihre Antwort kann den Entscheid kippen
+     oder begründet ihn. Mindestens eine, höchstens so viele wie das Budget. Die übrigen sind plausibel, ändern den Entscheid aber nicht.
+     Es braucht mehr Fragen als das Budget. Die Reihenfolge wird je Person fest gemischt.
+  4. <ul class="optionen">: die Möglichkeiten zum Entscheiden, ein <li> pro Möglichkeit, mindestens zwei. Genau ein <li> trägt data-richtig.
+     Jedes <li> sollte data-rm haben: der Grund, warum diese Möglichkeit trägt oder nicht (der Denkfehler). Er erscheint bei der Auswertung.
+     Die Möglichkeiten werden je Person fest gemischt, ausser die Aufgabe hat data-fest.
+  5. Optional <div class="loesung">: erscheint nach dem Entscheid (zum Beispiel ein Merksatz).
+  Attribute der Aufgabe: data-fragen = Zahl der erlaubten Fragen (ganze Zahl ab 1, Standard 3). data-fest = Möglichkeiten nicht mischen.
+  Schreiben Sie die Möglichkeiten und Rückmeldungen so, dass sie nicht auf Buchstaben oder Reihenfolge verweisen.
+  Das Format meldet als Fehler im Aufbau: ungültige Zahl in data-fragen, fehlende Listen, Frage ohne zwei Elemente, keine oder zu viele entscheidende
+  Fragen, zu wenige Fragen für das Budget, weniger als zwei Möglichkeiten, nicht genau eine richtige Möglichkeit.
+felder:
+  data-fragen: "Wie viele Fragen gestellt werden dürfen (Standard 3)"
+  data-wichtig: "Diese Frage ist entscheidend (auf einer Frage)"
+  data-richtig: "Die tragfähige Möglichkeit (auf einer Möglichkeit)"
+  data-rm: "Begründung zu dieser Möglichkeit (auf einer Möglichkeit)"
+  data-fest: "Möglichkeiten nicht mischen"

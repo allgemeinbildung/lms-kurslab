@@ -1,0 +1,35 @@
+name: Kurve schätzen
+zweck: Von einer Kurve sind die ersten Punkte gegeben; die Lernenden legen fest, wie sie weitergeht, und sehen danach die wirkliche Linie neben ihrer eigenen.
+einsatz: >-
+  Ja: wenn Lernende eine Entwicklung für sicher halten oder linear annehmen (Zinseszins, Sparen, Schulden, Wachstum, Abnahme, Messreihen), bevor sie die
+  Rechnung oder die Daten sehen. Der Wert liegt im Vergleich der eigenen Linie mit der wirklichen. Nein: wenn nur ein einzelner Wert gesucht ist
+  (dann Lücken), wenn die Reihe keine Ordnung hat (dann Zuordnung) oder wenn die Zahlen nicht belegt oder gerechnet sind. Erfundene Zahlen im Text
+  der Frage als erfunden bezeichnen, die Rechnung in class="loesung" angeben.
+stufe: K3 bis K4 (Anwenden, Analysieren)
+punkte: "Ein Punkt pro geschätztem Punkt, der innerhalb der Toleranz liegt (data-toleranz). Das Maximum ist die Zahl der Zeilen ohne data-gegeben. data-max (für alle Formate gleich) ersetzt es."
+tastatur: >-
+  Je Punkt ein Regler (Pfeiltasten, Bild auf/ab) und ein Zahlenfeld (Zahl tippen, Komma oder Punkt). Im Diagramm geht auch Tippen oder Ziehen mit Maus
+  und Finger, aber nie als einziger Weg. Prüfen ist ein Knopf.
+aufbau: >-
+  Eine Aufgabe: section data-aufgabe=«schluessel» data-typ="kurve-schaetzen" mit data-toleranz (Pflicht) und freiwillig data-einheit, data-achse,
+  data-skala-min, data-skala-max, data-nachkomma. Darin p class="frage" (Fragetext, nennt auch, ob die Zahlen erfunden oder gerechnet sind), eine einzige table
+  mit den Daten und freiwillig ein Element class="loesung" (die Rechnung oder Quelle, erscheint erst nach dem Prüfen). Die table hat eine
+  Kopfzeile (thead, zwei th: Name der Zeitachse, Name des Werts), optional eine caption (Titel des Diagramms) und je Datenpunkt eine Zeile tr mit
+  genau zwei td: Spalte 1 ist die Beschriftung des Punkts (Jahr, Monat, Alter), Spalte 2 der Wert als Zahl ohne Einheit (Schreibweise 2500, 2,5 oder
+  2'500). Die ersten Zeilen sind die gegebenen: tr data-gegeben. Alle Zeilen darunter (ohne data-gegeben) sind die zu schätzenden; sie müssen unter
+  den gegebenen stehen, mindestens eine gegebene und eine zu schätzende Zeile. Höchstens 14 Zeilen. Steht in Spalte 1 nur eine Zahl (3), heisst der
+  Punkt in den Reglern «Jahr 3» (Name aus der Kopfzeile); sonst gilt der Text der Zelle. data-toleranz: «5%» heisst: ein Punkt zählt, wenn die
+  Schätzung höchstens 5 Prozent vom wirklichen Wert abweicht (der wirkliche Wert darf dann nicht 0 sein); «100» heisst: höchstens 100 Einheiten
+  Abweichung. data-einheit: Einheit der Werte, z. B. «Fr.», erscheint hinter den Zahlen. data-achse: Titel der Zeitachse, sonst die erste Kopfzelle.
+  Der Titel der Wertachse ist die zweite Kopfzelle. Die Skala wird automatisch aus allen Werten gewählt (von 0 bis über den grössten Wert, mit
+  runden Schritten); data-skala-min und data-skala-max setzen sie von Hand (nötig bei Werten weit von 0, oder wenn die Skala nichts über die Grössenordnung
+  verraten soll). data-nachkomma: Zahl der Nachkommastellen in der Anzeige, sonst nach den Zahlen der Tabelle. Die wirklichen Werte nimmt das
+  Format beim Laden aus der Seite; sie stehen vor dem Prüfen nirgends mehr im Dokument (auch nicht für Screenreader), im Quelltext der Datei aber schon.
+  Die Aufgabe nicht für benotete Prüfungen verwenden (Lösungen stehen im Quelltext der Lektion).
+felder:
+  data-toleranz: "Toleranz je Punkt: Prozent vom wirklichen Wert (5%) oder in Einheiten (100)"
+  data-einheit: Einheit der Werte, z. B. Fr.
+  data-achse: Titel der Zeitachse, z. B. Jahre seit heute
+  data-skala-min: Kleinster Wert der Skala (sonst automatisch)
+  data-skala-max: Grösster Wert der Skala (sonst automatisch)
+  data-nachkomma: Nachkommastellen in der Anzeige

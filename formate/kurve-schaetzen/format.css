@@ -1,0 +1,58 @@
+/* Kurve schätzen: Diagramm mit Linien, die sich ohne Farbe unterscheiden lassen (voll und gestrichelt, Punkt und Raute) */
+[data-typ=kurve-schaetzen] .k-hinweis { margin: 0 0 8px; }
+[data-typ=kurve-schaetzen] .k-plot { margin: 4px 0; }
+[data-typ=kurve-schaetzen] .k-plot svg { display: block; width: 100%; height: auto; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken); touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: crosshair; font: 12px/1 var(--schrift); }
+[data-typ=kurve-schaetzen] .k-feld { fill: var(--akzent-hell); }
+[data-typ=kurve-schaetzen] .k-gitter { stroke: var(--rand); stroke-width: 1; }
+[data-typ=kurve-schaetzen] .k-achse { stroke: var(--leise); stroke-width: 1.5; }
+[data-typ=kurve-schaetzen] .k-trenner { stroke: var(--leise); stroke-width: 1.5; stroke-dasharray: 2 4; }
+[data-typ=kurve-schaetzen] .k-tick { fill: var(--leise); font-size: 12px; }
+[data-typ=kurve-schaetzen] .k-titel { fill: var(--text); font-size: 12px; font-weight: 700; }
+[data-typ=kurve-schaetzen] .k-bereich { fill: var(--text); font-size: 12px; font-weight: 700; }
+[data-typ=kurve-schaetzen] .k-daten { fill: none; stroke: var(--text); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+[data-typ=kurve-schaetzen] .k-schaetzung { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-dasharray: 9 6; stroke-linejoin: round; }
+[data-typ=kurve-schaetzen] .k-pkt { fill: var(--text); stroke: var(--flaeche); stroke-width: 2; }
+[data-typ=kurve-schaetzen] .k-est { fill: var(--flaeche); stroke: var(--akzent); stroke-width: 3; stroke-linejoin: round; }
+[data-typ=kurve-schaetzen] .k-offen { fill: var(--flaeche); stroke: var(--leise); stroke-width: 2; stroke-dasharray: 3 3; }
+[data-typ=kurve-schaetzen] .k-offen-text { fill: var(--text); font-size: 14px; font-weight: 700; }
+[data-typ=kurve-schaetzen] .k-toleranz { fill: var(--rand); fill-opacity: .6; stroke: var(--leise); stroke-width: 1; }
+[data-typ=kurve-schaetzen] .k-abstand { stroke: var(--leise); stroke-width: 1.5; stroke-dasharray: 2 3; }
+[data-typ=kurve-schaetzen] .k-marke { font-size: 17px; font-weight: 700; paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; stroke-linejoin: round; }
+[data-typ=kurve-schaetzen] .k-ja { fill: var(--gut); }
+[data-typ=kurve-schaetzen] .k-nein { fill: var(--schlecht); }
+[data-typ=kurve-schaetzen] .k-ende { fill: var(--text); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; stroke-linejoin: round; }
+[data-typ=kurve-schaetzen] .k-ende-est { fill: var(--akzent); }
+[data-typ=kurve-schaetzen] .k-griff { fill: transparent; pointer-events: all; cursor: grab; touch-action: none; }
+
+[data-typ=kurve-schaetzen] .k-status { margin: 6px 0 4px; font-size: .92rem; color: var(--leise); min-height: 1.4em; }
+[data-typ=kurve-schaetzen] .k-zeilen { list-style: none; margin: 4px 0 0; padding: 0; }
+[data-typ=kurve-schaetzen] .k-zeile { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 2px 0; border-top: 1px solid var(--rand); }
+[data-typ=kurve-schaetzen] .k-name { margin: 0; padding: 0; font-weight: 600; }
+[data-typ=kurve-schaetzen] .k-regler { width: 100%; min-width: 0; height: 44px; margin: 0; accent-color: var(--leise); }
+[data-typ=kurve-schaetzen] .k-regler[data-gesetzt] { accent-color: var(--akzent); }
+[data-typ=kurve-schaetzen] .k-wert { display: inline-flex; align-items: center; gap: 6px; }
+[data-typ=kurve-schaetzen] .k-feld-zahl { width: 6.4rem; min-height: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+[data-typ=kurve-schaetzen] .k-einheit { min-width: 1.6em; color: var(--leise); }
+
+[data-typ=kurve-schaetzen] .k-gegeben { margin: 10px 0 0; }
+[data-typ=kurve-schaetzen] .k-gegeben summary { min-height: 28px; }
+[data-typ=kurve-schaetzen] .k-ergebnis:not(:empty) { margin-top: 12px; }
+[data-typ=kurve-schaetzen] .k-tabellenrahmen { overflow-x: auto; }
+[data-typ=kurve-schaetzen] .k-tabelle { width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; margin-top: 6px; }
+[data-typ=kurve-schaetzen] .k-tabelle caption { text-align: left; font-weight: 600; padding: 0 0 6px; }
+[data-typ=kurve-schaetzen] .k-tabelle th { background: var(--akzent-hell); color: var(--text); font-weight: 600; }
+[data-typ=kurve-schaetzen] .k-tabelle tbody th { background: none; }
+[data-typ=kurve-schaetzen] .k-z, [data-typ=kurve-schaetzen] .k-tabelle tbody th { white-space: nowrap; }
+[data-typ=kurve-schaetzen] .k-z { text-align: right; }
+[data-typ=kurve-schaetzen] .k-wo { color: var(--leise); }
+[data-typ=kurve-schaetzen] .k-abw b, [data-typ=kurve-schaetzen] .k-abw span { display: block; }
+[data-typ=kurve-schaetzen] .k-abw.k-ja b { color: var(--gut); }
+[data-typ=kurve-schaetzen] .k-abw.k-nein b { color: var(--schlecht); }
+
+@media (max-width: 520px) {
+  [data-typ=kurve-schaetzen] .k-tabelle { font-size: .85rem; }
+  [data-typ=kurve-schaetzen] .k-tabelle th, [data-typ=kurve-schaetzen] .k-tabelle td { padding: 5px 6px; }
+  [data-typ=kurve-schaetzen] .k-zeile { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-typ=kurve-schaetzen] .k-regler { grid-column: 1 / -1; grid-row: 2; }
+  [data-typ=kurve-schaetzen] .k-feld-zahl { width: 6rem; }
+}

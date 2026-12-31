@@ -1,0 +1,39 @@
+name: Dokument prüfen
+zweck: Ein Dokument mit Fehlern darin lesen und jede Stelle markieren, die man ändern würde; danach steht das Urteil der Fachperson neben der eigenen Markierung.
+einsatz: >-
+  Für alles, was man durch Lesen beurteilt: E-Mail, Brief, Lohnabrechnung, Vertrag, Mietrechnung, Kündigung. Die Lernenden markieren ganze Stellen
+  (einen Satz, eine Zeile, eine Tabellenzeile), nie einzelne Wörter, und sie sehen zu jeder Stelle eine Begründung, auch bei Stellen, die in Ordnung sind.
+  Unterschied zum festen Typ «markieren»: Dort sucht man einzelne Wörter in einem Fliesstext (zum Beispiel Fachbegriffe oder Rechtschreibfehler), die Wörter
+  sind im HTML mit data-richtig ausgezeichnet, und die Rückmeldung ist nur eine Zahl. Hier zeichnet die Lehrperson Stellen aus (Sätze, Zeilen, Zellen), jede mit
+  eigener Begründung, das Dokument sieht aus wie ein Dokument (Absätze, Tabelle, Kopfzeilen), und nach dem Prüfen stehen Fehler, Fehlalarme und heikle,
+  aber korrekte Stellen mit Begründung nebeneinander. Besser etwas anderes: Soll nur ein Begriff gefunden werden, nehmen Sie «markieren»; soll eine
+  Zahl berechnet oder ein Text selbst geschrieben werden, «luecken» oder «freitext».
+stufe: K4
+punkte: >-
+  1 Punkt pro gefundenem Fehler, 1 Punkt Abzug pro Stelle ohne Fehler, die jemand markiert hat, nie unter 0. Maximum: Anzahl der Stellen mit data-fehler.
+tastatur: >-
+  Jede Stelle hat ein verstecktes Kontrollkästchen: Tab geht von Stelle zu Stelle, Leertaste markiert oder löst die Markierung. «Prüfen» ist ein Knopf.
+  Wer nach dem Prüfen eine Markierung ändert, sieht das Urteil nicht mehr und kann nochmals prüfen.
+aufbau: >-
+  Eine Aufgabe: <section data-aufgabe="schluessel" data-typ="dokument-pruefen">. Darin, in dieser Reihenfolge:
+  (1) <p class="frage">: der Auftrag, etwa «Markieren Sie jede Stelle, die Sie ändern würden.»
+  (2) Genau ein Element mit data-dokument="Titel des Dokuments" (zum Beispiel <article>). Der Titel wird vorgelesen, er muss gesetzt sein. Darin steht das Dokument
+  als normales HTML: <header> mit <dl> (<dt>Von</dt><dd>…</dd>, für Kopfzeilen einer E-Mail oder eines Briefs), <p>, <table> mit <caption>, <thead>, <tbody>,
+  <footer>. Eine Tabellenzeile mit Summe bekommt class="summe" (fett).
+  (3) Optional <div class="loesung">: Zusammenfassung oder Merksatz, erscheint nach dem Prüfen.
+  Stellen: Jedes Element im Dokument mit dem Attribut data-stelle ist anklickbar und kann markiert werden. Das ist ein Satz (<span data-stelle> im <p>),
+  ein ganzer Absatz (<p data-stelle>), eine Kopfzeile (<dd data-stelle>) oder eine Tabellenzeile (<tr data-stelle>, nicht die Kopfzeile). Stellen dürfen nicht
+  ineinander stehen und keine Links, Knöpfe oder Eingabefelder enthalten. Text, der nicht in einer Stelle steht, ist nicht anklickbar.
+  Stellen mit Fehler tragen zusätzlich das Attribut data-fehler (ohne Wert) und müssen data-grund haben: ein bis zwei Sätze, was falsch ist und wie es richtig
+  heisst, mit Rechnung, wenn es um Zahlen geht. Stellen ohne Fehler brauchen kein data-grund. Mit data-grund erscheinen sie nach dem Prüfen als «in Ordnung»
+  mit Begründung, auch wenn sie nicht markiert wurden: Das eignet sich für heikle Stellen (ein Total, das stimmt, obwohl die Zeile darüber falsch ist;
+  ein ungewöhnliches, aber richtiges Datum). Wird eine Stelle ohne Fehler und ohne data-grund markiert, steht «Hier ist nichts falsch.».
+  Mindestens drei Stellen, mindestens ein Fehler, mindestens eine Stelle ohne Fehler (sonst genügt «alles markieren»).
+  Auf der Aufgabe selbst: data-anzahl="verdeckt" (freiwillig) nennt den Lernenden nicht, wie viele Fehler es gibt; sonst steht «Es stecken 5 Fehler im Dokument.».
+  data-max (Standard: Anzahl der Fehler) und data-sperren (nur ein Versuch) wie bei jeder Aufgabe. Zahlen und Namen im Dokument müssen erfunden und so angeschrieben sein.
+felder:
+  data-dokument: Titel des Dokuments (wird vorgelesen)
+  data-stelle: Stelle, die man markieren kann (Satz, Zeile, Zelle)
+  data-fehler: Diese Stelle enthält einen Fehler
+  data-grund: Begründung der Fachperson, bei Fehlern mit der richtigen Lösung
+  data-anzahl: «verdeckt» nennt die Anzahl der Fehler nicht

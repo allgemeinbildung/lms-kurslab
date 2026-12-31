@@ -15,6 +15,7 @@
   header h1 { font-size: 1.05rem; margin: 0; }
   button, .knopf { font: inherit; font-weight: 600; min-height: 40px; padding: 6px 12px; border: 1px solid var(--blau); border-radius: 6px; background: #fff; color: var(--blau); cursor: pointer; text-decoration: none; }
   button.haupt, .knopf, header button[aria-current], header button[aria-pressed=true] { background: var(--blau); color: #fff; }
+  select { font: inherit; min-height: 40px; padding: 4px 8px; border: 1px solid var(--blau); border-radius: 6px; background: #fff; }
   button:disabled { opacity: .5; cursor: default; }
   :focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
   .knoepfe, #lektionen { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -33,7 +34,7 @@
 <!-- Werkstatt und Prüfstand in einem: spielt die Lektionen in einer nachgebauten LMS-API (SCORM 1.2, streng bei 4096 Zeichen)
      und zählt die Punkte aller Lektionen zusammen, wie OLAT es tut. Nur auf 127.0.0.1, ersetzt keinen Test in OLAT. -->
 <header><h1 id="titel">Kurs</h1><nav id="lektionen" aria-label="Lektionen"></nav>
-<div class="knoepfe"><button id="schmal" aria-pressed="false">Handybreite</button><button id="neu">Neu starten</button><button id="leer">Antworten löschen</button><button id="speichern" class="haupt" hidden>Als SCORM 1.2 speichern</button></div><span id="stand" role="status"></span></header>
+<div class="knoepfe"><button id="schmal" aria-pressed="false">Handybreite</button><button id="neu">Neu starten</button><button id="leer">Antworten löschen</button><label id="layoutwahl" hidden>Layout <select id="layout"></select></label><button id="speichern" class="haupt" hidden>Als SCORM 1.2 speichern</button></div><span id="stand" role="status"></span></header>
 <section id="fehler" class="meldung" role="alert" hidden><h2>Das passt noch nicht</h2><ul></ul></section>
 <section id="paket" class="meldung" hidden><h2 role="status"></h2><div></div></section>
 <div class="unten"><main><iframe id="sco" title="Lektion" allow="microphone; encrypted-media"></iframe></main><aside id="leiste" aria-label="Kommentare und Bearbeiten" hidden></aside></div>
@@ -42,11 +43,18 @@
   let kurs = { lektionen: [] }, offen = null, fehler = '0', kette = Promise.resolve(), z = null, leiste = null;
   const frisch = l => ({ 'cmi.core.student_id': 'probe', 'cmi.core.student_name': 'Probe, Person', 'cmi.core.lesson_status': 'not attempted', 'cmi.core.entry': 'ab-initio', 'cmi.core.credit': 'credit', 'cmi.core.lesson_mode': 'normal', 'cmi.student_data.mastery_score': String(l?.grenze ?? ''), 'cmi.suspend_data': '' });
   const d = () => (daten[offen] ??= frisch(kurs.lektionen.find(l => l.datei === offen)));
-  window.probe = { daten, abgelehnt: 0, beendet: 0, oeffnen, summe: () => Math.round(Object.values(daten).reduce((s, x) => s + (Number(x['cmi.core.score.raw']) || 0), 0) * 100) / 100 };
+  window.probe = { daten, abgelehnt: 0, beendet: 0, einzelnFalsch: [], oeffnen, summe: () => Math.round(Object.values(daten).reduce((s, x) => s + (Number(x['cmi.core.score.raw']) || 0), 0) * 100) / 100 };
+  // cmi.interactions streng nach SCORM 1.2: der Reihe nach, nur schreibbar, geprüfte Werte
+  const EINZELN = { id: /^[\w-]{1,255}$/, time: /^\d\d:\d\d:\d\d$/, type: /^fill-in$/, weighting: /^-?\d+(\.\d+)?$/, student_response: /^[^\n]{0,255}$/, result: /^(correct|wrong|unanticipated|neutral|\d+(\.\d+)?)$/ };
+  function einzeln(k, v) {
+    const [, , n, feld] = k.split('.'), l = (d().interactions ??= []);
+    if (Number(n) > l.length || (Number(n) === l.length && feld !== 'id') || !EINZELN[feld]?.test(v)) { window.probe.einzelnFalsch.push(`${k}=${v}`); fehler = '405'; return 'false'; }
+    (l[n] ??= {})[feld] = v; return 'true';
+  }
   window.API = {
     LMSInitialize: () => 'true', LMSFinish: () => { window.probe.beendet++; return 'true'; }, LMSCommit: () => { zeigen(); return 'true'; },
-    LMSGetValue: k => d()[k] ?? '',
-    LMSSetValue: (k, v) => { if (k === 'cmi.suspend_data' && String(v).length > 4096) { window.probe.abgelehnt = String(v).length; fehler = '405'; return 'false'; } d()[k] = String(v); return 'true'; },
+    LMSGetValue: k => (k === 'cmi.interactions._count' ? String((d().interactions ??= []).length) : d()[k] ?? ''),
+    LMSSetValue: (k, v) => { if (k.startsWith('cmi.interactions.')) return einzeln(k, String(v)); if (k === 'cmi.suspend_data' && String(v).length > 4096) { window.probe.abgelehnt = String(v).length; fehler = '405'; return 'false'; } d()[k] = String(v); return 'true'; },
     LMSGetLastError: () => fehler, LMSGetErrorString: () => '', LMSGetDiagnostic: () => '',
   };
   function zeigen() {
@@ -71,6 +79,7 @@
   async function laden() {
     kurs = await (await fetch('kurs.json')).json(); const da = kurs.lektionen.some(l => l.datei === offen);
     if (kurs.werkstatt && !leiste) await werkstatt();
+    if (kurs.werkstatt) { $('layoutwahl').hidden = false; $('layout').replaceChildren(new Option('Grundstil', ''), ...kurs.layouts.map(l => new Option(l.titel, l.name))); if (kurs.layout && !kurs.layouts.some(l => l.name === kurs.layout)) $('layout').add(new Option(kurs.layout, kurs.layout)); $('layout').value = kurs.layout; }
     await oeffnen(da ? offen : kurs.lektionen[0]?.datei); window.probe.bereit = true;
   }
   $('schmal').onclick = () => $('schmal').setAttribute('aria-pressed', document.body.classList.toggle('schmal'));
@@ -88,6 +97,7 @@
     });
     if (z) leiste.malen(z);
   }
+  $('layout').onchange = async () => { const r = await fetch('/layout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: $('layout').value }) }); if (!r.ok) { $('fehler').hidden = false; $('fehler').querySelector('ul').replaceChildren(neu('li', (await r.json()).fehler)); $('layout').value = kurs.layout; } };
   $('speichern').onclick = () => fetch('/speichern', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
   let letzterAuftrag = '';
   function auftrag(a) {

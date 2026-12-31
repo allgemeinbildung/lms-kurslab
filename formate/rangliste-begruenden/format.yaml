@@ -1,0 +1,28 @@
+name: Rangliste mit Begründung
+zweck: Dinge in frei benannte Stufen einordnen, mit der Einordnung einer Fachperson vergleichen und deren Begründung zu jedem Punkt lesen.
+einsatz: >-
+  Wenn es um Gewichten und Entscheiden geht und mehrere Einordnungen gut begründbar sind: Rechnungen nach Dringlichkeit, Aufgaben nach Priorität,
+  Kriterien nach Wichtigkeit. Die Fachperson ist keine Lösung, die man erraten muss, sondern eine begründete Sicht zum Vergleichen: Die Lernenden
+  legen sich zuerst fest und lesen danach, warum jemand mit Erfahrung anders oder gleich entscheidet. Besser etwas anderes: Gibt es genau eine richtige
+  Reihenfolge von Schritten (Ablauf, Zeitfolge), nimmt man den festen Typ «reihenfolge» (ein einziger richtiger Weg, ganz oder gar nicht, ohne
+  Begründung je Eintrag). Gibt es für jeden Eintrag nur richtig oder falsch (ja oder nein), sind «auswahl» oder «mehrfach» besser. Hier zählt die
+  Nähe zur Einordnung der Fachperson: Eine Stufe daneben gibt noch einen halben Punkt.
+stufe: K4
+punkte: "1 je Eintrag: gleiche Stufe wie die Fachperson 1, eine Stufe daneben 0,5, weiter weg 0. Das Maximum ist die Zahl der Einträge. Gespeichert wird erst nach dem Prüfen als Ergebnis; vorher wird der Zwischenstand der Einordnung gesichert (ohne Punkte)."
+tastatur: >-
+  Je Eintrag eine Gruppe von Auswahlknöpfen (Radio): mit Tab in die Gruppe, mit den Pfeiltasten die Stufe wählen. Tab zum nächsten Eintrag.
+  «Prüfen» ist ein gewöhnlicher Knopf. Nach dem Prüfen darf jeder Eintrag nochmals geändert werden; dann verschwinden die Ergebnisse, und es wird neu geprüft.
+aufbau: >-
+  Eine Aufgabe: <section data-aufgabe="schluessel" data-typ="rangliste-begruenden" data-stufen="Zuerst|Danach|Kann warten" data-fachperson="Name und Rolle">.
+  data-stufen: die Stufen von der wichtigsten bis zur letzten, getrennt mit «|», drei bis fünf, jede nur einmal; so stehen sie als Knöpfe bei jedem Eintrag.
+  Die Reihenfolge zählt: «eine Stufe daneben» heisst die Nachbarin in dieser Liste. data-fachperson: wer die Einordnung gemacht hat, als kurzer Text
+  (bei erfundenen Personen «erfundene Person» dazuschreiben); er steht über den Einträgen. Darin: <p class="frage"> mit der Situation und dem Auftrag, danach
+  <ul> mit drei bis zwölf <li>. Jedes <li> enthält den Text des Eintrags (nur Text) und zwei Attribute: data-stufe ist die Stufe der Fachperson, entweder
+  die Nummer in data-stufen (1 ist die erste Stufe) oder der Name der Stufe; data-grund ist die Begründung der Fachperson in ein bis zwei Sätzen und
+  erscheint erst nach dem Prüfen. Die Einträge werden je Person fest gemischt. Mindestens zwei Einträge brauchen verschiedene Stufen. Optional: <div class="loesung">
+  nach der <ul> mit einer Zusammenfassung; sie erscheint nach dem Prüfen.
+felder:
+  data-stufen: Stufen, von der wichtigsten bis zur letzten, mit | getrennt
+  data-fachperson: Wer die Einordnung gemacht hat (Name, Rolle)
+  data-stufe: Stufe der Fachperson (Nummer oder Name der Stufe)
+  data-grund: Begründung der Fachperson zu diesem Eintrag

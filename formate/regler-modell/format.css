@@ -1,0 +1,45 @@
+/* Regler-Modell: links die Regler, rechts die Ergebnisse (ab 640 Pixeln Breite des Feldes), sonst untereinander */
+[data-typ=regler-modell] .annahmen { background: var(--akzent-hell); border-left: 4px solid var(--akzent); border-radius: var(--ecken-klein); padding: 8px 16px; margin: 8px 0 14px; font-size: .94rem; }
+[data-typ=regler-modell] .annahmen p { margin: 4px 0; }
+[data-typ=regler-modell] .annahmen ul { margin: 4px 0 6px; padding-left: 1.2em; }
+[data-typ=regler-modell] .rg-feld { container-type: inline-size; margin: 10px 0 4px; }
+[data-typ=regler-modell] .rg-spalten { display: grid; gap: 12px; }
+[data-typ=regler-modell] .rg-regler, [data-typ=regler-modell] .rg-ergebnisse { display: grid; gap: 10px; min-width: 0; align-content: start; }
+@container (min-width: 640px) {
+  [data-typ=regler-modell] .rg-spalten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+}
+
+[data-typ=regler-modell] .rg-r, [data-typ=regler-modell] .rg-e { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--ecken); padding: 10px 14px 12px; min-width: 0; }
+[data-typ=regler-modell] .rg-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+[data-typ=regler-modell] .rg-name { display: block; margin: 0; padding: 0; font-weight: 600; flex: 1 1 10em; }
+[data-typ=regler-modell] .rg-zahlfeld { display: inline-flex; align-items: center; gap: 6px; }
+[data-typ=regler-modell] .rg-zahlfeld input { width: 5.6em; min-height: 44px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-typ=regler-modell] .rg-einheit { color: var(--leise); min-width: 2.2em; }
+[data-typ=regler-modell] .rg-info { margin: 0; color: var(--leise); font-size: .88rem; }
+[data-typ=regler-modell] input[type=range] { display: block; width: 100%; min-height: 44px; margin: 2px 0 0; padding: 0; accent-color: var(--akzent); cursor: pointer; }
+[data-typ=regler-modell] .rg-enden { display: flex; justify-content: space-between; gap: 8px; color: var(--leise); font-size: .84rem; }
+
+[data-typ=regler-modell] .rg-ename { margin: 0; font-weight: 600; }
+[data-typ=regler-modell] .rg-wert { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-typ=regler-modell] .rg-ein { font-size: 1rem; font-weight: 600; color: var(--leise); }
+[data-typ=regler-modell] .rg-balken { position: relative; height: 14px; margin: 14px 0 12px; background: var(--akzent-hell); border: 1px solid var(--rand); border-radius: 999px; }
+[data-typ=regler-modell] .rg-fuell { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--akzent); border-radius: 999px; }
+[data-typ=regler-modell] .rg-zone { position: absolute; top: -7px; bottom: -7px; box-sizing: border-box; border: 0 solid var(--text); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 38%, transparent) 0 2px, transparent 2px 7px); }
+[data-typ=regler-modell] .rg-zone[data-kante=links] { border-left-width: 3px; }
+[data-typ=regler-modell] .rg-zone[data-kante=rechts] { border-right-width: 3px; }
+[data-typ=regler-modell] .rg-zone[data-kante=beide] { border-left-width: 3px; border-right-width: 3px; }
+[data-typ=regler-modell] .rg-ziel { margin: 0; font-size: .92rem; color: var(--leise); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] { border-color: var(--gut); background: var(--gut-hell); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] .rg-ename, [data-typ=regler-modell] .rg-e[data-stand=ok] .rg-wert { color: var(--text); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] .rg-ein { color: var(--text); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] .rg-balken { background: var(--flaeche); border-color: var(--gut); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] .rg-fuell { background: var(--gut); }
+[data-typ=regler-modell] .rg-e[data-stand=ok] .rg-ziel { color: var(--gut); font-weight: 600; }
+
+[data-typ=regler-modell] .rg-zurueck { justify-self: start; }
+[data-typ=regler-modell] .rg-stand { margin: 12px 0 0; font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=regler-modell] .rg-fuell { transition: width .2s ease-out; }
+  [data-typ=regler-modell] .rg-e { transition: background-color .2s, border-color .2s; }
+}

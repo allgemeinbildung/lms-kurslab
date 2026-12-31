@@ -1,0 +1,14 @@
+.kk-kopf { border-bottom: 1px solid var(--rand); padding-bottom: 12px; }
+.kk-kopf img { height: 32px; }
+h1 { font-size: 2rem; font-weight: 650; letter-spacing: -.01em; margin-top: 24px; }
+h2 { margin-top: 36px; }
+/* Seiten als Reiter mit Strich */
+.kk-seiten { gap: 0; border-bottom: 1px solid var(--rand); margin-bottom: 24px; }
+.kk-seiten button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--leise); }
+.kk-seiten button:hover:not(:disabled) { background: var(--akzent-hell); color: var(--text); }
+.kk-seiten button[aria-current] { background: none; color: var(--akzent); border-bottom-color: var(--akzent); font-weight: 600; }
+/* Aufgaben ohne Kasten, nur mit Linie oben */
+.aufgabe { border: 0; border-top: 2px solid var(--text); border-radius: 0; padding: 14px 0 20px; margin: 32px 0; }
+.kk-filmfrage .aufgabe { border: 0; margin: 0; }
+.kasten { border-radius: 0; }
+.kasten.wichtig { border: 0; border-left: 4px solid var(--akzent); }

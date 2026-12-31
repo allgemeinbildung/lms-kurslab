@@ -1,0 +1,17 @@
+name: Bühne
+zweck: Grosser farbiger Titel, eine Seite nach der andern, Weiter-Knöpfe unten fest. Passt zu Einstiegen, Fallstudien und dem Handy.
+farben:
+  akzent: "#8a1c4a"
+  akzent-hell: "#fae6ee"
+  text: "#24141b"
+  leise: "#6a5059"
+  grund: "#fdf7f9"
+  flaeche: "#ffffff"
+  rand: "#dfc9d2"
+schrift: "Trebuchet MS, Segoe UI, system-ui, sans-serif"
+breite: 720
+ecken: 18
+kopf: Unser Kurs
+fuss: Neutrales Beispiel-Layout. Name, Farben und Logo lassen sich ersetzen.
+logo: logo.svg
+logo_alt: Platzhalter für ein Logo

@@ -1,0 +1,16 @@
+body { font-variant-numeric: lining-nums; }
+main { background: var(--flaeche); border-radius: var(--ecken); margin-top: 12px; margin-bottom: 24px; padding: 20px 28px 32px; }
+.aufgabe { background: var(--grund); border: 0; }
+.kk-lernkarte, .kasten { border-color: var(--rand); }
+.kk-seiten { counter-reset: seite; }
+.kk-seiten button { counter-increment: seite; border-color: transparent; color: var(--text); text-align: left; }
+.kk-seiten button::before { content: counter(seite) '. '; color: var(--leise); }
+.kk-seiten button:hover:not(:disabled) { background: var(--akzent-hell); color: var(--text); }
+.kk-seiten button[aria-current], .kk-seiten button[aria-current]:hover { background: var(--akzent); color: var(--akzent-text); }
+.kk-seiten button[aria-current]::before { color: inherit; }
+@media (min-width: 860px) {
+  main:has(> .kk-seiten) { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  main:has(> .kk-seiten) > * { grid-column: 2; min-width: 0; }
+  main:has(> .kk-seiten) > .kk-seiten { grid-column: 1; grid-row: 1 / span 60; position: sticky; top: 12px; flex-direction: column; margin: 8px 0 0; padding-right: 16px; border-right: 1px solid var(--rand); }
+}
+@media (max-width: 560px) { main { border-radius: 0; margin-top: 8px; padding: 12px 14px 28px; } }

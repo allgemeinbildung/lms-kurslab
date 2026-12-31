@@ -51,7 +51,7 @@ after(() => {
 test('tools/list: Werkzeuge für Quellen und Einheiten', async () => {
   const r = await anfrage('tools/list', {});
   const namen = r.result.tools.map(t => t.name).sort();
-  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'datei_uebernehmen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'film_ansehen', 'kommentar_beantworten', 'kommentare_abholen', 'kurs_anlegen', 'kurs_ansehen', 'kurs_datei_lesen', 'kurs_datei_schreiben', 'kurs_pruefen', 'kurs_rezept_speichern', 'kurs_rezepte', 'kurs_speichern', 'kurs_stand', 'paket_speichern', 'paket_stand', 'pdf_lesen', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'svg_schreiben', 'vorgaben', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
+  assert.deepEqual(namen, ['bauen', 'bausteine', 'bild_laden', 'bild_suchen', 'datei_uebernehmen', 'einheit_aendern', 'einheit_anlegen', 'einheit_lesen', 'einheit_pruefen', 'einheit_schreiben', 'film_ansehen', 'format_pruefen', 'formate', 'kommentar_beantworten', 'kommentare_abholen', 'kurs_anlegen', 'kurs_ansehen', 'kurs_auffrischen', 'kurs_datei_lesen', 'kurs_datei_schreiben', 'kurs_pruefen', 'kurs_rezept_speichern', 'kurs_rezepte', 'kurs_speichern', 'kurs_stand', 'layouts', 'paket_speichern', 'paket_stand', 'pdf_lesen', 'profil', 'pruefen', 'rezept_speichern', 'rezepte', 'sammlung', 'sammlung_schreiben', 'steckbrief', 'svg_schreiben', 'vorgaben', 'vorschlag', 'werkstatt_oeffnen'].map(n => `kurslab_${n}`));
   for (const t of r.result.tools) console.error(`${t.name}: ${t.description}`);
 });
 
@@ -148,4 +148,15 @@ test('Kurs aus freiem HTML: anlegen, schreiben, prüfen, ansehen, speichern', as
   assert.equal((await aufruf('kurslab_werkstatt_oeffnen', { datei })).isError, true);
   let s = text(await aufruf('kurslab_kurs_speichern', { datei })); while (/Läuft noch/.test(s)) s = text(await aufruf('kurslab_kurs_stand', { datei }));
   assert.match(s, /Gespeichert und geprüft: .*probe.scorm.zip/); assert.match(s, /Navigationsknöpfe ausschalten/);
+});
+
+test('Steckbrief, Sammlung, Formate und Vorschlag über das Protokoll', async () => {
+  const t = async (n, a = {}) => { const r = await aufruf(`kurslab_${n}`, a); return { fehler: !!r.isError, text: r.content[0].text }; }, datei = 'kurse/steck/kurs.yaml', ampel = join(WURZEL, 'test', 'fixtures', 'formate', 'ampel');
+  assert.match((await t('vorgaben', { zweck: 'interview' })).text, /Eine Frage auf einmal/); assert.match((await t('steckbrief', { datei })).text, /noch keinen/); assert.ok((await t('steckbrief', { datei: '../kurs.yaml', inhalt: 'x' })).fehler); assert.ok((await t('steckbrief', { datei: 'kurs.yaml', inhalt: 'x' })).fehler);
+  assert.match((await t('steckbrief', { datei, inhalt: '# Steckbrief: Lohn' })).text, /Entwurf/); assert.match((await t('steckbrief', { datei, inhalt: '# Steckbrief: Lohn', stand: 'abgemacht' })).text, /abgemacht/);
+  const a = await t('kurs_anlegen', { datei, titel: 'Lohn', rezept: 'selbsttest', layout: 'klar' }); assert.ok(!a.fehler, a.text); assert.match(a.text, /Es gilt der Steckbrief/); assert.match(readFileSync(join(tmp, 'kurse/steck/kurs.yaml'), 'utf8'), /layout: klar/); assert.match((await t('kurs_auffrischen', { datei })).text, /keine Kopien/);
+  assert.match((await t('sammlung')).text, /Formate: keine eigenen/); assert.match((await t('layouts')).text, /randspalte/); assert.match((await t('layouts', { name: 'klar' })).text, /Ebenen: klar/);
+  let r; for (const d of ['format.yaml', 'format.js', 'format.css', 'beispiel.html']) r = await t('sammlung_schreiben', { art: 'formate', name: 'ampel', datei: d, inhalt: readFileSync(join(ampel, d), 'utf8') }); assert.match(r.text, /Aufbau in Ordnung/); assert.match((await t('formate', { name: 'ampel' })).text, /data-typ="ampel"/);
+  const v = { art: 'formate', name: 'ampel', text: 'Für kurze Einschätzungen am Anfang.' }; assert.ok((await t('vorschlag', v)).fehler); assert.match((await t('sammlung')).text, /ampel .eigenes.: .*noch nicht geprüft/);
+  do r = await t('format_pruefen', { name: 'ampel' }); while (/^Läuft noch/.test(r.text)); assert.match(r.text, /^In Ordnung/); assert.ok((await t('format_pruefen', { name: 'gibtsnicht' })).fehler); assert.match((await t('vorschlag', v)).text, /noch nichts verschickt/);
 });

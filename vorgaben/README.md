@@ -12,9 +12,12 @@ Widerspruch gilt die Zweckdatei, ausser bei den Punkten unter «Immer» in `allg
 | `zusammenfassen.md` | Kernaussagen erkennen, Zusammenfassung Satz für Satz bauen | `H5P.Summary` |
 | `interaktiver-film.md` | YouTube-Film mit Stopps, Kapitelmarken und Zusammenfassung | `H5P.InteractiveVideo` |
 | `scorm-kurs.md` | SCORM-Kurs aus freiem HTML: Aufbau, Aufgaben per Attribut, eigene Übungen, Punkte | keine, ohne H5P |
+| `interview.md` | vor jedem Kurs und jeder Einheit: Gespräch, Steckbrief, in Runden bauen | alle |
+| `format-bauen.md`, `layout-bauen.md` | eigene Übungsformen und Gestaltungen für SCORM-Kurse | keine, ohne H5P |
+| `beitragen.md` | etwas fürs gemeinsame Repo vorschlagen, ohne Vorkenntnisse | alle |
 | `lektion-rahmen.md` | Einstieg, Inhaltsfragen, Recherche rund um einen Beitrag | `H5P.AdvancedText`, `H5P.Essay`, `H5P.MultiChoice` |
 
 Der Kopf jeder Datei (YAML) hält die zählbaren Werte (Anzahl, Bloom-Stufen, Rückmeldung), damit
 eine spätere Prüfung (CLI) sie lesen kann. Der Text darunter erklärt sie.
 
-Änderungen an den Vorgaben gelten für alle. Bitte wie ein Rezept vorschlagen (`REZEPT-EINREICHEN.md`).
+Änderungen an den Vorgaben gelten für alle. Bitte wie ein Rezept vorschlagen (`BEITRAGEN.md`).

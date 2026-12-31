@@ -1,0 +1,22 @@
+name: Wie sicher?
+zweck: Mehrere kurze Fragen beantworten und zu jeder angeben, wie sicher man ist, und danach sehen, wo Gefühl und Wissen auseinanderliegen
+einsatz: |
+  Ja: bei verbreiteten Irrtümern, bei denen viele sich sicher sind und trotzdem danebenliegen (Prozent, Zins, Medien, Alltag). Drei bis acht Fragen mit je einer klaren Antwort, die rechnerisch oder begrifflich feststeht.
+  Besser etwas anderes: bei Meinungen und Auslegungsfragen (es gibt kein Richtig oder Falsch), bei Wissen, das niemand falsch einschätzt (Auswahl genügt), bei Rechtsfragen oder Zahlen, die sich ändern, und bei mehr als acht Fragen am Stück.
+stufe: K2 bis K3 (Verstehen, Anwenden), dazu Selbsteinschätzung
+punkte: "1 pro richtige Antwort (Maximum = Anzahl Fragen). Die Einschätzung gibt nie Punkte, damit niemand taktisch angibt; das steht auch auf der Seite. Es zählt die letzte Antwort."
+tastatur: Alle Antworten und alle drei Stufen sind Auswahlknöpfe (Radio). Mit Tab in die Gruppe, mit den Pfeiltasten wechseln, mit Tab zum Prüfknopf, Enter oder Leertaste zum Prüfen.
+aufbau: |
+  Eine Aufgabe ist ein <section data-aufgabe="…" data-typ="wie-sicher"> mit einem <p class="frage"> (Einleitung, z. B. «Fünf Aussagen. Entscheiden Sie und sagen Sie, wie sicher Sie sind.») und einer <ol> mit drei bis acht Fragen, je Frage ein <li>.
+  Jedes <li> der Frage hat ein Attribut data-richtig und enthält der Reihe nach:
+  1. <p> mit der Frage oder Aussage (normales <p>, ohne class).
+  2. Freiwillig: <ul> mit zwei bis sechs Antworten, je Antwort ein <li>. Dann ist data-richtig die Nummer der richtigen Antwort, gezählt ab 1 («2» = zweites <li>). Die Antworten werden je Person fest gemischt. data-fest am <li> oder am <section> schaltet das Mischen aus (z. B. bei «alle genannten»).
+     Fehlt die <ul>, ist die Frage eine Aussage mit den zwei Knöpfen «stimmt» und «stimmt nicht»; dann ist data-richtig genau «stimmt» oder «stimmt nicht».
+  3. <p class="grund"> mit der Begründung. Sie erscheint nach dem Prüfen zusammen mit der Lösung. Sie nennt den Denkfehler oder den Rechenweg, nicht nur «richtig».
+  Die Einschätzung (geraten, ziemlich sicher, ganz sicher) und der Prüfknopf kommen von selbst; nichts davon steht im HTML. Auch «Frage 2 von 5», die Spielregel und das Bild der Selbsteinschätzung erzeugt das Format. Keine zweite Lösung nötig.
+  Ablauf für Lernende: alle Fragen und Einschätzungen ausfüllen, einmal prüfen (fehlt etwas, nennt die Übung die Fragen), dann sehen sie je Frage Lösung und Begründung und unten die Selbsteinschätzung: «Sicher und falsch» (ganz sicher oder ziemlich sicher, aber falsch) und «Unsicher und richtig» (geraten, aber richtig) sowie eine Tabelle aller Fragen nach Einschätzung und Ergebnis. Nach dem Prüfen darf man Antworten und Einschätzungen ändern und nochmals prüfen; die erste Antwort und die erste Einschätzung bleiben im Lernstand und zählen für das Bild. Punkte zählen die letzte Antwort.
+  Die drei Stufen und ihr Wortlaut sind fest. Fehler im Aufbau (weniger als drei oder mehr als acht Fragen, fehlendes data-richtig, Nummer ausserhalb der Antworten, fehlende Begründung) meldet das Format beim Öffnen.
+felder:
+  data-richtig: Richtige Antwort der Frage (Nummer ab 1, oder «stimmt» / «stimmt nicht»)
+  data-fest: Antworten nicht mischen
+  data-max: Punkte der ganzen Aufgabe, wenn sie nicht der Anzahl Fragen entsprechen sollen

@@ -1,0 +1,22 @@
+<section data-aufgabe="schuld-zinseszins" data-typ="kurve-schaetzen" data-einheit="Fr." data-achse="Jahre seit heute" data-toleranz="5%">
+<p class="frage">Eine Kreditkartenrechnung von Fr. 2000 bleibt offen. Die Karte verlangt 12 % Zins pro Jahr, und Sie zahlen nichts zurück. Die Zinsen werden jedes Jahr zur Schuld gezählt. (Beispiel mit erfundenen Zahlen.) Die ersten drei Werte sind eingetragen. Wie hoch ist die Schuld in den Jahren 3 bis 8?</p>
+<table>
+<caption>Schuld auf der Kreditkarte</caption>
+<thead><tr><th>Jahr</th><th>Schuld</th></tr></thead>
+<tbody>
+<tr data-gegeben><td>0</td><td>2000</td></tr>
+<tr data-gegeben><td>1</td><td>2240</td></tr>
+<tr data-gegeben><td>2</td><td>2509</td></tr>
+<tr><td>3</td><td>2810</td></tr>
+<tr><td>4</td><td>3147</td></tr>
+<tr><td>5</td><td>3525</td></tr>
+<tr><td>6</td><td>3948</td></tr>
+<tr><td>7</td><td>4421</td></tr>
+<tr><td>8</td><td>4952</td></tr>
+</tbody>
+</table>
+<div class="loesung">
+<p><b>Rechnung:</b> Jedes Jahr wird der Stand mit 1,12 multipliziert (12 % Zins). Stand im Jahr 0 ist 2000 Franken, also gilt: Schuld im Jahr n = 2000 × 1,12<sup>n</sup>. Beispiel Jahr 3: 2000 × 1,12 × 1,12 × 1,12 = 2809,86, gerundet 2810 Franken. Die Werte in der Tabelle sind auf ganze Franken gerundet.</p>
+<p><b>Denkfehler:</b> Wer die Linie gerade weiterzieht, rechnet jedes Jahr mit demselben Zuwachs (etwa 250 Franken). Aber die Zinsen werden selbst wieder verzinst: Der Zuwachs wird jedes Jahr grösser, die Linie wird steiler.</p>
+</div>
+</section>

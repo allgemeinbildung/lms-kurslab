@@ -9,3 +9,6 @@ erzeugt/
 /.agents/tasks/
 # Kommentare aus der Werkstatt
 *.kommentare.json
+# Kopien, die beim Speichern eines Kurses entstehen; hier im Repo gilt die Sammlung
+/kurse/*/formate/
+/kurse/*/layouts/

@@ -49,7 +49,7 @@
 
   // ---- Lernstand ----
   var person = lies('cmi.core.student_id') || 'ohne-lms', SPEICHER = 'kurslab:' + ID + ':' + person;
-  var aufgaben = [], nach = {}, antworten = {}, fehlend = [], gesehen = {}, seite = 0, status = '', hoerer = [];
+  var aufgaben = [], nach = {}, antworten = {}, fehlend = [], gesehen = {}, wege = [], seite = 0, status = '', hoerer = [];
   function lokal() { try { return JSON.parse(localStorage.getItem(SPEICHER) || 'null') || {}; } catch (e) { return {}; } }
   (function laden() {
     var l = lokal(), la = l.a || {}, d = l;
@@ -65,12 +65,13 @@
       else { antworten[k] = { punkte: Number(a[k][0]) || 0, antwort: la[k] && la[k].length > 1 ? la[k][1] : null }; if (antworten[k].antwort === null) fehlend.push(k); }
     }
     (d.s || []).forEach(function (n) { gesehen[n] = true; });
+    wege = Array.isArray(d.w) ? d.w.map(function (w) { return Array.isArray(w) ? w.map(String) : []; }) : [];
     seite = Number(api ? lies('cmi.core.lesson_location') : d.p) || 0;
   })();
   function alsListe() { var a = {}; for (var k in antworten) if (eigen(antworten, k)) a[k] = [antworten[k].punkte, antworten[k].antwort]; return a; }
   // Passt der Stand nicht ins LMS, bleiben die längsten Texte nur auf diesem Gerät. Die Punkte gehen immer mit.
   function lernstand() {
-    var a = alsListe(), d = { a: a, s: Object.keys(gesehen).map(Number) }, t = PREFIX + JSON.stringify(d);
+    var a = alsListe(), d = { a: a, s: Object.keys(gesehen).map(Number), w: wege }, t = PREFIX + JSON.stringify(d);
     while (t.length > GRENZE) {
       var lang = null, n = 0;
       for (var k in a) if (a[k].length > 1) { var l = JSON.stringify(a[k][1]).length; if (l > n) { n = l; lang = k; } }
@@ -85,7 +86,7 @@
     return { erreicht: rund(p), maximum: rund(max), prozent: max > 0 ? Math.min(100, rund(p / max * 100)) : 0 };
   }
   function sichern() {
-    try { localStorage.setItem(SPEICHER, JSON.stringify({ a: alsListe(), s: Object.keys(gesehen).map(Number), p: seite })); } catch (e) { /* ohne Speicher */ }
+    try { localStorage.setItem(SPEICHER, JSON.stringify({ a: alsListe(), s: Object.keys(gesehen).map(Number), w: wege, p: seite })); } catch (e) { /* ohne Speicher */ }
     if (!api) return;
     var r = rechne();
     if (r.maximum > 0) {
@@ -95,6 +96,18 @@
     // Ohne Punkte zählt eine Lektion als bestanden, sobald alle Seiten offen waren. OLAT verlangt bei «Passed übertragen» jede Lektion.
     } else if (status === 'passed' || seiten.every(function (s, i) { return gesehen[i]; })) status = 'passed';
     setze('cmi.core.lesson_status', status); setze('cmi.core.lesson_location', seite); setze('cmi.suspend_data', lernstand()); commit();
+  }
+  // Einzelne Antworten (cmi.interactions): ein Eintrag pro Prüfen, der Reihe nach. Freie Texte und Meinungen gehen nie mit, nur dass
+  // es eine Antwort gibt. Kennt das LMS das nicht, ist nach dem ersten Versuch Schluss; Punkte und Lernstand hängen nicht daran.
+  var einzeln = zahlMeta('einzelantworten', 1) === 1, laufnr = -1;
+  function melde(a, e) {
+    if (!api || !einzeln) return;
+    if (laufnr < 0) laufnr = Number(lies('cmi.interactions._count')) || 0;
+    var p = 'cmi.interactions.' + laufnr + '.', z = function (n) { return ('0' + n).slice(-2); }, j = new Date();
+    if (!setze(p + 'id', (a.schluessel.replace(/[^A-Za-z0-9_-]+/g, '-') || 'aufgabe').slice(0, 200))) { einzeln = false; return; }
+    setze(p + 'time', z(j.getHours()) + ':' + z(j.getMinutes()) + ':' + z(j.getSeconds())); setze(p + 'type', 'fill-in'); setze(p + 'weighting', String(a.max));
+    setze(p + 'student_response', a.neutral ? 'gespeichert' : knapp(a.alsText ? a.alsText(e.antwort) : lesbar(e.antwort)).slice(0, 255));
+    setze(p + 'result', a.neutral || !a.max ? 'neutral' : e.punkte >= a.max ? 'correct' : e.punkte > 0 ? String(rund(e.punkte / a.max)) : 'wrong'); laufnr++;
   }
   var beendet = false;
   function beenden() {
@@ -106,7 +119,7 @@
   window.addEventListener('pagehide', beenden); window.addEventListener('beforeunload', beenden);
 
   // ---- Öffentliche Aufrufe ----
-  function stand() { var r = rechne(); r.titel = TITEL; r.lms = !!api; r.status = status; r.aufgaben = aufgaben.length; r.beantwortet = aufgaben.filter(function (a) { return antworten[a.schluessel]; }).length; r.fehlend = fehlend.slice(); return r; }
+  function stand() { var r = rechne(); r.titel = TITEL; r.lms = !!api; r.status = status; r.aufgaben = aufgaben.length; r.beantwortet = aufgaben.filter(function (a) { return antworten[a.schluessel] && !a.offen; }).length; r.fehlend = fehlend.slice(); return r; }
   function kopie(k) { var e = antworten[k]; return e ? { antwort: e.antwort, punkte: e.punkte } : null; }
   // Fester Zufall je Person: gleiche Fragen und gleiche Reihenfolge nach jedem Neustart, ohne etwas zu speichern.
   function zufall(name) {
@@ -121,19 +134,31 @@
       if (!(max >= 0)) { befund('Aufgabe «' + schluessel + '»: «max» fehlt.'); max = 0; }
       if (nach[schluessel]) befund('Der Schlüssel «' + schluessel + '» kommt zweimal vor.');
       else { nach[schluessel] = { schluessel: schluessel }; aufgaben.push(nach[schluessel]); }
-      var a = nach[schluessel]; a.frage = knapp(o.frage) || schluessel; a.max = max; a.alsText = o.alsText; a.eigene = !o.intern;
+      var a = nach[schluessel]; a.frage = knapp(o.frage) || schluessel; a.max = max; a.alsText = o.alsText; a.eigene = !o.intern; a.neutral = !!o.neutral; a.loesen = o.loesen; a.falsch = o.falsch;
       return kopie(schluessel);
     },
     antwort: function (schluessel, o) {
       var a = nach[String(schluessel)]; if (!a) { befund('Antwort zu «' + schluessel + '», aber die Aufgabe ist nicht angemeldet (Kurslab.aufgabe).'); return stand(); }
+      var vorher = antworten[a.schluessel] && !a.offen ? JSON.stringify(antworten[a.schluessel]) : ''; a.offen = !!o.offen; // offen: angefangen, noch nicht fertig
       antworten[a.schluessel] = { antwort: o.antwort === undefined ? null : o.antwort, punkte: rund(Math.max(0, Math.min(a.max, Number(o.punkte) || 0))) };
       fehlend = fehlend.filter(function (k) { return k !== a.schluessel; });
+      if (!a.offen && JSON.stringify(antworten[a.schluessel]) !== vorher) melde(a, antworten[a.schluessel]);
       sichern(); hoerer.forEach(function (f) { f(a.schluessel); }); return stand();
     },
     gespeichert: function (k) { return kopie(String(k)); },
     beiAntwort: function (f) { hoerer.push(f); },
+    // Ein neues Format anmelden (formate/<name>/format.js), siehe vorgaben/format-bauen.md
+    typ: function (name, def) {
+      if (eigen(TYPEN, name)) return befund('Das Format «' + name + '» gibt es schon.');
+      var fehlt = ['bereit', 'lesen', 'setzen', 'werten', 'alsText', 'loesen'].filter(function (f) { return typeof (def || {})[f] !== 'function'; }); if (def && def.max === undefined) fehlt.push('max');
+      if (fehlt.length) return befund('Dem Format «' + name + '» fehlt: ' + fehlt.join(', ') + '.');
+      def.format = true; TYPEN[name] = def;
+    },
+    hilfe: { alle: alle, neu: neu, knapp: knapp, komma: komma, rund: rund, mischen: mischen, befund: befund },
+    // Für die Prüfung: bedient eine Übung über ihre eigenen Bedienelemente. null: Die Übung kann das nicht.
+    probe: function (k, was) { var a = nach[k]; return a && typeof a[was] === 'function' ? Promise.resolve(a[was]()).then(function () { return true; }) : null; },
     stand: stand, zufall: zufall, exportHtml: exportHtml, exportieren: exportieren,
-    pruefung: function () { return { befunde: befunde.slice(), aufgaben: aufgaben.map(function (a) { return { schluessel: a.schluessel, max: a.max, eigene: a.eigene }; }), seiten: seiten.length, stand: stand() }; },
+    pruefung: function () { return { befunde: befunde.slice(), aufgaben: aufgaben.map(function (a) { return { schluessel: a.schluessel, max: a.max, eigene: a.eigene, neutral: a.neutral, loesbar: typeof a.loesen === 'function' }; }), seiten: seiten.length, stand: stand() }; },
   };
 
   // ---- Antworten als Datei ----
@@ -144,7 +169,7 @@
     var zeilen = aufgaben.map(function (a, i) {
       var e = antworten[a.schluessel], t = !e ? '–' : fehlend.indexOf(a.schluessel) >= 0 ? '(auf diesem Gerät nicht gespeichert)' : a.alsText ? a.alsText(e.antwort) : lesbar(e.antwort);
       return '<tr><td>' + (i + 1) + '</td><td>' + esc(a.frage) + '</td><td class="a">' + esc(t) + '</td><td class="p">' + (e ? komma(e.punkte) : '–') + ' / ' + komma(a.max) + '</td></tr>';
-    }).join('\n');
+    }).concat(wegTexte().map(function (w) { return '<tr><td>–</td><td>' + esc(w[0]) + '</td><td class="a">' + esc(w[1]) + '</td><td class="p">–</td></tr>'; })).join('\n');
     return '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><title>' + esc(TITEL) + ': Antworten</title><style>body{font:15px/1.45 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}' +
       'table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}td.a{white-space:pre-wrap}td.p{white-space:nowrap}@media print{body{margin:0}}</style></head><body>\n<h1>' + esc(TITEL) + '</h1>\n<p>' +
       (name ? 'Name: ' + esc(name) + ' · ' : '') + esc(new Date().toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' })) + '</p>\n<table><thead><tr><th>Nr.</th><th>Aufgabe</th><th>Antwort</th><th>Punkte</th></tr></thead><tbody>\n' + zeilen +
@@ -295,21 +320,22 @@
     var frage = s.querySelector('.frage'), loesung = s.querySelector('.loesung'), rm = neu('p', null, 'rm'); rm.setAttribute('role', 'status');
     if (!frage) befund('«' + k + '»: Die Frage fehlt (Element mit class="frage").');
     if (loesung) loesung.hidden = true;
-    if (/^(auswahl|mehrfach|reihenfolge)$/.test(art) && frage) { frage.id = frage.id || 'kk-frage-' + k; s.setAttribute('role', 'group'); s.setAttribute('aria-labelledby', frage.id); }
+    if ((T.format || /^(auswahl|mehrfach|reihenfolge)$/.test(art)) && frage) { frage.id = frage.id || 'kk-frage-' + k; s.setAttribute('role', 'group'); s.setAttribute('aria-labelledby', frage.id); }
     var sperren = !!s.closest('[data-sperren]');
     T.bereit(s, k, function (a) { abgeben(a); });
-    var von = T.max(s), max = s.hasAttribute('data-max') ? Number(s.getAttribute('data-max')) : von;
+    var von = typeof T.max === 'function' ? T.max(s) : T.max, max = s.hasAttribute('data-max') ? Number(s.getAttribute('data-max')) : von;
     if (!isFinite(max) || max < 0) { befund('«' + k + '»: data-max ist keine Zahl.'); max = von; }
-    var alt = Kurslab.aufgabe(k, { frage: frage ? frage.textContent : k, max: max, intern: true, alsText: T.alsText ? function (a) { return T.alsText(s, a); } : null });
+    var alt = Kurslab.aufgabe(k, { frage: frage ? frage.textContent : k, max: max, intern: true, neutral: T.neutral, alsText: T.alsText ? function (a) { return T.alsText(s, a); } : null, loesen: T.loesen && function () { return T.loesen(s); }, falsch: T.falsch && function () { return T.falsch(s); } });
     s.append(rm);
     function zeigen(a) {
       jetzt = s; var r = T.werten(s, a), ok = r.punkte >= r.von;
+      if (r.offen) { rm.textContent = r.text || ''; rm.className = 'rm'; nach[k].offen = true; return { punkte: 0, offen: true }; }
       rm.textContent = r.text || (T.neutral ? '' : s.getAttribute(ok ? 'data-gut' : 'data-schlecht') || (ok ? 'Richtig.' : r.von > 1 ? komma(r.punkte) + ' von ' + r.von + ' richtig.' : 'Das stimmt noch nicht.'));
-      rm.className = 'rm' + (T.neutral ? '' : ok ? ' richtig' : ' falsch'); if (loesung) loesung.hidden = false;
+      rm.className = 'rm' + (T.neutral ? '' : ok ? ' richtig' : r.punkte > 0 ? ' teilweise' : ' falsch'); if (loesung) loesung.hidden = false;
       if (sperren) { s.classList.add('gesperrt'); alle('input,select,textarea,button', s).forEach(function (x) { x.disabled = true; }); }
-      return r.von > 0 ? r.punkte / r.von * max : 0;
+      return { punkte: r.von > 0 ? r.punkte / r.von * max : 0 };
     }
-    function abgeben(a) { Kurslab.antwort(k, { antwort: a, punkte: zeigen(a) }); }
+    function abgeben(a) { var r = zeigen(a); Kurslab.antwort(k, { antwort: a, punkte: r.punkte, offen: r.offen }); }
     if (T.knopf) {
       var b = neu('button', T.knopf, 'kk-pruefen'); rm.before(b);
       b.onclick = function () { var a = T.lesen(s); if (a === null) { rm.className = 'rm'; rm.textContent = T.leer ? T.leer(s) : 'Bitte beantworten Sie zuerst die Aufgabe.'; } else abgeben(a); };
@@ -320,7 +346,7 @@
   // ---- Fragen ziehen und einzeln zeigen ----
   function ziehen(box, nr) {
     var l = alle('[data-aufgabe]', box), n = Number(box.getAttribute('data-ziehen')); if (!(n >= 1 && n <= l.length)) return befund('data-ziehen="' + box.getAttribute('data-ziehen') + '": Im Vorrat sind ' + l.length + ' Aufgaben.');
-    var wert = function (s) { return s.getAttribute('data-max') || (/^(auswahl|reihenfolge|paare)$/.test(s.getAttribute('data-typ')) || (s.getAttribute('data-typ') === 'mehrfach' && s.getAttribute('data-wertung') !== 'einzeln') ? '1' : '?'); };
+    var wert = function (s) { return s.getAttribute('data-max') || (/^(auswahl|reihenfolge|paare)$/.test(s.getAttribute('data-typ')) || (s.getAttribute('data-typ') === 'mehrfach' && s.getAttribute('data-wertung') !== 'einzeln') ? '1' : typeof (TYPEN[s.getAttribute('data-typ')] || {}).max === 'number' ? String(TYPEN[s.getAttribute('data-typ')].max) : '?'); };
     if (l.some(function (s) { return wert(s) !== wert(l[0]) || wert(s) === '?'; })) befund('data-ziehen: Alle Aufgaben im Vorrat müssen gleich viele Punkte geben (data-max setzen), sonst ist das Maximum je Person verschieden.');
     var g = mischen(l, 'ziehen' + nr); g.slice(n).forEach(function (s) { s.remove(); }); g.slice(0, n).forEach(function (s) { box.appendChild(s); });
   }
@@ -348,10 +374,29 @@
       b.onclick = function () { var auf = p.hidden; alle(':scope > *', text).forEach(function (q) { q.hidden = true; }); alle('button', rahmen).forEach(function (q) { q.setAttribute('aria-expanded', 'false'); }); p.hidden = !auf; b.setAttribute('aria-expanded', String(auf)); };
     });
   }
-  function szenen(box) {
-    var l = alle('[data-szene]', box); function zeige(id, fokus) { var z = l.filter(function (s) { return s.getAttribute('data-szene') === id; })[0]; if (!z) return; l.forEach(function (s) { s.hidden = s !== z; }); if (fokus) { z.tabIndex = -1; z.focus(); } }
+  // Der Weg durch die Szenen gehört zum Lernstand: Nach einem Neustart geht es an derselben Stelle weiter.
+  var MAXWEG = 40;
+  function szenen(box, nr) {
+    var l = alle('[data-szene]', box), kennung = function (s) { return s.getAttribute('data-szene'); }, da = l.map(kennung);
+    function zeige(id, fokus) {
+      var z = l.filter(function (s) { return kennung(s) === id; })[0]; if (!z) return; l.forEach(function (s) { s.hidden = s !== z; });
+      if (fokus) { z.tabIndex = -1; z.focus(); wege[nr].push(id); if (wege[nr].length > MAXWEG) wege[nr].splice(0, 1); sichern(); }
+    }
     alle('[data-zu]', box).forEach(function (b) { if (!l.some(function (s) { return s.getAttribute('data-szene') === b.getAttribute('data-zu'); })) befund('data-zu="' + b.getAttribute('data-zu') + '": Diese Szene gibt es nicht.'); if (b.tagName !== 'BUTTON') befund('data-zu gehört auf ein <button>.'); b.type = 'button'; b.addEventListener('click', function () { zeige(b.getAttribute('data-zu'), true); }); });
-    if (l.length) zeige(l[0].getAttribute('data-szene')); else befund('data-szenen: Es gibt keine Szene (data-szene).');
+    while (wege.length <= nr) wege.push([]); // keine Lücken: Der Lernstand ist JSON
+    if (!l.length) return befund('data-szenen: Es gibt keine Szene (data-szene).');
+    var erreicht = [da[0]]; for (var i = 0; i < erreicht.length; i++) { var s = l[da.indexOf(erreicht[i])]; if (s) alle('[data-zu]', s).forEach(function (b) { var z = b.getAttribute('data-zu'); if (erreicht.indexOf(z) < 0) erreicht.push(z); }); }
+    da.forEach(function (id, n) { if (da.indexOf(id) !== n) befund('data-szenen: Die Szene «' + id + '» kommt zweimal vor.'); else if (erreicht.indexOf(id) < 0) befund('data-szenen: Zur Szene «' + id + '» führt kein Knopf.'); });
+    if (!wege[nr].length || wege[nr].some(function (id) { return da.indexOf(id) < 0; })) wege[nr] = [da[0]];
+    zeige(wege[nr][wege[nr].length - 1]);
+  }
+  // Für den Download: welche Knöpfe jemand der Reihe nach gewählt hat
+  function wegTexte() {
+    return alle('[data-szenen]').map(function (box, nr) {
+      var w = wege[nr] || [], wahl = [], szene = function (id) { return alle('[data-szene]', box).filter(function (s) { return s.getAttribute('data-szene') === id; })[0]; };
+      for (var i = 1; i < w.length; i++) { var s = szene(w[i - 1]), b = s && alle('[data-zu]', s).filter(function (x) { return x.getAttribute('data-zu') === w[i]; })[0]; wahl.push(i + '. ' + (b ? knapp(b.textContent) : w[i])); }
+      return ['Entscheidungsweg' + (box.getAttribute('data-titel') ? ': ' + box.getAttribute('data-titel') : ''), wahl.join('\n') || '–'];
+    });
   }
   function aufnahme(box) {
     var b = neu('button', 'Aufnehmen'), t = neu('p', null, 'kk-leise'), rec = null; t.setAttribute('role', 'status'); box.append(b, t);
@@ -412,13 +457,19 @@
       seitenknoepfe = seiten.map(function (s, i) { var b = neu('button', s.getAttribute('data-seite') || 'Seite ' + (i + 1)); b.onclick = function () { zeigeSeite(i, true); }; nav.appendChild(b); return b; });
       seiten[0].before(nav); z.onclick = function () { zeigeSeite(seite - 1, true); }; w.onclick = function () { zeigeSeite(seite + 1, true); }; blaettern.append(z, neu('span'), w); seiten[seiten.length - 1].after(blaettern);
     } else seiten = [haupt];
+    var layout = meta('layout'), logo = meta('logo'), kopfText = meta('kopf'); if (layout) document.documentElement.setAttribute('data-layout', layout);
+    if (logo || kopfText) {
+      var kopf = neu('header', null, 'kk-kopf'); if (logo) { var bild = neu('img'); bild.src = logo; bild.alt = meta('logo-alt') || ''; kopf.append(bild); } if (kopfText) kopf.append(neu('span', kopfText));
+      if (haupt === document.body) haupt.prepend(kopf); else haupt.before(kopf);
+    }
     var fuss = neu('footer', null, 'kk-fuss'), text = neu('p', null, 'kk-stand'), hinweis = neu('p', null, 'kk-leise'); text.setAttribute('role', 'status'); fuss.append(text, hinweis);
     // Eigene Übungen dürfen sich auch später im selben Skript anmelden: erst danach steht das Maximum fest.
     function auffrischen() {
       var r = rechne(); text.textContent = r.maximum > 0 ? 'Stand: ' + komma(r.erreicht) + ' von ' + komma(r.maximum) + ' Punkten' : '';
       hinweis.textContent = fehlend.length ? 'Lange Antworten sind auf diesem Gerät nicht gespeichert (' + fehlend.length + '). Die Punkte sind da. Für die Datei bitte neu schreiben.' : r.maximum > 0 && api ? 'Ihre Punkte gehen nach jeder Antwort an die Lernplattform. Bis Sie ' + (LEKTIONEN > 1 ? 'im ganzen Kurs ' : '') + BESTEHEN + ' % erreicht haben, kann dort «Nicht bestanden» stehen.' : '';
     }
-    if (aufgaben.length) { var b = neu('button', 'Meine Antworten herunterladen'); b.onclick = exportieren; fuss.append(b); }
+    if (aufgaben.length || document.querySelector('[data-szenen]')) { var b = neu('button', 'Meine Antworten herunterladen'); b.onclick = exportieren; fuss.append(b); }
+    if (meta('fuss')) fuss.append(neu('p', meta('fuss'), 'kk-leise kk-fusszeile'));
     haupt.appendChild(fuss); hoerer.push(auffrischen); zeigeSeite(seite, false); auffrischen(); sichern();
     document.documentElement.setAttribute('data-kurslab', 'bereit');
   }

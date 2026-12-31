@@ -63,16 +63,21 @@ Fachlich kontrollieren Sie: Das Werkzeug prüft Technik und Form, nicht ob der I
 
 > Bauen Sie mit mir einen SCORM-Kurs zum Thema Lohnabrechnung: Einstieg, zwei Lektionen, Schlusstest.
 
+Der Chat fragt zuerst nach: Was sollen die Lernenden können, was verstehen sie oft falsch, was ist der Fall aus ihrem Alltag? Das hält er in einem Steckbrief fest, den Sie korrigieren. Dann baut er eine Seite, zeigt sie und fragt weiter.
+Wollen Sie sofort etwas sehen, sagen Sie es.
+
 Statt fester Bausteine schreibt der Chat die Seiten selbst. Damit gehen auch Rechner, Simulationen, Fallstudien mit Entscheiden und Schlusstests mit gezogenen Fragen.
 
 - **Mehrere Lektionen in einem Paket.** Sie erscheinen in OLAT als Menü; die Punkte zählt OLAT zusammen. Darum bleiben «Modul-Menü» und «Navigationsknöpfe» eingeschaltet.
 - **Abläufe:** Lernpfad, Fallstudie, Ausprobieren, Beitrag verstehen, Selbsttest, dazu Ihre eigenen in `kursrezepte/`.
+- **Formate:** fertige Übungsformen wie Budget verteilen, Dokument prüfen oder Chat-Geschichte. Fehlt eine, baut der Chat sie mit Ihnen, und sie steht danach in jedem Kurs bereit.
+- **Layouts:** drei neutrale Gestaltungen, umschaltbar in der Werkstatt. Eigene für Schule, Abteilung oder sich selbst mit Farben, Schrift und Logo.
 - **Freie Texte geben 1 Punkt** fürs Speichern. Sagen Sie im Chat, wenn es anders sein soll.
 - **Antworten lesen:** Die Lernenden laden sie unten in jeder Lektion als Seite herunter und geben sie ab.
 - **Werkstatt:** Markieren, Bearbeiten und «Als SCORM 1.2 speichern» gehen wie bei Einheiten. Antworten hinzufügen oder ganze Teile umbauen: als Kommentar.
 - **Nicht möglich:** als .h5p speichern, benotete Prüfungen.
 
-Beispiel: `kurse/musterkurs/`.
+Beispiele: `kurse/musterkurs/`, und alle Formate einmal in `kurse/formate-schau/`.
 
 ## Eigenes Material und Filme
 
@@ -107,6 +112,14 @@ Ein Rezept ist ein bewährter Ablauf: Kapitel und Bausteine, ohne Inhalt. Der Ch
 - **Für alle:** Wenige Beispiele sind eingebaut. Wer eines beitragen will: [So reichen Sie ein Rezept ein](REZEPT-EINREICHEN.md).
 - **Eigene Gestaltung für eine Serie** (Farbe, Name, Kartenrücken): `profile/<name>.yaml` neben Ihren Einheiten, in der Einheit `profil: <name>`.
 
+## Ihre Sammlung: Formate, Layouts, Rezepte
+
+Was Sie mit dem Chat bauen, gehört Ihnen und bleibt auf Ihrem Gerät: `formate/`, `layouts/`, `rezepte/` und `kursrezepte/` neben Ihren Kursen. «Zeigen Sie meine Sammlung» listet alles auf. Sichern Sie den Ordner wie andere Unterlagen.
+
+- **An eine Kollegin geben:** den Ordner des Formats oder Layouts schicken; sie legt ihn in ihren Ordner. Formate sind kleine Programme: nur von Personen übernehmen, denen Sie vertrauen.
+- **Für alle:** Sagen Sie «Ich möchte das teilen». Der Chat führt Sie durch, ohne Vorkenntnisse: [Etwas beitragen](BEITRAGEN.md).
+- **Fertige Kurse ändern sich nie von selbst.** Jeder gespeicherte Kurs hält seine eigene Kopie.
+
 ## Aktualisieren und entfernen
 
 | | Aktualisieren | Entfernen |
@@ -127,6 +140,8 @@ Das Werkzeug legt den Player für die Vorschau in `.cache/lms-kurslab` in Ihrem 
 - **Was fehlt auf meinem Gerät?** Im Ordner des Werkzeugs `node bin/lms-kurslab.mjs system`.
 - **Bildersuche meldet «too busy»:** Wikimedia ist überlastet, in einer Minute nochmals versuchen.
 - **OLAT zeigt «Nicht bestanden» während der Arbeit:** normal, es zählt der Stand am Schluss.
+- **In OLAT ist das Menü links verschwunden:** Seite neu laden (F5). Das ist ein Fehler von OLAT, wenn sich die Fensterbreite kurz ändert. «Weiter» und «Zurück» oben gehen auch ohne Menü.
+- **Beim Wechsel der Lektion bleibt OLAT kurz weiss:** ein bis drei Sekunden warten, nicht nochmals klicken.
 - **Nach einem Neustart fehlen die letzten Antworten:** Die Einheit ist zu gross für SCORM 1.2. Der Bericht sagt es vorher; Einheit teilen.
 
 ## Weitergeben
@@ -150,11 +165,14 @@ node werkzeuge/fassung.mjs 0.3.1                        # vor jeder Verteilung, 
 |---|---|
 | `bausteine/` | Felder, Prüfung und Übersetzung nach H5P; jede exportierte Konstante ist ein Baustein |
 | `rezepte/`, `vorgaben/`, `profile/` | Abläufe, didaktische Regeln, Standardwerte |
-| `scorm/`, `kursrezepte/`, `kurse/` | Kurse aus freiem HTML: Laufzeit und Grundstil, Abläufe, Musterkurs |
+| `scorm/`, `kursrezepte/`, `kurse/` | Kurse aus freiem HTML: Laufzeit und Grundstil, Abläufe, Beispiele |
+| `formate/`, `layouts/` | Übungsformen und Gestaltungen für Kurse, ein Ordner pro Stück |
 | `lib/`, `bin/` | Prüfen, Bauen, Durchspielen, Werkstatt, MCP-Server; `bin/start.mjs` ist der Start als Plugin |
 | `einheiten/` | Beispiele: Musterkoffer, Hitzefrei, Kostenbeteiligung, Film mit Fragen |
 | `skills/` | Anleitung für den Chat, für alle Programme dieselbe |
 | `.claude-plugin/`, `.codex-plugin/` mit `codex.mcp.json`, `.agents/`, `.antigravity-plugin/` mit `mcp_config.json` | Beschreibung für jedes Programm |
+
+**Neues Format:** `vorgaben/format-bauen.md`, dann `node bin/lms-kurslab.mjs format-pruefen <name> --ziel <ordner>` und in `kurse/formate-schau/` aufnehmen.
 
 **Neuer Baustein:** Konstante in `bausteine/` mit `erprobung: true` · Spieler in `lib/spielen.mjs` · bei Punkten das Maximum in `lib/scorm.mjs` (alles richtig
 muss 100 geben) · in den Musterkoffer aufnehmen · `node werkzeuge/fixtures.mjs`, `npm test` · einmal in OLAT importieren, dann `erprobung` entfernen.

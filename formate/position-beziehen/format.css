@@ -1,0 +1,72 @@
+/* Position beziehen: eine Linie zwischen zwei Haltungen */
+[data-typ=position-beziehen] .pb-kopf { margin: 4px 0 6px; font-weight: 700; font-size: .95rem; letter-spacing: .02em; color: var(--leise); }
+[data-typ=position-beziehen] .pb-fortschritt { display: flex; gap: 4px; margin: 0 0 14px; }
+[data-typ=position-beziehen] .pb-fortschritt span { flex: 1 1 0; height: 6px; border-radius: 3px; background: var(--rand); }
+[data-typ=position-beziehen] .pb-fortschritt span.ist { background: var(--akzent); }
+
+[data-typ=position-beziehen] .pb-karte { background: var(--akzent-hell); color: var(--text); border-radius: var(--ecken); padding: 12px 16px; margin: 0 0 18px; }
+[data-typ=position-beziehen] .pb-karte p { margin: 0; }
+[data-typ=position-beziehen] .pb-links { border-left: 8px solid var(--akzent); }
+[data-typ=position-beziehen] .pb-karte.pb-rechts { border-right: 8px solid var(--akzent); }
+[data-typ=position-beziehen] .pb-fuer { color: var(--text); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+[data-typ=position-beziehen] .pb-titel { font-weight: 700; font-size: 1.12rem; line-height: 1.3; margin: 2px 0 6px; }
+[data-typ=position-beziehen] .pb-karte:focus { outline: none; }
+
+[data-typ=position-beziehen] .pb-wo { margin: 0 0 10px; font-weight: 600; }
+[data-typ=position-beziehen] .pb-pole { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 4px; }
+[data-typ=position-beziehen] .pb-pol { min-width: 0; line-height: 1.3; }
+[data-typ=position-beziehen] .pb-pol span { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+[data-typ=position-beziehen] .pb-pol.pb-rechts { text-align: right; }
+
+[data-typ=position-beziehen] .pb-linie { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0 0 4px; }
+[data-typ=position-beziehen] .pb-stufe { position: relative; display: flex; flex-direction: column; align-items: center; padding: 12px 0 0; margin: 0; min-height: 66px; cursor: pointer; border-radius: 0; }
+[data-typ=position-beziehen] .pb-stufe::before { content: ''; position: absolute; top: 21px; left: 0; right: 0; height: 4px; background: var(--rand); }
+[data-typ=position-beziehen] .pb-stufe:first-child::before { left: 50%; }
+[data-typ=position-beziehen] .pb-stufe:last-child::before { right: 50%; }
+[data-typ=position-beziehen] .pb-stufe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+[data-typ=position-beziehen] .pb-punkt { position: relative; z-index: 1; width: 22px; height: 22px; border-radius: 50%; background: var(--flaeche); border: 3px solid var(--leise); }
+[data-typ=position-beziehen] .pb-nr { margin-top: 6px; font-size: .8rem; color: var(--leise); }
+[data-typ=position-beziehen] .pb-stufe:hover .pb-punkt { border-color: var(--akzent); }
+[data-typ=position-beziehen] .pb-stufe.vorher .pb-punkt { border-color: var(--akzent); box-shadow: 0 0 0 4px var(--akzent-hell); }
+[data-typ=position-beziehen] .pb-stufe input:checked + .pb-punkt { width: 30px; height: 30px; margin: -4px 0; background: var(--akzent); border-color: var(--akzent); box-shadow: 0 0 0 4px var(--akzent-hell); }
+[data-typ=position-beziehen] .pb-stufe input:checked + .pb-punkt + .pb-nr { margin-top: 10px; font-weight: 700; color: var(--text); }
+[data-typ=position-beziehen] .pb-stufe input:focus-visible + .pb-punkt { outline: 3px solid var(--text); outline-offset: 3px; }
+[data-typ=position-beziehen] .pb-mitte { margin: 0 0 4px; text-align: center; }
+[data-typ=position-beziehen] .pb-hinweis { min-height: 1.6em; margin: 4px 0 8px; }
+[data-typ=position-beziehen] .pb-weiter, [data-typ=position-beziehen] .pb-abschluss { background: var(--akzent); color: var(--akzent-text); font-weight: 600; }
+[data-typ=position-beziehen] .pb-weiter:hover:not(:disabled), [data-typ=position-beziehen] .pb-abschluss:hover:not(:disabled) { background: var(--text); border-color: var(--text); color: var(--flaeche); }
+
+[data-typ=position-beziehen] .pb-wegtitel { margin: 4px 0 6px; }
+[data-typ=position-beziehen] .pb-wegtitel:focus { outline: none; }
+[data-typ=position-beziehen] .pb-bewegt { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--ecken-klein); background: var(--akzent-hell); color: var(--text); }
+[data-typ=position-beziehen] .pb-weg { list-style: none; margin: 0 0 16px; padding: 0; }
+[data-typ=position-beziehen] .pb-wegzeile { padding: 8px 0; border-top: 1px solid var(--rand); }
+[data-typ=position-beziehen] .pb-wegzeile p { margin: 0; }
+[data-typ=position-beziehen] .pb-wegkopf { line-height: 1.35; }
+[data-typ=position-beziehen] .pb-marke { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--akzent); color: var(--akzent-text); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+[data-typ=position-beziehen] .pb-wegtext { font-size: .88rem; }
+[data-typ=position-beziehen] .pb-spur { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: center; height: 24px; margin: 4px 0; background: linear-gradient(var(--rand), var(--rand)) center / 100% 2px no-repeat; }
+[data-typ=position-beziehen] .pb-spur .z { position: relative; height: 24px; }
+[data-typ=position-beziehen] .pb-spur .z.zwischen::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 4px; background: var(--akzent); opacity: .45; }
+[data-typ=position-beziehen] .pb-spur .z.zurlinken::before, [data-typ=position-beziehen] .pb-spur .z.zurrechten::before { content: ''; position: absolute; top: 10px; height: 4px; background: var(--akzent); opacity: .45; left: 0; right: 0; }
+[data-typ=position-beziehen] .pb-spur .z.zurrechten::before { left: 50%; }
+[data-typ=position-beziehen] .pb-spur .z.zurlinken::before { right: 50%; }
+[data-typ=position-beziehen] .pb-spur .z::after { content: ''; position: absolute; left: 50%; top: 4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; box-sizing: border-box; }
+[data-typ=position-beziehen] .pb-spur .z.nach::after { background: var(--akzent); }
+[data-typ=position-beziehen] .pb-spur .z.von::after { background: var(--flaeche); border: 3px solid var(--akzent); }
+[data-typ=position-beziehen] .pb-warum { margin-top: 8px; }
+[data-typ=position-beziehen] .pb-warum label { padding: 0; margin: 0 0 6px; }
+[data-typ=position-beziehen] .pb-warum textarea { min-height: 84px; }
+[data-typ=position-beziehen] .pb-zaehler { margin: 2px 0 8px; }
+[data-typ=position-beziehen] .pb-begruendung { margin: 0 0 8px; font-style: italic; }
+
+@media (max-width: 560px) {
+  [data-typ=position-beziehen] { padding-left: 10px; padding-right: 10px; }
+  [data-typ=position-beziehen] .pb-pole { gap: 8px; }
+  [data-typ=position-beziehen] .pb-pol strong { font-size: .95rem; }
+  [data-typ=position-beziehen] .pb-weiter { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-typ=position-beziehen] .pb-punkt { transition: width .15s, height .15s, background-color .15s; }
+  [data-typ=position-beziehen] .pb-fortschritt span { transition: background-color .3s; }
+}
