@@ -6,7 +6,7 @@ einsatz: >-
   Unterschied zum festen Typ «markieren»: Dort sucht man einzelne Wörter in einem Fliesstext (zum Beispiel Fachbegriffe oder Rechtschreibfehler), die Wörter
   sind im HTML mit data-richtig ausgezeichnet, und die Rückmeldung ist nur eine Zahl. Hier zeichnet die Lehrperson Stellen aus (Sätze, Zeilen, Zellen), jede mit
   eigener Begründung, das Dokument sieht aus wie ein Dokument (Absätze, Tabelle, Kopfzeilen), und nach dem Prüfen stehen Fehler, Fehlalarme und heikle,
-  aber korrekte Stellen mit Begründung nebeneinander. Besser etwas anderes: Soll nur ein Begriff gefunden werden, nehmen Sie «markieren»; soll eine
+  aber korrekte Stellen mit Begründung nebeneinander. Besser etwas anderes: Soll nur ein Begriff gefunden werden, nimm «markieren»; soll eine
   Zahl berechnet oder ein Text selbst geschrieben werden, «luecken» oder «freitext».
 stufe: K4
 punkte: >-

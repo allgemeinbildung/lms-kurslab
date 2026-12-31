@@ -69,7 +69,7 @@ das Verhalten im Format. Punkte, Prüfknopf, Rückmeldung, Lernstand, Sperre, Do
 ## Didaktik
 
 - Das Format zwingt zum Denken, bevor es zeigt: zuerst festlegen, dann vergleichen.
-- Die Rückmeldung nennt den Denkfehler oder den Grund, nicht nur richtig oder falsch. Texte in Sie-Form, Schweizer Schreibweise.
+- Die Rückmeldung nennt den Denkfehler oder den Grund, nicht nur richtig oder falsch. Texte an die Lernenden in Sie-Form, Schweizer Schreibweise.
 - Zahlen im Beispiel sind erfunden und so angeschrieben, oder sie sind belegt.
 
 ## Prüfen

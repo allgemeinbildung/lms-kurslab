@@ -27,7 +27,7 @@ aufbau: |
      Die Möglichkeiten werden je Person fest gemischt, ausser die Aufgabe hat data-fest.
   5. Optional <div class="loesung">: erscheint nach dem Entscheid (zum Beispiel ein Merksatz).
   Attribute der Aufgabe: data-fragen = Zahl der erlaubten Fragen (ganze Zahl ab 1, Standard 3). data-fest = Möglichkeiten nicht mischen.
-  Schreiben Sie die Möglichkeiten und Rückmeldungen so, dass sie nicht auf Buchstaben oder Reihenfolge verweisen.
+  Schreib die Möglichkeiten und Rückmeldungen so, dass sie nicht auf Buchstaben oder Reihenfolge verweisen.
   Das Format meldet als Fehler im Aufbau: ungültige Zahl in data-fragen, fehlende Listen, Frage ohne zwei Elemente, keine oder zu viele entscheidende
   Fragen, zu wenige Fragen für das Budget, weniger als zwei Möglichkeiten, nicht genau eine richtige Möglichkeit.
 felder:

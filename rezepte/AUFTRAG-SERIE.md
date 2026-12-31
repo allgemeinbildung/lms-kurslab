@@ -7,8 +7,8 @@ Vorlage. Erst verwenden, wenn der Pilot freigegeben ist. Klammern ausfüllen, de
 2. `vorgaben/allgemein.md`, `node bin/lms-kurslab.mjs rezepte [rezept]`, `… bausteine <art>` für jeden verwendeten Baustein
 3. Material: `[Transkript oder Text dieser Einheit]`
 
-## Sie dürfen schreiben
-- `einheiten/[slug]/` und Hilfsdateien in Ihrem **eigenen** Zwischenordner `[Pfad mit Slug]`
+## Du darfst schreiben
+- `einheiten/[slug]/` und Hilfsdateien in deinem **eigenen** Zwischenordner `[Pfad mit Slug]`
 - Nicht: `lib/`, `bausteine/`, `rezepte/`, `profile/`, andere Einheiten. Kein Git, kein Veröffentlichen. Fehlt etwas, melden.
 
 ## Inhalt
@@ -19,8 +19,8 @@ Vorlage. Erst verwenden, wenn der Pilot freigegeben ist. Klammern ausfüllen, de
 - [Besonderheiten der Serie]
 
 ## Fertig, wenn
-`node bin/lms-kurslab.mjs einheit einheiten/[slug]/[slug].yaml` mit «In Ordnung» endet, Sie die Bilder in `ausgabe/vN/bilder-h5p/`
-angesehen und jede Frage nochmals gegen das Material gelesen haben.
+`node bin/lms-kurslab.mjs einheit einheiten/[slug]/[slug].yaml` mit «In Ordnung» endet, du die Bilder in `ausgabe/vN/bilder-h5p/`
+angesehen und jede Frage nochmals gegen das Material gelesen hast.
 
 ## Bericht (höchstens 40 Zeilen)
 Ergebnis · korrigierte Namen und Zahlen mit Quelle · Ungeprüftes · Bilder mit Lizenz · was an Werkzeug oder Auftrag fehlte

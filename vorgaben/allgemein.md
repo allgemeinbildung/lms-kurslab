@@ -27,7 +27,7 @@ metadaten:
 
 ## Sprache und Schreibweise
 
-- Sprache der Ausgangsquelle. Deutsch immer in der **Sie-Form**.
+- Sprache der Ausgangsquelle. Deutsch immer in der **Sie-Form**: So spricht das Material die Lernenden an. Die Lehrperson wird im Gespräch mit «du» angesprochen.
 - Schweizer Schreibweise: **ss** statt Eszett, echte Umlaute (ä ö ü, nie ae oe ue), Anführungszeichen
   «so», Beträge als «Fr. 200.–» oder «200 Franken», Daten als 12.12.2026.
 - Quelle `language` auf `de` setzen.

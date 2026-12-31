@@ -7,11 +7,11 @@ freitext_punkte: 1          # die Lehrperson ändert es im Chat, siehe «Punkte�
 
 # SCORM-Kurs — freies HTML, eine Seite pro Lektion
 
-Sie schreiben das HTML selbst. Das Werkzeug legt die Laufzeit `kurslab.js` und den Grundstil `kurslab.css` bei, setzt Punkte, Knöpfe,
+Du schreibst das HTML selbst. Das Werkzeug legt die Laufzeit `kurslab.js` und den Grundstil `kurslab.css` bei, setzt Punkte, Knöpfe,
 Seitenwechsel, Download der Antworten und das Manifest, und spielt das Paket vor dem Speichern durch.
 
 **Nicht H5P nachbauen.** Zuerst fragen: Was sollen die Lernenden tun, und welche Form passt dazu? Die Attribute unten decken die üblichen
-Übungen ab. Wo ein Rechner, eine Simulation, ein Entscheidungsweg oder eine bewegliche Grafik mehr zeigt, bauen Sie das als eigene Übung.
+Übungen ab. Wo ein Rechner, eine Simulation, ein Entscheidungsweg oder eine bewegliche Grafik mehr zeigt, baust du das als eigene Übung.
 
 ## Ordner
 
@@ -63,7 +63,7 @@ Jede Aufgabe hat einen kurzen Schlüssel, der in der Lektion einmalig ist, und e
 | `freitext` | `<textarea>`, `data-mindestens="80"` (Zeichen), Musterlösung in `class="loesung"` | 1 fürs Speichern |
 
 **Weitere Formate** (Budget verteilen, Dokument prüfen, Chat-Geschichte und andere): `kurslab_formate` zeigt sie, mit «name» Aufbau und Beispiel. Benutzt werden sie gleich: `data-typ="<name>"`. Skript und Stil bindet das Werkzeug ein.
-Fehlt eine Form, die Sie öfter brauchen: Vorgabe «format-bauen».
+Fehlt eine Form, die du öfter brauchst: Vorgabe «format-bauen».
 
 - `data-fest`: Antworten nicht mischen (Zahlenreihen, «alle genannten»).
 - `data-schritte` um mehrere Aufgaben: eine nach der andern. `data-ziehen="4"`: so viele zufällig aus dem Vorrat, je Person fest; alle Aufgaben im Vorrat geben gleich viele Punkte.
@@ -95,7 +95,7 @@ Kurslab.antwort('budget', { antwort: { miete: 900 }, punkte: 2 });              
 
 - `antwort` ist kurz: Text, Zahl, Liste oder flaches Objekt. Sie steht so in der Datei der Lernenden. Passt ein alter Wert nicht, still übergehen.
 - Mit Tastatur und auf dem Handy bedienbar, echte `<button>` und `<label>`, Ergebnis in einem Element mit `role="status"`. Ziehen mit der Maus nie als einziger Weg.
-- `loesen` ist eine Funktion, die Ihre Übung über die Bedienelemente richtig löst (Werte setzen, Ereignis auslösen, Knopf klicken). Damit prüft das Werkzeug sie vor dem Speichern wirklich. Ohne sie prüft es nur die Meldung der Punkte; dann selbst durchspielen und es der Lehrperson sagen.
+- `loesen` ist eine Funktion, die deine Übung über die Bedienelemente richtig löst (Werte setzen, Ereignis auslösen, Knopf klicken). Damit prüft das Werkzeug sie vor dem Speichern wirklich. Ohne sie prüft es nur die Meldung der Punkte; dann selbst durchspielen und es der Lehrperson sagen.
 
 ## Punkte
 

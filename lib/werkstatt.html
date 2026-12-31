@@ -132,6 +132,6 @@ const stellen = {
 const leiste = leisteStarten($('#leiste'), { neu, stellen, dokument: () => rahmen && buch(rahmen.contentDocument), paket: () => gezeigt });
 const q = new EventSource('/ereignisse');
 q.onmessage = e => { z = JSON.parse(e.data); malen(); leiste.malen(z); if (z.paket && z.paket !== will) zeigen(z.paket); };
-q.onerror = () => { const s = $('#stand'); s.dataset.s = 'weg'; s.textContent = 'Werkstatt beendet'; for (const b of document.querySelectorAll('[data-format]')) b.disabled = true; leiste.beendet(); $('#leer').textContent = 'Die Werkstatt läuft nicht mehr. Öffnen Sie sie im Chat neu.'; };
+q.onerror = () => { const s = $('#stand'); s.dataset.s = 'weg'; s.textContent = 'Werkstatt beendet'; for (const b of document.querySelectorAll('[data-format]')) b.disabled = true; leiste.beendet(); $('#leer').textContent = 'Die Werkstatt läuft nicht mehr. Öffne sie im Chat neu.'; };
 </script>
 </html>

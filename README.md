@@ -3,9 +3,9 @@
 Im Chat eine interaktive Lerneinheit bauen, sie gleich im Browser ansehen und als **SCORM 1.2 für OLAT** oder als **H5P** (Moodle, Lumi) speichern.
 Läuft in Claude Code, Codex, Antigravity und OpenCode. Vor dem Speichern spielt das Werkzeug jede Einheit selbst durch und prüft Punkte und Neustart.
 
-> **Keine Daten von Lernenden in den Chat:** keine Namen, Noten, Texte oder Fotos. Was Sie schreiben, geht an den Anbieter des Programms.
+> **Keine Daten von Lernenden in den Chat:** keine Namen, Noten, Texte oder Fotos. Was du schreibst, geht an den Anbieter des Programms.
 
-## Das brauchen Sie
+## Das brauchst du
 
 - **Node 22 oder neuer:** <https://nodejs.org>, die Fassung mit «LTS». Danach das Chat-Programm neu starten.
 - **Google Chrome oder Microsoft Edge**
@@ -46,33 +46,33 @@ Danach das Programm neu starten. Der erste Start lädt rund 100 MB und kann eine
 
 ## Erste Einheit
 
-Schreiben Sie in den Chat:
+Schreib in den Chat:
 
-> Bauen Sie mit mir eine Kurzeinheit für OLAT zum Thema Franchise und Selbstbehalt, 30 Minuten, 2. Lehrjahr.
+> Bau mit mir eine Kurzeinheit für OLAT zum Thema Franchise und Selbstbehalt, 30 Minuten, 2. Lehrjahr.
 
-1. Beim ersten Mal fragt der Chat nach Ihrem Namen. Er steht als Autor*in in Ihren Einheiten.
-2. Die **Werkstatt** öffnet sich im Browser. Klicken Sie sich durch. Jede Änderung erscheint von selbst. Was anders sein soll, sagen Sie im Chat oder gleich dort:
+1. Beim ersten Mal fragt der Chat nach deinem Namen. Er steht als Autor*in in deinen Einheiten.
+2. Die **Werkstatt** öffnet sich im Browser. Klick dich durch. Jede Änderung erscheint von selbst. Was anders sein soll, sagst du im Chat oder gleich dort:
    - **Markieren:** Stelle wählen, Kommentar schreiben, einzeln oder gesammelt senden. Der Chat setzt ihn um und antwortet in der Leiste.
    - **Bearbeiten:** Texte, Fragen, Antworten und Rückmeldungen selbst ändern. Das braucht den Chat nicht und kostet kein Kontingent.
 3. **SCORM speichern:** Knopf in der Werkstatt, oder im Chat darum bitten. Das dauert ein bis zwei Minuten.
 4. **In OLAT:** Kursbaustein «SCORM 1.2», das Zip importieren, «Score übertragen», maximale Punktzahl **100**, Punkte zum Bestehen **60**.
 
-Fachlich kontrollieren Sie: Das Werkzeug prüft Technik und Form, nicht ob der Inhalt stimmt.
+Fachlich kontrollierst du: Das Werkzeug prüft Technik und Form, nicht ob der Inhalt stimmt.
 
 ## Ganzer Kurs aus freiem HTML (neu, in Erprobung)
 
-> Bauen Sie mit mir einen SCORM-Kurs zum Thema Lohnabrechnung: Einstieg, zwei Lektionen, Schlusstest.
+> Bau mit mir einen SCORM-Kurs zum Thema Lohnabrechnung: Einstieg, zwei Lektionen, Schlusstest.
 
-Der Chat fragt zuerst nach: Was sollen die Lernenden können, was verstehen sie oft falsch, was ist der Fall aus ihrem Alltag? Das hält er in einem Steckbrief fest, den Sie korrigieren. Dann baut er eine Seite, zeigt sie und fragt weiter.
-Wollen Sie sofort etwas sehen, sagen Sie es.
+Der Chat fragt zuerst nach: Was sollen die Lernenden können, was verstehen sie oft falsch, was ist der Fall aus ihrem Alltag? Das hält er in einem Steckbrief fest, den du korrigierst. Dann baut er eine Seite, zeigt sie und fragt weiter.
+Willst du sofort etwas sehen, sag es.
 
 Statt fester Bausteine schreibt der Chat die Seiten selbst. Damit gehen auch Rechner, Simulationen, Fallstudien mit Entscheiden und Schlusstests mit gezogenen Fragen.
 
 - **Mehrere Lektionen in einem Paket.** Sie erscheinen in OLAT als Menü; die Punkte zählt OLAT zusammen. Darum bleiben «Modul-Menü» und «Navigationsknöpfe» eingeschaltet.
-- **Abläufe:** Lernpfad, Fallstudie, Ausprobieren, Beitrag verstehen, Selbsttest, dazu Ihre eigenen in `kursrezepte/`.
-- **Formate:** fertige Übungsformen wie Budget verteilen, Dokument prüfen oder Chat-Geschichte. Fehlt eine, baut der Chat sie mit Ihnen, und sie steht danach in jedem Kurs bereit.
+- **Abläufe:** Lernpfad, Fallstudie, Ausprobieren, Beitrag verstehen, Selbsttest, dazu deine eigenen in `kursrezepte/`.
+- **Formate:** fertige Übungsformen wie Budget verteilen, Dokument prüfen oder Chat-Geschichte. Fehlt eine, baut der Chat sie mit dir, und sie steht danach in jedem Kurs bereit.
 - **Layouts:** drei neutrale Gestaltungen, umschaltbar in der Werkstatt. Eigene für Schule, Abteilung oder sich selbst mit Farben, Schrift und Logo.
-- **Freie Texte geben 1 Punkt** fürs Speichern. Sagen Sie im Chat, wenn es anders sein soll.
+- **Freie Texte geben 1 Punkt** fürs Speichern. Sag im Chat, wenn es anders sein soll.
 - **Antworten lesen:** Die Lernenden laden sie unten in jeder Lektion als Seite herunter und geben sie ab.
 - **Werkstatt:** Markieren, Bearbeiten und «Als SCORM 1.2 speichern» gehen wie bei Einheiten. Antworten hinzufügen oder ganze Teile umbauen: als Kommentar.
 - **Nicht möglich:** als .h5p speichern, benotete Prüfungen.
@@ -81,11 +81,11 @@ Beispiele: `kurse/musterkurs/`, und alle Formate einmal in `kurse/formate-schau/
 
 ## Eigenes Material und Filme
 
-Schicken Sie im Chat einfach den Link oder den Pfad der Datei:
+Schick im Chat einfach den Link oder den Pfad der Datei:
 
 - **YouTube-Film mit Fragen darin:** Der Film hält alle 60 bis 90 Sekunden für eine Frage an, am Schluss bauen die Lernenden eine Zusammenfassung. Hat der Film Kapitel,
   übernimmt sie der Chat zum Springen. Dafür braucht er das Transkript: auf YouTube «Mehr» → «Transkript anzeigen», alles markieren und in den Chat kopieren. Ist auf
-  Ihrem Gerät das Programm [yt-dlp](https://github.com/yt-dlp/yt-dlp) installiert, holt er es selbst.
+  deinem Gerät das Programm [yt-dlp](https://github.com/yt-dlp/yt-dlp) installiert, holt er es selbst.
   Dazu gehen Lückentext, Zuordnen, kurze Einblendungen am Rand und Sprünge. Beispiel mit allem: `einheiten/film-franchise/`.
 - **Film oder Hörbeitrag von SRF** (auch RTS, RSI, RTR): wird eingebettet, die Fragen stehen darunter. Fragen im Film gehen nur mit YouTube. Untertitel liest der Chat selbst, wenn es
   welche gibt. Alle Filme bleiben beim Anbieter; YouTube kann Werbung zeigen.
@@ -97,27 +97,27 @@ Schicken Sie im Chat einfach den Link oder den Pfad der Datei:
 
 ## Wo liegen meine Einheiten?
 
-- **Claude Code, OpenCode:** in der Regel im Ordner, in dem Sie das Programm geöffnet haben.
-- **Codex, Antigravity:** in `lms-kurslab` in Ihrem Benutzerordner (`C:\Users\<Name>\lms-kurslab`), wenn das Programm keinen Projektordner nennt.
-- Einen festen Ordner geben Sie mit der Umgebungsvariable `KURSLAB_ARBEITSORDNER` vor.
+- **Claude Code, OpenCode:** in der Regel im Ordner, in dem du das Programm geöffnet hast.
+- **Codex, Antigravity:** in `lms-kurslab` in deinem Benutzerordner (`C:\Users\<Name>\lms-kurslab`), wenn das Programm keinen Projektordner nennt.
+- Einen festen Ordner gibst du mit der Umgebungsvariable `KURSLAB_ARBEITSORDNER` vor.
 
-Der Chat nennt den Pfad bei jedem Speichern. Darin liegen `einheiten/`, Ihre eigenen Rezepte in `rezepte/` und Ihr Name in `profil.yaml`.
+Der Chat nennt den Pfad bei jedem Speichern. Darin liegen `einheiten/`, deine eigenen Rezepte in `rezepte/` und dein Name in `profil.yaml`.
 
 ## Rezepte
 
-Ein Rezept ist ein bewährter Ablauf: Kapitel und Bausteine, ohne Inhalt. Der Chat macht es aus einer fertigen Einheit («Speichern Sie das als Rezept»).
+Ein Rezept ist ein bewährter Ablauf: Kapitel und Bausteine, ohne Inhalt. Der Chat macht es aus einer fertigen Einheit («Speichere das als Rezept»).
 
-- **Eigene Rezepte bleiben auf Ihrem Gerät,** in `rezepte/` neben Ihren Einheiten. Niemand sonst sieht sie.
+- **Eigene Rezepte bleiben auf deinem Gerät,** in `rezepte/` neben deinen Einheiten. Niemand sonst sieht sie.
 - **Weitergeben:** Datei einer Kollegin schicken; sie legt sie in ihren Ordner `rezepte/`.
-- **Für alle:** Wenige Beispiele sind eingebaut. Wer eines beitragen will: [So reichen Sie ein Rezept ein](REZEPT-EINREICHEN.md).
-- **Eigene Gestaltung für eine Serie** (Farbe, Name, Kartenrücken): `profile/<name>.yaml` neben Ihren Einheiten, in der Einheit `profil: <name>`.
+- **Für alle:** Wenige Beispiele sind eingebaut. Wer eines beitragen will: [So reichst du ein Rezept ein](REZEPT-EINREICHEN.md).
+- **Eigene Gestaltung für eine Serie** (Farbe, Name, Kartenrücken): `profile/<name>.yaml` neben deinen Einheiten, in der Einheit `profil: <name>`.
 
-## Ihre Sammlung: Formate, Layouts, Rezepte
+## Deine Sammlung: Formate, Layouts, Rezepte
 
-Was Sie mit dem Chat bauen, gehört Ihnen und bleibt auf Ihrem Gerät: `formate/`, `layouts/`, `rezepte/` und `kursrezepte/` neben Ihren Kursen. «Zeigen Sie meine Sammlung» listet alles auf. Sichern Sie den Ordner wie andere Unterlagen.
+Was du mit dem Chat baust, gehört dir und bleibt auf deinem Gerät: `formate/`, `layouts/`, `rezepte/` und `kursrezepte/` neben deinen Kursen. «Zeig mir meine Sammlung» listet alles auf. Sichere den Ordner wie andere Unterlagen.
 
-- **An eine Kollegin geben:** den Ordner des Formats oder Layouts schicken; sie legt ihn in ihren Ordner. Formate sind kleine Programme: nur von Personen übernehmen, denen Sie vertrauen.
-- **Für alle:** Sagen Sie «Ich möchte das teilen». Der Chat führt Sie durch, ohne Vorkenntnisse: [Etwas beitragen](BEITRAGEN.md).
+- **An eine Kollegin geben:** den Ordner des Formats oder Layouts schicken; sie legt ihn in ihren Ordner. Formate sind kleine Programme: nur von Personen übernehmen, denen du vertraust.
+- **Für alle:** Sag «Ich möchte das teilen». Der Chat führt dich durch, ohne Vorkenntnisse: [Etwas beitragen](BEITRAGEN.md).
 - **Fertige Kurse ändern sich nie von selbst.** Jeder gespeicherte Kurs hält seine eigene Kopie.
 
 ## Aktualisieren und entfernen
@@ -131,11 +131,11 @@ Was Sie mit dem Chat bauen, gehört Ihnen und bleibt auf Ihrem Gerät: `formate/
 
 Antigravity vorher ganz schliessen, sonst meldet die Installation «plugin is in use».
 
-Das Werkzeug legt den Player für die Vorschau in `.cache/lms-kurslab` in Ihrem Benutzerordner ab (37 MB). Nach dem Entfernen darf er weg. Ihre Einheiten bleiben.
+Das Werkzeug legt den Player für die Vorschau in `.cache/lms-kurslab` in deinem Benutzerordner ab (37 MB). Nach dem Entfernen darf er weg. Deine Einheiten bleiben.
 
 ## Wenn etwas nicht geht
 
-- **Der Chat reagiert nicht auf einen Kommentar:** Schreiben Sie im Chat «Kommentare holen». Fragt Claude Code oder Antigravity, ob es `warten.mjs` ausführen darf: Ja, so weckt Ihr Klick den Chat.
+- **Der Chat reagiert nicht auf einen Kommentar:** Schreib im Chat «Kommentare holen». Fragt Claude Code oder Antigravity, ob es `warten.mjs` ausführen darf: Ja, so weckt dein Klick den Chat.
 - **Die Werkzeuge fehlen im Chat:** Programm ganz schliessen und neu starten. `node --version` muss 22 oder mehr zeigen.
 - **Was fehlt auf meinem Gerät?** Im Ordner des Werkzeugs `node bin/lms-kurslab.mjs system`.
 - **Bildersuche meldet «too busy»:** Wikimedia ist überlastet, in einer Minute nochmals versuchen.
@@ -146,7 +146,7 @@ Das Werkzeug legt den Player für die Vorschau in `.cache/lms-kurslab` in Ihrem 
 
 ## Weitergeben
 
-- **Ihre Einheiten** stehen unter CC BY-SA 4.0 mit Ihrem Namen. Fremde Bilder behalten ihre Lizenz; der Nachweis steckt im Paket.
+- **Deine Einheiten** stehen unter CC BY-SA 4.0 mit deinem Namen. Fremde Bilder behalten ihre Lizenz; der Nachweis steckt im Paket.
 - **Beiträge von SRF und YouTube** sind nur verlinkt. Beiträge und Transkripte nicht herunterladen und nicht weitergeben.
 - **Der Player in jedem Paket aus H5P-Bausteinen** steht unter GPL-3.0. Die Lizenztexte liegen im Paket und müssen dort bleiben. Einzelheiten: [NOTICE.md](NOTICE.md).
 - **Dieses Werkzeug** steht unter der [MIT-Lizenz](LICENSE): benutzen, ändern und weitergeben ist erlaubt, der Lizenztext bleibt dabei. Ohne Garantie.

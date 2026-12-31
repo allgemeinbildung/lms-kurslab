@@ -48,7 +48,7 @@ Zeigen, korrigieren lassen, dann mit `stand: abgemacht` speichern. Keine Namen u
 ## In Runden bauen
 
 1. **Skizze:** Titel jeder Seite und je ein Satz, was die Lernenden tun. Noch kein HTML. Zustimmung holen.
-2. **Erste Seite ganz fertig,** in der Werkstatt zeigen. Fragen: «Ist das der Ton Ihrer Klasse? Zu leicht oder zu schwer?»
+2. **Erste Seite ganz fertig,** in der Werkstatt zeigen. Fragen: «Ist das der Ton deiner Klasse? Zu leicht oder zu schwer?»
 3. **Rest bauen,** nach jeder Lektion zeigen. Kommentare umsetzen und kurz sagen, was anders ist. Ändert sich das Ziel, zuerst den Steckbrief ändern.
 4. **Gegenlesen als lernende Person:** Alles einmal so durchgehen, wie es jemand mit dem genannten Denkfehler täte. Die drei schwächsten Stellen nennen und verbessern.
 5. **Nach dem Unterricht** fragen, wenn die Lehrperson wiederkommt: Was lief, wo hingen sie? Das in den Steckbrief schreiben und die nächste Fassung bauen.
